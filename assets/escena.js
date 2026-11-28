@@ -49,17 +49,10 @@
     var to = parseFloat(el.getAttribute("data-esc-count"));
     if(isNaN(to)) return;
     var dec = parseInt(el.getAttribute("data-esc-dec") || "0", 10);
-    if(reduce){ el.textContent = formatNum(to, dec); return; }
-    var t0 = null, dur = 1500;
-    function step(ts){
-      if(!t0) t0 = ts;
-      var k = Math.min((ts - t0) / dur, 1);
-      var e = 1 - Math.pow(1 - k, 3);
-      el.textContent = formatNum(to * e, dec);
-      if(k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
+    el.textContent = formatNum(to, dec);
   }
+  /* Valores finales desde la carga, sin esperar al observador */
+  document.querySelectorAll("[data-esc-count]").forEach(animateEscCount);
   function escBars(scope){
     scope.querySelectorAll("[data-esc-w]").forEach(function(b){ b.style.width = b.getAttribute("data-esc-w") + "%"; });
   }

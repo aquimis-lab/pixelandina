@@ -160,7 +160,7 @@ h3{font-size:19px;letter-spacing:-.015em;font-weight:620}
 .mock-side h4{font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
 .mock-feed{list-style:none;display:grid;gap:10px}
 .mock-feed li{border:1px solid var(--line);background:#ffffff;border-radius:var(--radius-s);padding:11px 13px;font-size:13.5px;color:var(--sub);box-shadow:var(--sh-sm);
-  opacity:0;transform:translateY(8px);transition:.5s}
+  opacity:1;transform:none}
 .mock-feed li.show{opacity:1;transform:none}
 .mock-feed li b{color:var(--txt);font-weight:580}
 .mock-feed .tag{float:right;font-family:var(--mono);font-size:10.5px;color:var(--green-xl);border:1px solid rgba(29,122,67,.35);background:#eef7f1;padding:1px 7px;border-radius:99px}
@@ -353,8 +353,8 @@ footer{border-top:1px solid var(--line);background:var(--bg-2);padding:64px 0 34
 .modal-close{background:#ffffff;border:1px solid var(--line);color:var(--txt);width:32px;height:32px;border-radius:8px}
 .modal-box iframe{flex:1;width:100%;border:none;background:#fff}
 
-/* ---------- Reveal ---------- */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+/* ---------- Reveal (instantáneo: sin animación de entrada) ---------- */
+.rv{opacity:1;transform:none}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marquee-in{animation:none}}
 
@@ -494,8 +494,8 @@ footer{border-top:1px solid var(--line);background:var(--bg-2);padding:64px 0 34
   .lead{font-size:16px}
   .btn{min-height:44px}
   iframe,video{max-width:100%}
-  /* Aparición: más breve y con menos desplazamiento (nada de texto lavado) */
-  .rv{transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+  /* Aparición: instantánea también en celular (sin animación de entrada) */
+  .rv{transform:none;transition:none}
   /* Marquesina: letra menor y desvanecido en ambos bordes */
   .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
            mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}

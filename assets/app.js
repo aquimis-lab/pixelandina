@@ -22,30 +22,16 @@
     });
   }
 
-  /* ---------- Reveal al scroll ---------- */
-  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, {threshold:.12}) : null;
-  document.querySelectorAll(".rv").forEach(function(el){ if(io) io.observe(el); else el.classList.add("in"); });
+  /* ---------- Reveal: instantáneo, sin puerta de entrada ---------- */
+  document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
 
-  /* ---------- Contadores animados ---------- */
-  function animateCount(el){
+  /* ---------- Contadores: valor final inmediato ---------- */
+  function setCount(el){
     var target = parseFloat(el.getAttribute("data-count"));
     var prefix = el.getAttribute("data-prefix") || "";
-    var dur = 1300, start = null;
-    function step(ts){
-      if(!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var v = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      el.textContent = prefix + v.toLocaleString("es-EC");
-      if(p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
+    el.textContent = prefix + Math.round(target).toLocaleString("es-EC");
   }
-  var ioC = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ animateCount(e.target); ioC.unobserve(e.target); } });
-  }, {threshold:.4}) : null;
-  document.querySelectorAll("[data-count]").forEach(function(el){ if(ioC) ioC.observe(el); else animateCount(el); });
+  document.querySelectorAll("[data-count]").forEach(setCount);
 
   /* ---------- Hero: barras y actividad ---------- */
   var bars = document.querySelectorAll(".bars i");
@@ -61,7 +47,7 @@
     if(ioB) ioB.observe(bars[0].parentElement); else bars.forEach(function(b){ b.style.height = b.getAttribute("data-h") + "%"; });
   }
   var feed = document.querySelectorAll(".mock-feed li");
-  feed.forEach(function(li, i){ setTimeout(function(){ li.classList.add("show"); }, 700 + i * 650); });
+  feed.forEach(function(li){ li.classList.add("show"); });
 
   /* ---------- Pestañas de herramientas (quiz / calculadora) ---------- */
   document.querySelectorAll(".toolbox").forEach(function(box){
