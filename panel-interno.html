@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel interno — PixelAndina</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/simbolo-dos-cumbres.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+/* Panel interno único: pestañas, tarjetas de prueba y clientes.
+   Solo lo que styles.css no trae. Acentos índigo→violeta del logo
+   «Dos cumbres» sobre la base blanca del sitio. */
+:root{--ind:#3730a3;--ind-l:#4f46e5;--vio:#7c3aed}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:6px 0 26px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{appearance:none;border:none;background:none;font-family:inherit;font-size:15.5px;font-weight:600;color:var(--mut);
+  padding:12px 18px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.tab:hover{color:var(--txt)}
+.tab.on{color:var(--ind);border-bottom-color:var(--ind-l)}
+.tab .cnt{font-family:var(--mono);font-size:11px;background:var(--bg-3);color:var(--sub);border-radius:999px;padding:2px 8px}
+.tab.on .cnt{background:#e3e1fb;color:var(--ind)}
+.tabpane{display:none}
+.tabpane.on{display:block}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:760px){.tgrid{grid-template-columns:1fr}}
+.tcard{border:1px solid var(--line);border-radius:var(--radius);background:#ffffff;box-shadow:var(--sh-sm);padding:20px}
+.tcard h3{font-size:17.5px;margin:0 0 2px}
+.tcard .meta{font-size:13px;color:var(--mut);margin-bottom:12px}
+.tcard .rows{display:grid;gap:6px;font-size:14px;color:var(--sub);margin-bottom:14px}
+.tcard .rows b{color:var(--txt);font-weight:600}
+.tcard .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;border-radius:999px;padding:4px 11px;border:1px solid var(--line-2);color:var(--sub);background:var(--bg-2)}
+.chip.ok{color:var(--green-xl);border-color:rgba(29,122,67,.4);background:#eef7f1}
+.chip.warn{color:#92400e;border-color:rgba(217,119,6,.45);background:#fdf3e3}
+.chip.bad{color:#b3261e;border-color:rgba(179,38,30,.4);background:#fdecea}
+.chip.conv{color:var(--ind);border-color:rgba(79,70,229,.4);background:#eef2ff}
+select.estado-sel{font-family:inherit;font-size:13px;font-weight:600;color:var(--txt);background:#ffffff;border:1px solid var(--line-2);border-radius:9px;padding:8px 10px;cursor:pointer}
+.pane-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.pane-head h2{font-size:24px}
+.pane-head p{color:var(--sub);font-size:14.5px;margin-top:4px;max-width:560px}
+.subhead{font-size:15px;font-weight:700;margin:30px 0 14px;color:var(--txt)}
+.form-card select,.form-card input[type="date"],.form-card input[type="number"]{width:100%;background:#ffffff;border:1px solid var(--line-2);border-radius:10px;color:var(--txt);padding:12px 14px;font-size:15px;font-family:inherit;outline:none;transition:.15s}
+.form-card select:focus,.form-card input[type="date"]:focus,.form-card input[type="number"]:focus{border-color:var(--ind-l);box-shadow:0 0 0 3px rgba(79,70,229,.16)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:680px){.f-row{grid-template-columns:1fr}}
+.money{font-weight:700;color:var(--green-xl)}
+.vence-list{display:grid;gap:10px}
+.vence-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--radius-s);padding:13px 16px;background:#ffffff;flex-wrap:wrap}
+.vence-item b{font-size:14.5px}
+.vence-item span{font-size:13px;color:var(--mut)}
+.classic-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pstat-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:680px){.pstat-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="panel-head">
+  <div class="panel-head-in">
+    <a class="brand" href="index.html"><img src="assets/simbolo-dos-cumbres.webp" alt="Logo de PixelAndina"><span>Pixel<em>Andina</em></span></a>
+    <span class="panel-tag">Panel interno</span>
+    <a class="panel-back" href="index.html">← Volver a la web</a>
+  </div>
+</header>
+
+<section class="sec" style="padding-top:64px;min-height:70vh">
+  <div class="wrap">
+
+    <!-- Ingreso de administrador (Firebase Auth) -->
+    <div class="lock-box" id="lockBox">
+      <div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h2 style="font-size:24px;margin-bottom:8px">Panel interno</h2>
+      <p class="small" style="font-size:14px">Zona privada de PixelAndina: prospectos en su prueba de 7 días, clientes y el resumen del negocio, en una sola página. Acceso solo para el administrador.</p>
+      <form id="lockForm">
+        <input type="email" id="loginEmail" placeholder="Tu correo" autocomplete="username" aria-label="Tu correo" style="margin-bottom:10px">
+        <input type="password" id="loginPass" placeholder="Tu contraseña" autocomplete="current-password" aria-label="Tu contraseña">
+        <p class="f-error" id="lockErr"></p>
+        <button type="submit" class="btn btn-amber" style="width:100%">Entrar</button>
+      </form>
+      <p class="small" style="margin-top:16px">Sin tu sesión de administrador, esta página no muestra ningún dato.</p>
+    </div>
+
+    <!-- Sesión válida pero no administradora -->
+    <div id="deniedView" style="display:none">
+      <div class="lock-box">
+        <div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></div>
+        <h2 style="font-size:24px;margin-bottom:8px">Esta zona es solo para PixelAndina</h2>
+        <p class="small" style="font-size:14px">Ahora mismo estás conectado como <b id="deniedEmail" style="color:var(--sub)"></b>, que es una cuenta de cliente — por eso no puedes entrar aquí: no es un problema de tu contraseña, es la cuenta que está activa en este navegador. Para abrir el panel interno, cierra esta sesión y entra con tu correo de administrador de PixelAndina.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+          <button type="button" class="btn btn-amber btn-sm" id="btnSwitchAdmin">Cerrar sesión y entrar como administrador</button>
+          <a class="btn btn-white btn-sm" href="clientes.html">Ir a mi panel de cliente</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel interno (solo administrador) -->
+    <div id="panelView" style="display:none">
+      <div class="admin-bar">
+        <div>
+          <p class="eyebrow amber" style="margin-bottom:6px">Vista interna · Solo PixelAndina</p>
+          <h2 style="font-size:30px">Panel interno</h2>
+          <p class="small" style="margin-top:6px">Sesión iniciada como <b style="color:var(--sub)" id="adminEmail"></b>. Todo se actualiza en vivo.</p>
+        </div>
+        <div class="admin-tools">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnLogout">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Secciones del panel interno">
+        <button type="button" class="tab on" data-tab="prospectos" role="tab">Prospectos <span class="cnt" id="cntPruebas">0</span></button>
+        <button type="button" class="tab" data-tab="clientes" role="tab">Clientes <span class="cnt" id="cntClientes">0</span></button>
+        <button type="button" class="tab" data-tab="panel" role="tab">Panel</button>
+      </nav>
+
+      <!-- ============ PESTAÑA PROSPECTOS: pruebas gratis de 7 días ============ -->
+      <section class="tabpane on" id="pane-prospectos">
+        <div class="pane-head">
+          <div>
+            <h2>Prospectos en prueba</h2>
+            <p>Solo los negocios que están probando su muestra gratis de 7 días. Cuando la prueba termina no se borra nada: queda en el historial como convertido, rechazó o venció sin respuesta.</p>
+          </div>
+          <button type="button" class="btn btn-green" id="btnNuevaPrueba">+ Agregar prospecto en prueba</button>
+        </div>
+
+        <div class="form-card" id="pruebaFormCard" style="display:none;margin-bottom:26px">
+          <h2 id="prTitle">Agregar prospecto en prueba</h2>
+          <p>Se registra al entregar la muestra: la fecha de vencimiento se calcula sola (7 días), pero la puedes ajustar.</p>
+          <form id="prForm">
+            <div class="f-row">
+              <div class="f-field">
+                <label for="prNegocio">Negocio *</label>
+                <input type="text" id="prNegocio" placeholder="Ej.: Florería La Esperanza" autocomplete="off">
+              </div>
+              <div class="f-field">
+                <label for="prContacto">WhatsApp / contacto</label>
+                <input type="text" id="prContacto" placeholder="Ej.: +593 99 000 0000" autocomplete="off">
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="f-field">
+                <label for="prNicho">Nicho</label>
+                <input type="text" id="prNicho" placeholder="Ej.: Floristería" autocomplete="off">
+              </div>
+              <div class="f-field">
+                <label for="prCiudad">Ciudad</label>
+                <input type="text" id="prCiudad" placeholder="Ej.: Guayaquil" autocomplete="off">
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="f-field">
+                <label for="prEntrega">Fecha en que se entregó la muestra *</label>
+                <input type="date" id="prEntrega">
+              </div>
+              <div class="f-field">
+                <label for="prVence">Fecha en que vence la prueba *</label>
+                <input type="date" id="prVence">
+              </div>
+            </div>
+            <div class="f-field">
+              <label for="prEnlace">Enlace de la muestra <small>(lo abre el botón «Ver entrega»)</small></label>
+              <input type="text" id="prEnlace" placeholder="https://…" autocomplete="off">
+            </div>
+            <div class="f-row">
+              <div class="f-field">
+                <label for="prPrecio">Precio conversado <small>(opcional: solo si ya se habló de precio)</small></label>
+                <input type="number" id="prPrecio" min="0" step="0.01" placeholder="Ej.: 29">
+              </div>
+              <div class="f-field">
+                <label for="prEstado">Estado</label>
+                <select id="prEstado">
+                  <option>En prueba</option>
+                  <option>Convertido</option>
+                  <option>Rechazó</option>
+                  <option>Venció sin respuesta</option>
+                </select>
+              </div>
+            </div>
+            <div class="f-field">
+              <label for="prNotas">Notas <small>(opcional)</small></label>
+              <textarea id="prNotas" placeholder="Ej.: Pidió ajustes de colores; se le entregan mañana."></textarea>
+            </div>
+            <p class="f-error" id="prErr"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="submit" class="btn btn-green" id="prSave">Guardar prospecto</button>
+              <button type="button" class="btn btn-ghost" id="prCancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tgrid" id="pruebasActivas"></div>
+        <div class="empty-box" id="emptyPruebas" style="display:none">
+          <p style="font-size:16px;color:var(--sub);margin-bottom:8px">Nadie está en prueba ahora mismo.</p>
+          <p>Cuando entregues una muestra gratis de 7 días, agrégala con el botón de arriba y aquí verás cuánto le queda.</p>
+        </div>
+
+        <h3 class="subhead">Historial de pruebas terminadas</h3>
+        <div class="tgrid" id="pruebasHistorial"></div>
+        <div class="empty-box" id="emptyHistorial">
+          <p>Todavía no hay pruebas terminadas: aquí quedarán las que se conviertan, rechacen o venzan sin respuesta.</p>
+        </div>
+      </section>
+
+      <!-- ============ PESTAÑA CLIENTES: los que ya compraron ============ -->
+      <section class="tabpane" id="pane-clientes">
+        <div class="pane-head">
+          <div>
+            <h2>Clientes</h2>
+            <p>Los negocios que ya compraron: qué se les vendió, cuánto se les cobró, cómo va el pago y el enlace a lo entregado.</p>
+          </div>
+          <button type="button" class="btn btn-green" id="btnNuevoCliente">+ Agregar cliente</button>
+        </div>
+
+        <div class="form-card" id="clienteFormCard" style="display:none;margin-bottom:26px">
+          <h2 id="clTitle">Agregar cliente</h2>
+          <p>La ficha de venta del cliente. El panel que el cliente ve con su propio acceso se sigue manejando en «Proyectos y soporte» (enlace al pie de la pestaña Panel).</p>
+          <form id="clForm">
+            <div class="f-row">
+              <div class="f-field">
+                <label for="clNegocio">Negocio *</label>
+                <input type="text" id="clNegocio" placeholder="Ej.: El Clóset de las 3 hermanas" autocomplete="off">
+              </div>
+              <div class="f-field">
+                <label for="clContacto">WhatsApp / contacto</label>
+                <input type="text" id="clContacto" placeholder="Ej.: +593 96 000 0000" autocomplete="off">
+              </div>
+            </div>
+            <div class="f-field">
+              <label for="clProducto">Qué se le vendió *</label>
+              <input type="text" id="clProducto" placeholder="Ej.: Web con catálogo y carrito por WhatsApp + panel de administración" autocomplete="off">
+            </div>
+            <div class="f-row">
+              <div class="f-field">
+                <label for="clCobrado">Cuánto se le cobró ($) *</label>
+                <input type="number" id="clCobrado" min="0" step="0.01" placeholder="Ej.: 199.96">
+              </div>
+              <div class="f-field">
+                <label for="clEstadoPago">Estado de pago</label>
+                <select id="clEstadoPago">
+                  <option>Pagado completo</option>
+                  <option>Anticipo pagado</option>
+                  <option>Pendiente</option>
+                </select>
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="f-field">
+                <label for="clFechaEntrega">Fecha de entrega</label>
+                <input type="date" id="clFechaEntrega">
+              </div>
+              <div class="f-field">
+                <label for="clEnlace">Enlace de la entrega <small>(lo abre el botón «Ver entrega»)</small></label>
+                <input type="text" id="clEnlace" placeholder="https://…" autocomplete="off">
+              </div>
+            </div>
+            <div class="f-field">
+              <label for="clNotas">Notas <small>(opcional)</small></label>
+              <textarea id="clNotas" placeholder="Ej.: Soporte ofrecido, no contratado."></textarea>
+            </div>
+            <p class="f-error" id="clErr"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="submit" class="btn btn-green" id="clSave">Guardar cliente</button>
+              <button type="button" class="btn btn-ghost" id="clCancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="tgrid" id="clientesLista"></div>
+        <div class="empty-box" id="emptyClientes" style="display:none">
+          <p style="font-size:16px;color:var(--sub);margin-bottom:8px">Todavía no hay clientes registrados.</p>
+          <p>Cuando un prospecto en prueba compre, pásalo desde su tarjeta en la pestaña Prospectos o agrégalo con el botón de arriba.</p>
+        </div>
+      </section>
+
+      <!-- ============ PESTAÑA PANEL: resumen vivo ============ -->
+      <section class="tabpane" id="pane-panel">
+        <div class="pane-head">
+          <div>
+            <h2>Resumen de PixelAndina</h2>
+            <p>Calculado en vivo de las pestañas Prospectos y Clientes: ninguna cifra está escrita a mano.</p>
+          </div>
+        </div>
+        <div class="pstat">
+          <div><b id="stEnPrueba">0</b><span>prospectos en prueba ahora</span></div>
+          <div><b id="stVencenSemana">0</b><span>pruebas que vencen esta semana</span></div>
+          <div><b id="stClientes">0</b><span>clientes que ya compraron</span></div>
+          <div><b id="stCobrado">$0</b><span>total cobrado (pagado completo)</span></div>
+        </div>
+        <div class="pstat pstat-3">
+          <div><b id="stConvertidos">0</b><span>pruebas convertidas en cliente</span></div>
+          <div><b id="stCerradas">0</b><span>pruebas cerradas sin compra</span></div>
+          <div><b id="stPorCobrar">$0</b><span>en ventas aún no pagadas completo</span></div>
+        </div>
+
+        <h3 class="subhead">Vencen pronto</h3>
+        <div class="vence-list" id="vencenLista"></div>
+        <div class="empty-box" id="emptyVencen">
+          <p>Ninguna prueba vence en los próximos 7 días.</p>
+        </div>
+
+        <h3 class="subhead">Herramientas que se conservan</h3>
+        <p class="small" style="margin-bottom:12px">Este panel es la entrada interna única. Las vistas anteriores siguen existiendo fuera del menú, porque alimentan otras cosas: las solicitudes del formulario web y el panel que cada cliente ve con su propio acceso (proyectos, acuerdos, avances y soporte).</p>
+        <div class="classic-links">
+          <a class="btn btn-white btn-sm" href="prospectos.html">Solicitudes del formulario web</a>
+          <a class="btn btn-white btn-sm" href="admin-clientes.html">Proyectos y soporte de clientes</a>
+          <a class="btn btn-white btn-sm" href="clientes.html">Ver el panel de clientes</a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 PixelAndina · Panel interno</span>
+      <span>Hecho en Guayaquil, Ecuador · PixelAndina</span>
+      <span><a href="panel-interno.html">Panel interno</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="assets/firebase-config.js"></script>
+<script src="assets/panel-interno.js"></script>
+</body>
+</html>
