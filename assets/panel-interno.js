@@ -66,12 +66,34 @@
       enlaceMuestra:"https://aquimis-lab.github.io/pixelandina-demos/muestras/gimnasio-activos/",
       notas:"Muestra con 13 planes y 5 sedes; entrega el 1 de diciembre. Pedirle que confirme precios y horarios." }
   ];
+  /* Historial real y confirmado de El Clóset: cada construcción y
+     actualización con su valor cobrado y su valor de referencia.
+     Totales: cobrado $199.96 · referencia $239.96. */
+  var SEMILLA_HISTORIAL_CLOSET = [
+    { fecha:"2026-11-26", tipo:"Construcción", cobrado:69, referencia:69,
+      descripcion:"Web catálogo de la tienda. Categorías: Perfumería, Ropa, Accesorios de belleza, Hogar, Maquillaje, Zapatos, Juguetería y Ofertas. Acento morado sobre blanco limpio. Carrito con pedido por WhatsApp al número de la tienda (+593 96 305 7331). Pago por transferencia o efectivo." },
+    { fecha:"2026-11-26", tipo:"Construcción", cobrado:129, referencia:129,
+      descripcion:"Panel de administración en el dominio de la clienta (/admin.html, Firebase el-closet-3-hermanas): productos por dueña (Lissette, Saira y Marjorie), ventas mixtas compartidas, resumen por hermana y corte semanal. Acceso con usuario nombre.apellido y clave cambiable." },
+    { fecha:"2026-11-26", tipo:"Entrega", cobrado:1.96, referencia:1.96,
+      descripcion:"Dominio elclosetdelas3hermanas.online (primer año).",
+      notas:"Renovación $28,84/año. Total del proyecto: $199,96, pagado completo (anticipo $79,98 + saldo $119,98)." },
+    { fecha:"2026-11-27", tipo:"Actualización", cobrado:0, referencia:20,
+      descripcion:"Botones de aviso de pedido por dueña, publicados en vivo: cada pedido avisa al WhatsApp de la dueña según el prefijo SKU de sus productos.",
+      notas:"El add-on «Avisos por dueña» ($20) fue anulado como cortesía por Anthony el 2026-11-28." },
+    { fecha:"2026-11-27", tipo:"Actualización", cobrado:0, referencia:10,
+      descripcion:"Acceso al panel creado para las tres hermanas y enviado.",
+      notas:"Cortesía, sin cobro." },
+    { fecha:"2026-12-01", tipo:"Actualización", cobrado:0, referencia:10,
+      descripcion:"Eliminación del abono/apartado en la tienda, el panel y los textos: los pagos quedan solo por transferencia y efectivo. Republicado y verificado en vivo.",
+      notas:"Ajuste menor, incluido en la entrega." }
+  ];
   var SEMILLA_CLIENTES = [
     { negocio:"El Clóset de las 3 hermanas", contacto:"+593 96 305 7331",
       producto:"Web con catálogo y carrito por WhatsApp + panel de administración + dominio (1 año)",
       cobrado:199.96, estadoPago:"Pagado completo", fechaEntrega:"2026-11-26",
       enlaceEntrega:"https://elclosetdelas3hermanas.online/",
-      notas:"Anticipo $79.98 y saldo $119.98 pagados. Soporte de $5/mes ofrecido, no contratado." }
+      notas:"Anticipo $79.98 y saldo $119.98 pagados. Soporte de $5/mes ofrecido, no contratado.",
+      historial: SEMILLA_HISTORIAL_CLOSET }
   ];
 
   /* ---------- Estado ---------- */
@@ -287,9 +309,11 @@
       "<div class='acts'>" +
         (c.enlaceEntrega ? "<a class='btn btn-green btn-sm' href='" + esc(c.enlaceEntrega) + "' target='_blank' rel='noopener'>Ver entrega</a>" : "<span class='chip'>Sin enlace de entrega</span>") +
         "<button type='button' class='btn btn-ghost btn-sm' data-edit-cliente='" + esc(c.docId) + "'>Editar</button>" +
+        "<button type='button' class='btn btn-ghost btn-sm' data-hist-toggle='" + esc(c.docId) + "' aria-expanded='" + (histEstaAbierto(c.docId) ? "true" : "false") + "'>Historial " + (histEstaAbierto(c.docId) ? "▴" : "▾") + "</button>" +
         "<span style='flex:1'></span>" +
         "<button type='button' class='btn btn-ghost btn-sm' data-del-cliente='" + esc(c.docId) + "'>Eliminar</button>" +
-      "</div>";
+      "</div>" +
+      (histEstaAbierto(c.docId) ? seccionHistorial(c) : "");
     return div;
   }
   function renderClientes(){
@@ -310,6 +334,54 @@
         if(!c) return;
         if(!confirm("¿Eliminar la ficha de cliente «" + (c.negocio || "") + "»? Esto solo borra la ficha de venta de este panel; no toca el panel del cliente ni sus acuerdos.")) return;
         colDelete("clientes", c.docId).catch(function(){ alert("No se pudo eliminar. Inténtalo de nuevo."); });
+      });
+    });
+    cont.querySelectorAll("[data-hist-toggle]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var ui = histEstado(b.getAttribute("data-hist-toggle"));
+        ui.abierto = !ui.abierto;
+        renderAll();
+      });
+    });
+    cont.querySelectorAll("[data-hist-edit]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-hist-cliente");
+        var idx = Number(b.getAttribute("data-hist-edit"));
+        var c = null;
+        clientes.forEach(function(x){ if(x.docId === id) c = x; });
+        if(!c) return;
+        var e = histDe(c)[idx];
+        if(!e) return;
+        var ui = histEstado(id);
+        ui.abierto = true;
+        ui.editIdx = idx;
+        ui.draft = {
+          fecha: e.fecha || hoyGY(),
+          tipo: e.tipo || "Actualización",
+          descripcion: e.descripcion || "",
+          cobrado: (e.cobrado != null ? String(e.cobrado) : ""),
+          referencia: (e.referencia != null ? String(e.referencia) : ""),
+          notas: e.notas || ""
+        };
+        renderAll();
+      });
+    });
+    cont.querySelectorAll("[data-hist-cancel]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var ui = histEstado(b.getAttribute("data-hist-cancel"));
+        ui.editIdx = null;
+        ui.draft = null;
+        renderAll();
+      });
+    });
+    cont.querySelectorAll("[data-hist-form]").forEach(function(f){
+      var id = f.getAttribute("data-hist-form");
+      f.addEventListener("input", function(){
+        histEstado(id).draft = leerFormHist(f);
+      });
+      f.addEventListener("submit", function(ev){
+        ev.preventDefault();
+        guardarEntradaHist(id, f);
       });
     });
   }
@@ -344,6 +416,146 @@
     document.getElementById("clSave").textContent = "Guardar cambios";
     formErr("clErr", "");
     mostrarFormCliente(true);
+  }
+
+  /* ---------- Historial por cliente (campo «historial» del documento) ----------
+     Cada entrada: { fecha, tipo, descripcion, cobrado, referencia, notas }.
+     Vive dentro del propio documento del cliente en Firestore (las reglas
+     v3 ya dan acceso total al administrador sobre «clientes»), así que no
+     hace falta ninguna colección nueva. El estado de la interfaz (sección
+     abierta, entrada en edición y borrador del formulario) se guarda por
+     docId fuera del DOM, para que un re-render en vivo no borre lo que el
+     administrador está escribiendo. */
+  var TIPOS_HIST = ["Construcción","Actualización","Entrega","Ajuste"];
+  var histUI = {};   /* docId -> { abierto, editIdx, draft } */
+  function histEstado(id){
+    if(!histUI[id]) histUI[id] = { abierto:false, editIdx:null, draft:null };
+    return histUI[id];
+  }
+  function histEstaAbierto(id){ return !!histEstado(id).abierto; }
+  function histDe(c){ return (c && Array.isArray(c.historial)) ? c.historial : []; }
+  function chipTipo(t){
+    var cls = t === "Construcción" ? "conv" : t === "Actualización" ? "ok" : t === "Entrega" ? "warn" : "";
+    return "<span class='chip " + cls + "'>" + esc(t || "—") + "</span>";
+  }
+  function histBorrador(id){
+    var ui = histEstado(id);
+    if(!ui.draft){
+      ui.draft = { fecha: hoyGY(), tipo: "Actualización", descripcion: "", cobrado: "", referencia: "", notas: "" };
+    }
+    return ui.draft;
+  }
+  function seccionHistorial(c){
+    var ui = histEstado(c.docId);
+    var entradas = histDe(c).map(function(e, i){ return { e: e, idx: i }; });
+    entradas.sort(function(a, b){ return String(a.e.fecha || "").localeCompare(String(b.e.fecha || "")); });
+    var totC = 0, totR = 0;
+    histDe(c).forEach(function(e){
+      totC += Number(e.cobrado) || 0;
+      if(e.referencia != null && e.referencia !== "") totR += Number(e.referencia) || 0;
+    });
+    var d = histBorrador(c.docId);
+    var editando = ui.editIdx != null;
+    var opciones = TIPOS_HIST.map(function(t){
+      return "<option" + (t === d.tipo ? " selected" : "") + ">" + esc(t) + "</option>";
+    }).join("");
+    var html = "<div class='hist'>";
+    if(!entradas.length){
+      html += "<p class='hist-vacio'>Sin movimientos registrados todavía.</p>";
+    } else {
+      html += "<div class='hist-list'>";
+      entradas.forEach(function(it){
+        var e = it.e;
+        var cobrado = Number(e.cobrado) || 0;
+        html += "<div class='hist-item'>" +
+          "<div class='hist-top'>" + chipTipo(e.tipo) +
+            "<span class='hist-fecha'>" + esc(fmtFecha(e.fecha)) + "</span>" +
+            (cobrado === 0 ? "<span class='chip cort'>Cortesía</span>" : "") +
+            "<button type='button' class='hist-edit-btn' data-hist-edit='" + it.idx + "' data-hist-cliente='" + esc(c.docId) + "'>Editar</button>" +
+          "</div>" +
+          "<p class='hist-desc'>" + esc(e.descripcion || "") + "</p>" +
+          "<div class='hist-vals'>" +
+            "<span>Cobrado: <b>" + esc(fmtMoney(cobrado)) + "</b></span>" +
+            (e.referencia != null && e.referencia !== "" ? "<span>Valor de referencia: <b>" + esc(fmtMoney(e.referencia)) + "</b></span>" : "") +
+          "</div>" +
+          (e.notas ? "<p class='hist-notas'>" + esc(e.notas) + "</p>" : "") +
+        "</div>";
+      });
+      html += "</div>" +
+        "<div class='hist-totales'>" +
+          "<span>Total cobrado: <b class='money'>" + esc(fmtMoney(totC)) + "</b></span>" +
+          "<span>Total en valores de referencia: <b>" + esc(fmtMoney(totR)) + "</b></span>" +
+        "</div>";
+    }
+    html += "<form class='hist-form' data-hist-form='" + esc(c.docId) + "'>" +
+      "<h4>" + (editando ? "Editar entrada del historial" : "Añadir al historial") + "</h4>" +
+      "<div class='f-row'>" +
+        "<div class='f-field'><label>Fecha</label><input type='date' data-hf='fecha' value='" + esc(d.fecha) + "'></div>" +
+        "<div class='f-field'><label>Tipo</label><select data-hf='tipo'>" + opciones + "</select></div>" +
+      "</div>" +
+      "<div class='f-field'><label>Descripción</label><textarea data-hf='descripcion' rows='3' placeholder='Qué se hizo, con sus criterios y detalle'>" + esc(d.descripcion) + "</textarea></div>" +
+      "<div class='f-row'>" +
+        "<div class='f-field'><label>Valor cobrado ($)</label><input type='number' data-hf='cobrado' min='0' step='0.01' value='" + esc(d.cobrado) + "' placeholder='0'></div>" +
+        "<div class='f-field'><label>Valor de referencia ($) <small>(opcional: lo que se cobraría por esto)</small></label><input type='number' data-hf='referencia' min='0' step='0.01' value='" + esc(d.referencia) + "' placeholder='Ej.: 20'></div>" +
+      "</div>" +
+      "<div class='f-field'><label>Notas <small>(opcional)</small></label><input type='text' data-hf='notas' value='" + esc(d.notas) + "' autocomplete='off'></div>" +
+      "<p class='f-error' data-hf-err></p>" +
+      "<div style='display:flex;gap:8px;flex-wrap:wrap'>" +
+        "<button type='submit' class='btn btn-green btn-sm'>" + (editando ? "Guardar cambios" : "Guardar en el historial") + "</button>" +
+        (editando ? "<button type='button' class='btn btn-ghost btn-sm' data-hist-cancel='" + esc(c.docId) + "'>Cancelar edición</button>" : "") +
+      "</div>" +
+    "</form></div>";
+    return html;
+  }
+  function leerFormHist(f){
+    function v(nombre){
+      var el = f.querySelector("[data-hf='" + nombre + "']");
+      return el ? el.value : "";
+    }
+    return { fecha: v("fecha"), tipo: v("tipo"), descripcion: v("descripcion"),
+             cobrado: v("cobrado"), referencia: v("referencia"), notas: v("notas") };
+  }
+  function guardarEntradaHist(id, f){
+    var c = null;
+    clientes.forEach(function(x){ if(x.docId === id) c = x; });
+    if(!c) return;
+    var errEl = f.querySelector("[data-hf-err]");
+    function err(msg){ if(errEl){ errEl.textContent = msg; errEl.classList.add("show"); } }
+    if(errEl){ errEl.textContent = ""; errEl.classList.remove("show"); }
+    var d = leerFormHist(f);
+    var descripcion = (d.descripcion || "").trim();
+    var cobradoTxt = (d.cobrado == null ? "" : String(d.cobrado)).trim();
+    var refTxt = (d.referencia == null ? "" : String(d.referencia)).trim();
+    if(!d.fecha) return err("Pon la fecha del movimiento.");
+    if(!descripcion) return err("Escribe la descripción de lo que se hizo.");
+    if(cobradoTxt === "" || isNaN(Number(cobradoTxt))) return err("Escribe el valor cobrado (puede ser 0 si fue cortesía).");
+    if(refTxt !== "" && isNaN(Number(refTxt))) return err("El valor de referencia debe ser un número.");
+    var entrada = {
+      fecha: d.fecha,
+      tipo: d.tipo || "Actualización",
+      descripcion: descripcion,
+      cobrado: Number(cobradoTxt),
+      referencia: refTxt === "" ? null : Number(refTxt),
+      notas: (d.notas || "").trim()
+    };
+    var arr = histDe(c).slice();
+    var ui = histEstado(id);
+    if(ui.editIdx != null && arr[ui.editIdx]) arr[ui.editIdx] = entrada;
+    else arr.push(entrada);
+    var datos = { historial: arr };
+    if(!PREVIEW) datos.actualizadoEn = stamp();
+    var btn = f.querySelector("button[type='submit']");
+    if(btn) btn.disabled = true;
+    colUpdate("clientes", id, datos).then(function(){
+      ui.editIdx = null;
+      ui.draft = null;
+      ui.abierto = true;
+      if(!PREVIEW) c.historial = arr;   /* reflejo inmediato; el snapshot lo confirma */
+      renderAll();
+    }).catch(function(){
+      if(btn) btn.disabled = false;
+      err("No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.");
+    });
   }
 
   /* ---------- Render: Panel (resumen vivo) ---------- */
@@ -404,6 +616,7 @@
         if(res[1].empty){
           SEMILLA_CLIENTES.forEach(function(s){
             var d = {}; for(var k in s) d[k] = s[k];
+            if(d.historial) d.historial = JSON.parse(JSON.stringify(d.historial));
             d.creadoEn = stamp(); d.actualizadoEn = stamp();
             ops.push(db.collection("clientes").add(d));
           });
@@ -413,6 +626,33 @@
         });
       });
     }).catch(function(){ /* si las reglas aún no cubren las colecciones nuevas, la siembra se reintenta en la próxima entrada */ });
+  }
+
+  /* ---------- Siembra del historial de El Clóset (independiente, una sola vez) ----------
+     El cliente pudo haber sido creado antes de que existiera el campo
+     «historial» (por la siembra principal o a mano). Con su propio
+     marcador meta/sembradoHistorialV1: si el cliente existe y su
+     historial está ausente o vacío, se lo escribe; si ya tiene
+     historial, solo pone el marcador; si el cliente aún no existe,
+     no marca nada (la siembra principal ya lo crea con historial). */
+  function sembrarHistorialSiFalta(){
+    if(PREVIEW || !db) return;
+    var metaRef = db.collection("meta").doc("sembradoHistorialV1");
+    metaRef.get().then(function(doc){
+      if(doc.exists) return;
+      return db.collection("clientes").where("negocio", "==", "El Clóset de las 3 hermanas").limit(1).get()
+        .then(function(snap){
+          if(snap.empty) return;   /* aún no existe el cliente: no se marca */
+          var d = snap.docs[0];
+          var data = d.data() || {};
+          var yaTiene = Array.isArray(data.historial) && data.historial.length > 0;
+          var op = yaTiene ? Promise.resolve()
+            : d.ref.update({ historial: JSON.parse(JSON.stringify(SEMILLA_HISTORIAL_CLOSET)), actualizadoEn: stamp() });
+          return op.then(function(){
+            return metaRef.set({ hecho: true, fecha: stamp() });
+          });
+        });
+    }).catch(function(){ /* se reintenta en la próxima entrada del administrador */ });
   }
 
   /* ---------- Suscripciones en vivo ---------- */
@@ -431,6 +671,7 @@
       renderAll();
     }, function(){ /* la pestaña de clientes queda como está */ });
     sembrarSiVacio();
+    sembrarHistorialSiFalta();
   }
   function stopListening(){
     if(unsubP){ unsubP(); unsubP = null; }
