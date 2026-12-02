@@ -75,6 +75,52 @@ select.estado-sel{font-family:inherit;font-size:13px;font-weight:600;color:var(-
 .hist-form input[type="text"],.hist-form input[type="date"],.hist-form input[type="number"],.hist-form select,.hist-form textarea{width:100%;background:#ffffff;border:1px solid var(--line-2);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:14px;font-family:inherit;outline:none;transition:.15s;box-sizing:border-box}
 .hist-form input:focus,.hist-form select:focus,.hist-form textarea:focus{border-color:var(--ind-l);box-shadow:0 0 0 3px rgba(79,70,229,.16)}
 .hist-form textarea{resize:vertical}
+/* Apartado Captaciones: sellos, rangos, tablas, embudo, fuentes y redes */
+.cap-sellos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cap-h4{font-size:14.5px;font-weight:700;margin:24px 0 10px;color:var(--txt)}
+.cap-rango{margin-bottom:20px}
+.cap-rango .cap-h4{margin-top:4px}
+.cap-rango .cap-h4 span{font-weight:500;color:var(--mut);font-size:13px}
+.pstat-5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:980px){.pstat-5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:680px){.pstat-5{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.pstat-5{grid-template-columns:1fr}}
+.cap-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius-s);background:#ffffff}
+.cap-table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.cap-table th,.cap-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.cap-table th:first-child,.cap-table td:first-child{text-align:left}
+.cap-table thead th{background:var(--bg-2);color:var(--sub);font-size:12.5px;font-weight:700}
+.cap-table tbody th{font-weight:600;color:var(--txt)}
+.cap-table tbody tr:last-child td,.cap-table tbody tr:last-child th{border-bottom:none}
+.cap-table input[type="number"]{min-width:76px}
+.cap-table input[type="text"]{width:100%;min-width:76px;background:#ffffff;border:1px solid var(--line-2);border-radius:10px;color:var(--txt);padding:12px 14px;font-size:15px;font-family:inherit;outline:none;transition:.15s;box-sizing:border-box}
+.cap-table input[type="text"]:focus{border-color:var(--ind-l);box-shadow:0 0 0 3px rgba(79,70,229,.16)}
+.cap-bar-row{display:grid;grid-template-columns:104px 1fr 54px;gap:10px;align-items:center;margin-bottom:8px;font-size:14px;color:var(--sub)}
+.cap-bar-row b{color:var(--txt);text-align:right;font-weight:700}
+.cap-bar{height:10px;border-radius:999px;background:var(--bg-3);overflow:hidden}
+.cap-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ind-l),var(--vio))}
+.cap-funnel{display:grid;gap:13px;max-width:640px}
+.cap-step-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--sub);margin-bottom:5px}
+.cap-step-top b{font-size:17px;color:var(--txt)}
+.cap-pct{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.cap-dia-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.cap-dia-bar label{font-size:13.5px;font-weight:600;color:var(--txt)}
+.cap-soc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.cap-soc{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cap-soc{grid-template-columns:1fr}}
+.cap-soc>div{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#ffffff;box-shadow:var(--sh-sm)}
+.cap-soc .nm{font-size:13px;font-weight:700;color:var(--ind);display:block;margin-bottom:6px}
+.cap-soc b{font-size:26px;letter-spacing:-.02em;color:var(--txt)}
+.cap-soc .sub{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
+.cap-soc .new{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:650;color:var(--green-xl)}
+.cap-soc .sin{font-size:14px;color:var(--mut)}
+.cap-fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+@media (max-width:760px){.cap-fgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.cap-fgrid{grid-template-columns:1fr}}
+.cap-ok{display:none;color:var(--green-xl);font-size:13.5px;font-weight:600;margin:4px 0 14px}
+.cap-ok.show{display:block}
+.cap-check{display:flex;gap:9px;align-items:center;font-size:14.5px;font-weight:550;color:var(--txt);cursor:pointer}
+.cap-check input{width:17px;height:17px;accent-color:var(--ind-l)}
 </style>
 </head>
 <body>
@@ -134,6 +180,7 @@ select.estado-sel{font-family:inherit;font-size:13px;font-weight:600;color:var(-
         <button type="button" class="tab on" data-tab="prospectos" role="tab">Prospectos <span class="cnt" id="cntPruebas">0</span></button>
         <button type="button" class="tab" data-tab="clientes" role="tab">Clientes <span class="cnt" id="cntClientes">0</span></button>
         <button type="button" class="tab" data-tab="panel" role="tab">Panel</button>
+        <button type="button" class="tab" data-tab="captaciones" role="tab">Captaciones</button>
       </nav>
 
       <!-- ============ PESTAÑA PROSPECTOS: pruebas gratis de 7 días ============ -->
@@ -330,6 +377,176 @@ select.estado-sel{font-family:inherit;font-size:13px;font-weight:600;color:var(-
         </div>
       </section>
 
+      <!-- ============ PESTAÑA CAPTACIONES: tráfico web, captación por canal y redes ============ -->
+      <section class="tabpane" id="pane-captaciones">
+        <div class="pane-head">
+          <div>
+            <h2>Captaciones</h2>
+            <p>El tráfico de la web y la captación por canal, día por día. Solo se muestra lo que está registrado: lo que falta aparece como «—», nunca como un cero inventado, y los totales dicen cuántos días con registro suman.</p>
+          </div>
+        </div>
+        <div class="cap-sellos">
+          <span class="chip" id="selloWeb">Tráfico web · Fuente: Umami · sin datos cargados aún</span>
+          <span class="chip" id="selloCanales">Captación por canal · Fuente: registro de prospectos y cortes de los chats · sin datos cargados aún</span>
+          <span class="chip" id="selloSocial">Redes sociales · Fuente: cortes verificados de cada plataforma · sin datos cargados aún</span>
+        </div>
+
+        <h3 class="subhead">Tráfico web</h3>
+        <div id="capWebContenido">
+          <div id="capRangos"></div>
+          <h4 class="cap-h4">Fuentes de llegada · últimos 7 días</h4>
+          <div id="capFuentes"></div>
+          <h4 class="cap-h4">Día por día · últimos 14 días con registro</h4>
+          <div class="cap-table-wrap">
+            <table class="cap-table">
+              <thead>
+                <tr><th>Fecha</th><th>Visitas</th><th>Visitantes</th><th>Páginas vistas</th><th>Clics a WhatsApp</th><th>Clics a Hotmart</th></tr>
+              </thead>
+              <tbody id="capTablaWeb"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="empty-box" id="capWebVacio" style="display:none">
+          <p>Todavía no hay tráfico web cargado. Cuando registres el primer corte del día con datos de Umami, aquí verás las visitas, los clics y las fuentes.</p>
+        </div>
+
+        <h3 class="subhead">Captación por canal</h3>
+        <div id="capCanalesContenido">
+          <div class="cap-dia-bar">
+            <label for="capDiaSel">Día</label>
+            <select id="capDiaSel" class="estado-sel"></select>
+            <span id="capParcialChip"></span>
+          </div>
+          <div class="cap-table-wrap">
+            <table class="cap-table">
+              <thead>
+                <tr><th>Canal</th><th>Contactados</th><th>Respuestas</th><th>Tasa de respuesta</th><th>Interesados</th><th>Muestras pedidas</th><th>Muestras entregadas</th><th>Ventas</th><th>Ventas $</th></tr>
+              </thead>
+              <tbody id="capTablaCanales"></tbody>
+            </table>
+          </div>
+          <h4 class="cap-h4">Embudo del día · suma de todos los canales</h4>
+          <div class="cap-funnel" id="capEmbudo"></div>
+          <p class="small" id="capNotasDia" style="display:none;margin-top:14px"></p>
+        </div>
+        <div class="empty-box" id="capCanalesVacio" style="display:none">
+          <p>Todavía no hay captación por canal registrada. Cuando registres el primer corte con datos de canales, aquí verás la tabla por canal y el embudo del día.</p>
+        </div>
+
+        <h3 class="subhead">Redes sociales</h3>
+        <p class="small" style="margin-bottom:14px">Seguidores por plataforma según el día elegido arriba; si una plataforma no tiene corte ese día, se muestra su último día con datos y se indica la fecha.</p>
+        <div class="cap-soc" id="capSocial"></div>
+        <div class="empty-box" id="capSocialVacio" style="display:none">
+          <p>Todavía no hay seguidores registrados de ninguna plataforma. Cuando registres el primer corte con datos de redes, aquí verás una tarjeta por plataforma.</p>
+        </div>
+
+        <h3 class="subhead">Corte del día</h3>
+        <div class="form-card">
+          <h2>Registrar el corte</h2>
+          <p>Todos los campos son opcionales: lo que dejes vacío no se escribe ni borra lo que ese día ya tenga guardado. Cada bloque (web, canales, redes) actualiza solo su propio sello de actualización, y su método de lectura se guarda solo cuando ese bloque trae datos, igual que el sello.</p>
+          <form id="capForm">
+            <div class="f-field" style="max-width:250px">
+              <label for="capFecha">Fecha del corte *</label>
+              <input type="date" id="capFecha">
+            </div>
+
+            <h4 class="cap-h4">Web · tráfico del día (Umami)</h4>
+            <div class="cap-fgrid">
+              <div class="f-field">
+                <label for="capW-visitas">Visitas</label>
+                <input type="number" id="capW-visitas" min="0" step="1" placeholder="—">
+              </div>
+              <div class="f-field">
+                <label for="capW-visitantes">Visitantes</label>
+                <input type="number" id="capW-visitantes" min="0" step="1" placeholder="—">
+              </div>
+              <div class="f-field">
+                <label for="capW-paginas">Páginas vistas</label>
+                <input type="number" id="capW-paginas" min="0" step="1" placeholder="—">
+              </div>
+              <div class="f-field">
+                <label for="capW-clicsWhatsapp">Clics a WhatsApp</label>
+                <input type="number" id="capW-clicsWhatsapp" min="0" step="1" placeholder="—">
+              </div>
+              <div class="f-field">
+                <label for="capW-clicsHotmart">Clics a Hotmart</label>
+                <input type="number" id="capW-clicsHotmart" min="0" step="1" placeholder="—">
+              </div>
+            </div>
+            <h4 class="cap-h4">Web · fuentes de llegada del día</h4>
+            <div class="cap-fgrid">
+              <div class="f-field">
+                <label for="capF-instagram">Instagram</label>
+                <input type="number" id="capF-instagram" min="0" step="1" placeholder="—">
+              </div>
+              <div class="f-field">
+                <label for="capF-tiktok">TikTok</label>
+                <input type="number" id="capF-tiktok" min="0" step="1" placeholder="—">
+              </div>
+              <div class="f-field">
+                <label for="capF-facebook">Facebook</label>
+                <input type="number" id="capF-facebook" min="0" step="1" placeholder="—">
+              </div>
+              <div class="f-field">
+                <label for="capF-google">Google</label>
+                <input type="number" id="capF-google" min="0" step="1" placeholder="—">
+              </div>
+              <div class="f-field">
+                <label for="capF-directo">Directo</label>
+                <input type="number" id="capF-directo" min="0" step="1" placeholder="—">
+              </div>
+              <div class="f-field">
+                <label for="capF-otros">Otros</label>
+                <input type="number" id="capF-otros" min="0" step="1" placeholder="—">
+              </div>
+            </div>
+
+            <div class="f-field" style="max-width:340px;margin-top:14px">
+              <label for="capWebMetodo">Método de lectura · tráfico web</label>
+              <select id="capWebMetodo">
+                <option>API de Umami</option>
+                <option>Corte en el panel de Umami</option>
+              </select>
+            </div>
+
+            <h4 class="cap-h4">Canales · captación del día</h4>
+            <div class="cap-table-wrap" style="margin-bottom:6px">
+              <div id="capFormCanales"></div>
+            </div>
+            <div class="f-field" style="max-width:340px;margin-top:14px">
+              <label for="capCanalesMetodo">Método de lectura · captación por canal</label>
+              <select id="capCanalesMetodo">
+                <option>Registro interno y cortes de los chats</option>
+              </select>
+            </div>
+
+            <h4 class="cap-h4">Redes sociales · seguidores del día</h4>
+            <div class="cap-table-wrap" style="margin-bottom:6px">
+              <div id="capFormSocial"></div>
+            </div>
+            <div class="f-field" style="max-width:340px;margin-top:14px">
+              <label for="capSocialMetodo">Método de lectura · redes sociales</label>
+              <select id="capSocialMetodo">
+                <option>Conector</option>
+                <option>Corte verificado en la plataforma</option>
+                <option>Mixto (conector y cortes)</option>
+              </select>
+            </div>
+
+            <div class="f-field" style="margin-top:18px">
+              <label class="cap-check"><input type="checkbox" id="capParcial"> Corte parcial (el día aún está en curso)</label>
+            </div>
+            <div class="f-field">
+              <label for="capNotas">Notas del día <small>(opcional)</small></label>
+              <textarea id="capNotas" placeholder="Ej.: La pata de WhatsApp quedó parqueada hasta la tarde."></textarea>
+            </div>
+            <p class="f-error" id="capErr"></p>
+            <p class="cap-ok" id="capOk"></p>
+            <button type="submit" class="btn btn-green" id="capSave">Guardar corte</button>
+          </form>
+        </div>
+      </section>
+
     </div>
   </div>
 </section>
@@ -349,5 +566,6 @@ select.estado-sel{font-family:inherit;font-size:13px;font-weight:600;color:var(-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="assets/firebase-config.js"></script>
 <script src="assets/panel-interno.js"></script>
+<script src="assets/panel-captaciones.js"></script>
 </body>
 </html>

@@ -1,0 +1,139 @@
+rules_version = '2';
+
+// ============================================================
+// PixelAndina · Reglas de Firestore — UNIFICADAS v3
+// (prospectos + panel de clientes + panel interno)
+// ------------------------------------------------------------
+// ⚠ PENDIENTE DE PUBLICAR EN LA CONSOLA DE FIREBASE:
+// estas reglas son las unificadas actuales (prospectos,
+// proyectos, soporte) MÁS los bloques del panel interno
+// (pruebas, clientes, meta, captaciones). Sin publicar esta
+// versión, el
+// panel interno no podrá leer ni escribir sus colecciones
+// (las reglas vigentes deniegan todo lo no enumerado).
+//
+// Modelo de seguridad:
+//  · «prospectos»: el formulario público de ventas (ventas.html)
+//    solo puede CREAR documentos con la forma exacta de una
+//    solicitud (validación de campos). Nadie sin sesión puede
+//    leer, editar ni borrar nada. Solo el administrador lee,
+//    actualiza (marcar contactado) y borra.
+//  · «proyectos» (panel de clientes): cada cliente con sesión
+//    solo puede LEER el proyecto cuyo clienteEmail sea su propio
+//    correo. Crear, actualizar y borrar: solo el administrador.
+//  · «soporte» (panel de clientes): cada cliente solo puede leer
+//    los mensajes con su correo y CREAR mensajes suyos
+//    (de: "cliente"). Responder como PixelAndina, actualizar y
+//    borrar: solo el administrador.
+//  · «pruebas», «clientes» y «meta» (panel interno): acceso
+//    total SOLO del administrador; nadie más las ve.
+//  · «captaciones» (apartado Captaciones del panel interno):
+//    un documento por día con el tráfico web (Umami), la
+//    captación por canal y las redes sociales. Acceso total
+//    SOLO del administrador; nadie más la ve.
+//  · Administrador único: la cuenta de Firebase Auth cuyo
+//    correo sea el de abajo (función esAdmin).
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "tonnylve2@gmail.com";
+    }
+
+    function esTexto(valor, maximo) {
+      return valor is string && valor.size() > 0 && valor.size() <= maximo;
+    }
+
+    function prospectoValido(d) {
+      return d.keys().hasAll([
+          "id", "fechaISO", "fecha", "nombre", "negocio", "necesidad",
+          "presupuesto", "contacto", "mensaje", "origen", "estado", "creadoEn"
+        ])
+        && d.keys().hasOnly([
+          "id", "fechaISO", "fecha", "nombre", "negocio", "necesidad",
+          "presupuesto", "contacto", "mensaje", "origen", "estado", "creadoEn"
+        ])
+        && esTexto(d.nombre, 120)
+        && esTexto(d.contacto, 160)
+        && esTexto(d.necesidad, 120)
+        && d.negocio is string && d.negocio.size() <= 160
+        && d.presupuesto is string && d.presupuesto.size() <= 60
+        && d.mensaje is string && d.mensaje.size() <= 2000
+        && d.fechaISO is string && d.fechaISO.size() <= 40
+        && d.fecha is string && d.fecha.size() <= 80
+        && d.id is string && d.id.size() <= 40
+        && d.estado == "Nuevo"
+        && d.origen is map
+        && d.creadoEn == request.time;
+    }
+
+    match /prospectos/{prospectoId} {
+      // Formulario público: solo crear, con la forma válida.
+      allow create: if prospectoValido(request.resource.data);
+      // Solo el administrador lee, actualiza y borra.
+      allow read, update, delete: if esAdmin();
+    }
+
+    // ---------- Panel de clientes ----------
+
+    match /proyectos/{proyectoId} {
+      // Lee el administrador, o el cliente dueño del proyecto
+      // (su correo de sesión == clienteEmail del documento).
+      allow read: if esAdmin()
+        || (request.auth != null
+            && request.auth.token.email == resource.data.clienteEmail);
+      // Crear, actualizar y borrar: solo el administrador.
+      allow create, update, delete: if esAdmin();
+    }
+
+    match /soporte/{mensajeId} {
+      // Lee el administrador, o el cliente dueño del hilo.
+      allow read: if esAdmin()
+        || (request.auth != null
+            && request.auth.token.email == resource.data.clienteEmail);
+      // Crea el administrador (respuestas de PixelAndina), o el
+      // cliente creando un mensaje SUYO (su correo y de: "cliente").
+      allow create: if esAdmin()
+        || (request.auth != null
+            && request.auth.token.email == request.resource.data.clienteEmail
+            && request.resource.data.de == "cliente");
+      // Actualizar y borrar: solo el administrador.
+      allow update, delete: if esAdmin();
+    }
+
+    // ---------- Panel interno (panel-interno.html) ----------
+
+    match /pruebas/{pruebaId} {
+      // Pruebas gratis de 7 días: solo el administrador.
+      allow read, create, update, delete: if esAdmin();
+    }
+
+    match /clientes/{clienteId} {
+      // Fichas de venta de clientes: solo el administrador.
+      // (No confundir con «proyectos», que es lo que cada
+      // cliente ve en su propio panel.)
+      allow read, create, update, delete: if esAdmin();
+    }
+
+    match /meta/{docId} {
+      // Marcadores internos (p. ej. la siembra inicial del panel).
+      allow read, create, update, delete: if esAdmin();
+    }
+
+    match /captaciones/{diaId} {
+      // Apartado «Captaciones» del panel interno: un documento
+      // por día (id = fecha «YYYY-MM-DD») con el tráfico web,
+      // la captación por canal y las redes sociales.
+      // Solo el administrador.
+      allow read, create, update, delete: if esAdmin();
+    }
+
+    // Todo lo demás, denegado por defecto.
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}
