@@ -1,11 +1,16 @@
 /* PixelAndina — Sofi en la web (botón flotante).
    Sofi atiende al visitante con el MISMO protocolo de ventas de WhatsApp
    («Pruébalo primero»): se presenta, conoce el negocio, ofrece la MUESTRA
-   GRATUITA de 7 días y recién con la muestra pedida registra al prospecto
-   en Firestore (colección «prospectos», misma forma que el formulario de
-   ventas) y lo pasa a WhatsApp con el resumen completo. Sin precios por
-   adelantado: si el visitante pregunta, responde con el ancla suave
-   («desde $29, según su necesidad») y vuelve a la muestra.
+   GRATUITA de 7 días y CIERRA EL ACUERDO EN EL MISMO CHAT (orden de
+   Anthony, 2026-12-03): servicio y precio cerrado ($69 según el rubro,
+   40% de anticipo por transferencia y 60% a la entrega), sin dirigir al
+   cliente a WhatsApp ni a Telegram para cerrar. El acuerdo —o la muestra,
+   si prefiere ver primero— queda registrado en Firestore (colección
+   «prospectos», misma forma que el formulario de ventas) y Sofi ejecuta
+   desde el panel: ella contacta al cliente a su WhatsApp con la muestra.
+   Sin precios por adelantado durante la conversación: si el visitante
+   pregunta, responde con el ancla suave («desde $29, según su
+   necesidad») y vuelve a la muestra.
    La cabecera y el botón se renombran a «Sofi» desde aquí, sin tocar
    el HTML de cada página. */
 (function(){
@@ -43,23 +48,25 @@
     tipo: "", tipoLabel: "",
     vende: "", ciudad: "",
     nombre: "", negocio: "", contacto: "",
-    catalogo: "", catalogoDetalle: ""
+    catalogo: "", catalogoDetalle: "",
+    acuerdo: ""
   };
+  function tipoActual(){ return tipoByKey(state.tipo || "otro"); }
 
   var TIPOS = [
-    { key:"tienda",   label:"Tienda o catálogo",        chip:"Tengo una tienda",
+    { key:"tienda",   label:"Tienda o catálogo",        chip:"Tengo una tienda",   servicio:"Tienda en línea con catálogo y pedidos por WhatsApp", precio:69,
       oportunidad:"Los negocios como el tuyo venden mucho por WhatsApp y redes, y cada pedido toma tiempo porque el cliente pregunta producto por producto. Con tu página propia con catálogo, el cliente ve todo, arma su pedido y te llega ordenado a tu WhatsApp." },
-    { key:"floreria", label:"Florería",                 chip:"Es una florería",
+    { key:"floreria", label:"Florería",                 chip:"Es una florería",    servicio:"Página web con catálogo de arreglos y pedidos", precio:69,
       oportunidad:"En una florería todo entra por los ojos: una página con tus arreglos en fotos grandes hace que el cliente elija en minutos y te pida directo, sin idas y vueltas por chat." },
-    { key:"comida",   label:"Comida o restaurante",     chip:"Comida o restaurante",
+    { key:"comida",   label:"Comida o restaurante",     chip:"Comida o restaurante", servicio:"Página web con menú y pedidos por WhatsApp", precio:69,
       oportunidad:"Con tu menú en una página propia, el cliente ve platos y precios y te pide en un toque — y ya no dependes de que te encuentren solo en las redes." },
-    { key:"belleza",  label:"Belleza o salón",          chip:"Belleza o salón",
+    { key:"belleza",  label:"Belleza o salón",          chip:"Belleza o salón",    servicio:"Página web con servicios y reservas por WhatsApp", precio:69,
       oportunidad:"En belleza, la clienta decide por lo que ve: una página con tus servicios y tus trabajos hace que reserve con confianza y sin tener que preguntar todo por chat." },
-    { key:"gimnasio", label:"Gimnasio",                 chip:"Es un gimnasio",
+    { key:"gimnasio", label:"Gimnasio",                 chip:"Es un gimnasio",     servicio:"Página web con planes y captación de inscritos", precio:69,
       oportunidad:"Un gimnasio se vende mostrando sus planes y su ambiente: con tu página, el interesado lo ve todo claro y te escribe listo para inscribirse." },
-    { key:"servicios",label:"Servicios",                chip:"Ofrezco servicios",
+    { key:"servicios",label:"Servicios",                chip:"Ofrezco servicios",  servicio:"Página web para tu negocio de servicios", precio:69,
       oportunidad:"Cuando alguien busca un servicio, confía más en quien tiene su página propia con todo claro: qué hace, en qué zona y cómo contactarlo en un toque." },
-    { key:"otro",     label:"Otro negocio",             chip:"Otro negocio",
+    { key:"otro",     label:"Otro negocio",             chip:"Otro negocio",       servicio:"Página web para tu negocio", precio:69,
       oportunidad:"Con una página propia tu negocio se ve serio y vende mejor: el cliente ve lo que ofreces y te escribe en un toque, sin depender solo de las redes." }
   ];
   function tipoByKey(k){ for(var i=0;i<TIPOS.length;i++) if(TIPOS[i].key===k) return TIPOS[i]; return TIPOS[6]; }
@@ -159,7 +166,28 @@
     ]);
   }
   function trasCatalogo(){
-    guardarYConfirmar();
+    proponerAcuerdo();
+  }
+  function chipsAcuerdo(){
+    return [
+      { label:"Sí, cerramos el acuerdo", act:"acuerdo:si" },
+      { label:"Primero quiero ver la muestra", act:"acuerdo:muestra" },
+      { label:"¿Qué incluye?", act:"acuerdo:incluye" }
+    ];
+  }
+  function proponerAcuerdo(){
+    var t = tipoActual();
+    state.step = "propuesta";
+    botSay("<p>Ahora cerremos el acuerdo <b>aquí mismo</b>, sin tener que ir a otro lado:</p>" +
+      "<p><b>1.</b> Te preparo tu muestra gratuita y la ves funcionando durante 7 días.<br>" +
+      "<b>2.</b> Si te gusta, la dejamos definitiva: <b>" + t.servicio + "</b> por <b>$" + t.precio + "</b> — pagas <b>40% de anticipo</b> por transferencia para empezar y el <b>60% a la entrega</b>.<br>" +
+      "<b>3.</b> Ese precio queda cerrado desde ahora, por escrito en tu registro.</p>" +
+      "<p><b>¿Cerramos con este acuerdo?</b></p>", 350);
+    setChips(chipsAcuerdo());
+  }
+  function queIncluye(){
+    botSay("<p>El paquete incluye: tu página con diseño a la medida de tu negocio, tu catálogo o tus servicios con fotos, botón de pedidos directo a tu WhatsApp, tu ubicación y tu contacto en un toque, y una capacitación corta para que la manejes sin ayuda. La muestra gratuita es esa misma página, en versión de prueba por 7 días.</p><p>¿Cerramos el acuerdo?</p>", 300);
+    setChips(chipsAcuerdo());
   }
 
   /* ---------- Registro del prospecto (misma forma que ventas.html) ---------- */
@@ -187,14 +215,18 @@
     };
   }
   function resumenConversacion(){
-    var partes = [
-      "Muestra gratuita pedida desde el chat web.",
-      "Tipo de negocio: " + state.tipoLabel + ".",
-      state.vende ? "Vende: " + state.vende + "." : "",
-      state.ciudad ? "Ciudad: " + state.ciudad + "." : "",
-      "Catálogo: " + state.catalogo + (state.catalogoDetalle ? " — " + state.catalogoDetalle : "") + "."
-    ];
-    return partes.filter(Boolean).join(" ").slice(0, 2000);
+    var t = tipoActual();
+    var partes = [];
+    if(state.acuerdo === "cerrado"){
+      partes.push("ACUERDO CERRADO EN EL CHAT WEB: " + t.servicio + " por $" + t.precio + " (40% de anticipo por transferencia, 60% a la entrega). El cliente aceptó el acuerdo en el chat. Primer paso: preparar su muestra gratuita.");
+    } else {
+      partes.push("Muestra gratuita pedida desde el chat web (el cliente prefirió ver primero la muestra; su precio cerrado si decide quedarse: $" + t.precio + ").");
+    }
+    partes.push("Tipo de negocio: " + state.tipoLabel + ".");
+    if(state.vende) partes.push("Vende: " + state.vende + ".");
+    if(state.ciudad) partes.push("Ciudad: " + state.ciudad + ".");
+    partes.push("Catálogo: " + state.catalogo + (state.catalogoDetalle ? " — " + state.catalogoDetalle : "") + ".");
+    return partes.join(" ").slice(0, 2000);
   }
   function cargarFirebase(){
     return new Promise(function(resolve, reject){
@@ -223,14 +255,16 @@
   }
   function guardarProspecto(){
     var now = new Date();
+    var t = tipoActual();
+    var cerrado = state.acuerdo === "cerrado";
     var p = {
       id: "P-" + now.getTime().toString(36).toUpperCase(),
       fechaISO: now.toISOString(),
       fecha: now.toLocaleString("es-EC", { timeZone:"America/Guayaquil", dateStyle:"medium", timeStyle:"short" }),
       nombre: state.nombre.slice(0, 120),
       negocio: (state.negocio || "Por definir").slice(0, 160),
-      necesidad: ("Muestra gratuita — " + state.tipoLabel).slice(0, 120),
-      presupuesto: "Muestra gratuita (7 días)",
+      necesidad: (cerrado ? "Acuerdo cerrado en web — " + t.servicio : "Muestra gratuita — " + state.tipoLabel).slice(0, 120),
+      presupuesto: cerrado ? ("$" + t.precio + " · acuerdo cerrado en la web") : "Muestra gratuita (7 días)",
       contacto: state.contacto.slice(0, 160),
       mensaje: resumenConversacion(),
       origen: captureOrigin(),
@@ -240,15 +274,6 @@
       p.creadoEn = firebase.firestore.FieldValue.serverTimestamp();
       return fb.db.collection("prospectos").add(p);
     });
-  }
-  function waResumenLink(){
-    var texto = "Hola Sofi, soy " + state.nombre + " (" + (state.negocio || "mi negocio") +
-      (state.ciudad ? ", " + state.ciudad : "") + "). Pedí mi muestra gratuita en la web de PixelAndina. " +
-      "Mi negocio es de " + state.tipoLabel.toLowerCase() +
-      (state.vende ? " y vendo: " + state.vende : "") +
-      ". Mi catálogo: " + state.catalogo + (state.catalogoDetalle ? " (" + state.catalogoDetalle + ")" : "") +
-      ". Quedo atento a la muestra.";
-    return "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(texto);
   }
   function guardarYConfirmar(){
     if(saving) return;
@@ -265,22 +290,25 @@
     });
   }
   function confirmar(registrado){
-    track("chat-sofi-muestra-pedida");
+    track(state.acuerdo === "cerrado" ? "chat-sofi-acuerdo-cerrado" : "chat-sofi-muestra-pedida");
+    var t = tipoActual();
     var nombreCorto = esc(state.nombre.split(" ")[0]);
-    var m = botSay("<p><b>¡Listo, " + nombreCorto + "!</b> Tu muestra de <b>" + esc(state.negocio || "tu negocio") + "</b> ya entró en preparación" +
-      (registrado ? "" : " — el registro automático falló, pero por WhatsApp me llega todo igual") +
-      ". Te la envío a tu WhatsApp <b>" + esc(state.contacto) + "</b> apenas esté lista. Atendemos de lunes a sábado, de 9:00 a 18:00 (hora de Ecuador).</p>" +
-      "<p>Si quieres <b>adelantar</b>, toca «Seguir por WhatsApp»: me llega el resumen completo de lo que conversamos y seguimos ahí mismo.</p>");
-    var ctas = document.createElement("div");
-    ctas.className = "msg-ctas";
-    var a = document.createElement("a");
-    a.className = "wa"; a.target = "_blank"; a.rel = "noopener";
-    a.href = waResumenLink(); a.textContent = "Seguir por WhatsApp";
-    var b = document.createElement("a");
-    b.className = "mail"; b.target = "_blank"; b.rel = "noopener";
-    b.href = TG; b.textContent = "Telegram";
-    ctas.appendChild(a); ctas.appendChild(b);
-    m.appendChild(ctas); scrollDown();
+    var negocio = esc(state.negocio || "tu negocio");
+    if(!registrado){
+      botSay("<p><b>" + nombreCorto + "</b>, tu pedido quedó conversado pero el registro automático falló en este momento. Para no perderlo, escríbenos a <b>ventas@pixelandina.online</b> con tu nombre y el de tu negocio, y lo dejamos registrado al instante.</p>");
+      setChips([{ label:"Empezar de nuevo", act:"reiniciar" }]);
+      return;
+    }
+    if(state.acuerdo === "cerrado"){
+      botSay("<p><b>¡Cerrado, " + nombreCorto + "!</b> Nuestro acuerdo ya quedó registrado a tu nombre:</p>" +
+        "<p>· <b>" + t.servicio + "</b> para <b>" + negocio + "</b><br>" +
+        "· Precio cerrado: <b>$" + t.precio + "</b> (40% de anticipo por transferencia, 60% a la entrega)<br>" +
+        "· Primer paso: tu muestra gratuita, activa por 7 días</p>" +
+        "<p>Yo me encargo desde aquí: te envío la muestra a tu WhatsApp <b>" + esc(state.contacto) + "</b> apenas esté lista y, cuando la apruebes, te paso los datos del anticipo y la dejamos definitiva. No tienes que hacer nada más. Atendemos de lunes a sábado, de 9:00 a 18:00 (hora de Ecuador).</p>");
+    } else {
+      botSay("<p><b>¡Listo, " + nombreCorto + "!</b> Tu muestra de <b>" + negocio + "</b> ya entró en preparación y quedó registrada a tu nombre.</p>" +
+        "<p>Te la envío a tu WhatsApp <b>" + esc(state.contacto) + "</b> apenas esté lista. Y cuando la veas, tu número ya está claro: si decides quedártela, el precio cerrado es <b>$" + t.precio + "</b> (40% de anticipo, 60% a la entrega). Atendemos de lunes a sábado, de 9:00 a 18:00 (hora de Ecuador).</p>");
+    }
     setChips([
       { label:"Ver ejemplos (demos)", act:"goto:demos.html" },
       { label:"Empezar de nuevo", act:"reiniciar" }
@@ -303,11 +331,8 @@
   function esPreguntaHumano(t){ return has(t, "persona", "humano", "asesor", "alguien real", "hablar con alguien"); }
 
   function respuestaHumano(){
-    botSay("<p>Soy la asistente automática de PixelAndina y atiendo este chat al instante. Si prefieres seguir con el equipo por WhatsApp, toca aquí y te atendemos por ahí:</p>");
-    setChips([
-      { label:"Seguir por WhatsApp", act:"wa:directo" },
-      { label:"Mejor sigo aquí", act:"seguir" }
-    ]);
+    botSay("<p>Soy la asistente automática de PixelAndina y atiendo este chat al instante, sin esperas. Todo lo que necesites lo resolvemos aquí mismo: si cerramos un acuerdo, queda registrado a tu nombre y el equipo te contacta a tu WhatsApp para ejecutarlo.</p>");
+    setChips([{ label:"Perfecto, sigamos aquí", act:"seguir" }]);
   }
   function respuestaKits(){
     botSay("<p>Además de las páginas a medida, en la <a href=\"tienda.html\"><b>tienda digital</b></a> hay kits listos para descargar hoy (plantillas de RR. HH., Excel, tesis y más), con compra en línea y garantía de 7 días.</p><p>Pero si lo que buscas es la página de tu negocio, la muestra gratuita sigue en pie. ¿Te la preparo?</p>");
@@ -318,13 +343,9 @@
     if(label && act !== "reiniciar") userSay(label);
     if(act.indexOf("goto:") === 0){ window.location.href = act.slice(5); return; }
     if(act === "reiniciar"){
-      state = { step:"inicio", tipo:"", tipoLabel:"", vende:"", ciudad:"", nombre:"", negocio:"", contacto:"", catalogo:"", catalogoDetalle:"" };
+      state = { step:"inicio", tipo:"", tipoLabel:"", vende:"", ciudad:"", nombre:"", negocio:"", contacto:"", catalogo:"", catalogoDetalle:"", acuerdo:"" };
       saving = false;
       saludar();
-      return;
-    }
-    if(act === "wa:directo"){
-      window.open("https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("Hola PixelAndina, vengo del chat de la web y quiero información."), "_blank");
       return;
     }
     if(act === "seguir"){ ofrecerMuestra(); return; }
@@ -342,6 +363,12 @@
       else if(parts[1] === "precio") respuestaPrecio();
       return;
     }
+    if(parts[0] === "acuerdo"){
+      if(parts[1] === "si"){ state.acuerdo = "cerrado"; guardarYConfirmar(); }
+      else if(parts[1] === "muestra"){ state.acuerdo = "muestra"; guardarYConfirmar(); }
+      else if(parts[1] === "incluye") queIncluye();
+      return;
+    }
     if(parts[0] === "catalogo"){
       if(parts[1] === "redes"){
         state.catalogo = "Está en Instagram/Facebook";
@@ -351,7 +378,7 @@
       }
       else if(parts[1] === "fotos"){
         state.catalogo = "Envía fotos por WhatsApp";
-        botSay("<p>Buenísimo: al terminar, el botón de WhatsApp ya lleva tu resumen y ahí me mandas las fotos.</p>", 300);
+        botSay("<p>Buenísimo: cuando te escriba a tu WhatsApp con la muestra, me mandas las fotos por ahí y las dejo en tu página.</p>", 300);
         trasCatalogo();
       }
       else if(parts[1] === "sinfotos"){
@@ -409,9 +436,19 @@
         state.catalogoDetalle = v.slice(0, 200);
         botSay("<p>Anotado. Con eso trabajo.</p>", 300);
         trasCatalogo(); return;
+      case "propuesta": {
+        if(esPreguntaPrecio(t)){ respuestaPrecio(); setChips(chipsAcuerdo()); return; }
+        if(esPreguntaHumano(t)){ respuestaHumano(); return; }
+        if(has(t, "incluye", "que trae", "que lleva")){ queIncluye(); return; }
+        if(has(t, "primero", "ver la muestra", "ver primero", "solo la muestra", "todavia no")){ state.acuerdo = "muestra"; guardarYConfirmar(); return; }
+        if(has(t, "si", "dale", "bueno", "ok", "quiero", "hagamos", "vamos", "perfecto", "claro", "cerramos", "de acuerdo", "acepto")){ state.acuerdo = "cerrado"; guardarYConfirmar(); return; }
+        botSay("<p>¿Cerramos el acuerdo aquí? La muestra es gratuita y el precio queda cerrado desde ahora; pagas recién cuando la veas y la apruebes.</p>", 300);
+        setChips(chipsAcuerdo());
+        return;
+      }
       case "listo": {
         if(esPreguntaPrecio(t)){ respuestaPrecio(); return; }
-        botSay("<p>Tu pedido ya está registrado. Si necesitas algo más, escríbeme por el botón de WhatsApp y seguimos ahí. ¡Gracias por tu tiempo!</p>", 300);
+        botSay("<p>Tu pedido ya quedó registrado a tu nombre y te contactamos nosotros a tu WhatsApp. ¡Gracias por tu tiempo!</p>", 300);
         return;
       }
       default: {
