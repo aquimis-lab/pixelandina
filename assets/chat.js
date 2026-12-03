@@ -71,8 +71,10 @@
       var d = document.createElement("div");
       d.className = "msg bot"; d.innerHTML = html;
       msgs.appendChild(d); scrollDown();
+      return d;
     };
-    if(delay) setTimeout(show, delay); else show();
+    if(delay){ setTimeout(show, delay); return null; }
+    return show();
   }
   function userSay(text){
     var d = document.createElement("div");
@@ -208,6 +210,7 @@
       var chain = Promise.resolve();
       if(typeof firebase === "undefined" || !firebase.app){
         chain = chain.then(function(){ return load(base + "firebase-app-compat.js"); })
+                     .then(function(){ return load(base + "firebase-auth-compat.js"); })
                      .then(function(){ return load(base + "firebase-firestore-compat.js"); });
       }
       chain.then(function(){ return load("assets/firebase-config.js"); })
