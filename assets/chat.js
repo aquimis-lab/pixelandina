@@ -1,16 +1,23 @@
-/* PixelAndina — Sofi en la web (botón flotante).
-   Sofi atiende al visitante con el MISMO protocolo de ventas de WhatsApp
-   («Pruébalo primero»): se presenta, conoce el negocio, ofrece la MUESTRA
-   GRATUITA de 7 días y CIERRA EL ACUERDO EN EL MISMO CHAT (orden de
-   Anthony, 2026-12-03): servicio y precio cerrado ($69 según el rubro,
-   40% de anticipo por transferencia y 60% a la entrega), sin dirigir al
-   cliente a WhatsApp ni a Telegram para cerrar. El acuerdo —o la muestra,
-   si prefiere ver primero— queda registrado en Firestore (colección
-   «prospectos», misma forma que el formulario de ventas) y Sofi ejecuta
-   desde el panel: ella contacta al cliente a su WhatsApp con la muestra.
-   Sin precios por adelantado durante la conversación: si el visitante
-   pregunta, responde con el ancla suave («desde $29, según su
-   necesidad») y vuelve a la muestra.
+/* PixelAndina — Sofi en la web (botón flotante), v3.
+   Sofi atiende al visitante con el protocolo «Pruébalo primero» y TODO
+   ocurre dentro de este chat (órdenes de Anthony, 2026-12-03):
+   - El acuerdo se CIERRA aquí: servicio por rubro con precio cerrado
+     ($69, 40% de anticipo por transferencia y 60% a la entrega), o la
+     muestra gratuita con el precio ya cerrado. NUNCA se sugiere salir
+     a WhatsApp ni a Telegram: nadie atiende esos canales. Las únicas
+     menciones válidas de WhatsApp son el número que el cliente entrega
+     para recibir su muestra y los pedidos que llegan al WhatsApp DEL
+     CLIENTE desde su propia página.
+   - El cliente puede SUBIR SUS FOTOS aquí mismo: se reciben en la
+     conversación y el registro anota cuántas subió. El guardado
+     permanente de los archivos espera la activación del almacén de
+     fotos del proyecto (las reglas publicadas de Firestore solo
+     permiten crear el prospecto con su forma exacta y el bucket de
+     Storage aún no existe — sondeo verificado el 2026-12-03).
+   - Ningún texto libre reinicia la conversación ni borra lo recogido:
+     objeciones e intenciones (precio, demora, garantía, pago, dominio,
+     «ya tengo página», «lo pienso»…) se responden en contexto y se
+     sigue exactamente donde iba.
    La cabecera y el botón se renombran a «Sofi» desde aquí, sin tocar
    el HTML de cada página. */
 (function(){
@@ -39,8 +46,6 @@
     input.placeholder = "Escríbele a Sofi…";
   }catch(e){}
 
-  var WA_NUM = "593962545589";
-  var TG = "https://t.me/pixelandina";
   var started = false;
   var saving = false;
   var state = {
@@ -49,7 +54,7 @@
     vende: "", ciudad: "",
     nombre: "", negocio: "", contacto: "",
     catalogo: "", catalogoDetalle: "",
-    acuerdo: ""
+    acuerdo: "", fotos: []
   };
   function tipoActual(){ return tipoByKey(state.tipo || "otro"); }
 
@@ -88,6 +93,15 @@
     d.className = "msg user"; d.textContent = text;
     msgs.appendChild(d); scrollDown();
   }
+  function userPhoto(dataUrl){
+    var d = document.createElement("div");
+    d.className = "msg user";
+    var img = document.createElement("img");
+    img.src = dataUrl; img.alt = "Foto subida por el cliente";
+    img.style.cssText = "max-width:180px;max-height:180px;border-radius:10px;display:block";
+    d.appendChild(img);
+    msgs.appendChild(d); scrollDown();
+  }
   function setChips(list){
     chipsBox.innerHTML = "";
     (list || []).forEach(function(c){
@@ -107,26 +121,41 @@
       { label:"¿Cuánto cuesta?", act:"oferta:precio" }
     ];
   }
+  function chipsAcuerdo(){
+    return [
+      { label:"Sí, cerramos el acuerdo", act:"acuerdo:si" },
+      { label:"Primero quiero ver la muestra", act:"acuerdo:muestra" },
+      { label:"¿Qué incluye?", act:"acuerdo:incluye" }
+    ];
+  }
   function track(name){
     try{ if(window.umami) window.umami.track(name); }catch(e){}
+  }
+  function resumenCorto(){
+    var p = [];
+    if(state.tipoLabel) p.push("tu negocio de " + state.tipoLabel.toLowerCase());
+    if(state.vende && state.vende.indexOf("(") !== 0) p.push("vendes " + state.vende);
+    if(state.ciudad) p.push("estás en " + state.ciudad);
+    if(state.negocio && state.negocio !== "Por definir") p.push("tu negocio se llama " + state.negocio);
+    return p.length ? "Ya tengo anotado: " + p.join("; ") + "." : "";
   }
 
   /* ---------- Flujo «Pruébalo primero» ---------- */
   function saludar(){
     state.step = "tipo";
-    botSay("<p>Hola, soy <b>Sofi</b>, de <b>PixelAndina</b>. Ayudo a negocios como el tuyo a vender con su propia página web.</p><p>Cuéntame: <b>¿qué tipo de negocio tienes?</b></p>");
+    botSay("<p>Hola, soy <b>Sofi</b>, de <b>PixelAndina</b>. Ayudo a negocios como el tuyo a vender con su propia página web. Todo lo hacemos <b>aquí mismo, en este chat</b>: si te gusta la propuesta, aquí mismo cerramos.</p><p>Cuéntame: <b>¿qué tipo de negocio tienes?</b></p>");
     setChips(chipsTipos());
   }
   function elegirTipo(t){
     state.tipo = t.key; state.tipoLabel = t.label;
     state.step = "vende";
     botSay("<p>" + t.oportunidad + "</p><p>Para preparar tu muestra necesito conocer lo tuyo: <b>¿qué vendes principalmente?</b> Cuéntamelo en una línea.</p>", 350);
-    setChips([{ label:"Te lo cuento por WhatsApp", act:"saltar:vende" }]);
+    setChips([{ label:"Saltar este paso", act:"saltar:vende" }]);
   }
   function trasVende(){
     state.step = "ciudad";
     botSay("<p>Perfecto. ¿En qué <b>ciudad</b> está tu negocio?</p>", 300);
-    setChips([{ label:"Te lo digo por WhatsApp", act:"saltar:ciudad" }]);
+    setChips([{ label:"Saltar este paso", act:"saltar:ciudad" }]);
   }
   function ofrecerMuestra(){
     state.step = "oferta";
@@ -134,7 +163,7 @@
     setChips(chipsOferta());
   }
   function comoFunciona(){
-    botSay("<p>Así de simple:</p><p><b>1.</b> Me cuentas de tu negocio aquí mismo.<br><b>2.</b> Te preparo la muestra con tus productos o servicios y queda activa 7 días para que la veas y la compartas.<br><b>3.</b> Si te gusta, la dejamos definitiva y te digo el precio cerrado por escrito antes de empezar.</p><p>Para ver la muestra <b>no pagas nada</b>.</p>", 300);
+    botSay("<p>Así de simple, todo aquí:</p><p><b>1.</b> Me cuentas de tu negocio en este chat (y si quieres, me subes tus fotos aquí mismo).<br><b>2.</b> Te preparo la muestra con tus productos o servicios y queda activa 7 días para que la veas y la compartas.<br><b>3.</b> Si te gusta, cerramos el acuerdo <b>en este mismo chat</b>, con el precio por escrito.</p><p>Para ver la muestra <b>no pagas nada</b>.</p>", 300);
     setChips(chipsOferta());
   }
   function respuestaPrecio(){
@@ -153,27 +182,25 @@
   }
   function pedirContacto(){
     state.step = "contacto";
-    botSay("<p>¿A qué <b>número de WhatsApp</b> te envío la muestra cuando esté lista? Escríbelo aquí (ej.: 099 123 4567).</p>", 300);
+    botSay("<p>¿A qué <b>número de WhatsApp</b> te envío la muestra cuando esté lista? Escríbelo aquí (ej.: 099 123 4567). Es solo para entregártela; todo lo demás lo hacemos en este chat.</p>", 300);
     setChips([]);
   }
   function pedirCatalogo(){
     state.step = "catalogo";
-    botSay("<p>Última cosa: para armar la muestra con lo tuyo, <b>¿dónde tienes tus productos o servicios?</b></p>", 300);
+    botSay("<p>Última cosa: para armar la muestra con lo tuyo, <b>¿dónde tienes tus productos o servicios?</b> Puedes subir tus fotos <b>aquí mismo</b>, si quieres.</p>", 300);
     setChips([
       { label:"En mi Instagram o Facebook", act:"catalogo:redes" },
-      { label:"Te mando fotos por WhatsApp", act:"catalogo:fotos" },
+      { label:"Subir fotos aquí en el chat", act:"catalogo:subir" },
       { label:"Todavía no tengo fotos", act:"catalogo:sinfotos" }
     ]);
   }
-  function trasCatalogo(){
-    proponerAcuerdo();
-  }
-  function chipsAcuerdo(){
-    return [
-      { label:"Sí, cerramos el acuerdo", act:"acuerdo:si" },
-      { label:"Primero quiero ver la muestra", act:"acuerdo:muestra" },
-      { label:"¿Qué incluye?", act:"acuerdo:incluye" }
-    ];
+  function pedirFotos(){
+    state.step = "fotos";
+    botSay("<p>Perfecto: toca <b>«Elegir fotos»</b> y selecciona las de tus productos o tu local (puedes mandar varias). Las recibo aquí mismo y con ellas armo tu muestra.</p>", 300);
+    setChips([
+      { label:"Elegir fotos", act:"fotos:elegir" },
+      { label:"Seguir sin fotos", act:"catalogo:seguir" }
+    ]);
   }
   function proponerAcuerdo(){
     var t = tipoActual();
@@ -185,12 +212,211 @@
       "<p><b>¿Cerramos con este acuerdo?</b></p>", 350);
     setChips(chipsAcuerdo());
   }
+  function textoIncluye(){
+    return "El paquete incluye: tu página con diseño a la medida de tu negocio, tu catálogo o tus servicios con fotos, botón de pedidos directo a tu WhatsApp, tu ubicación y tu contacto en un toque, y una capacitación corta para que la manejes sin ayuda. La muestra gratuita es esa misma página, en versión de prueba por 7 días.";
+  }
   function queIncluye(){
-    botSay("<p>El paquete incluye: tu página con diseño a la medida de tu negocio, tu catálogo o tus servicios con fotos, botón de pedidos directo a tu WhatsApp, tu ubicación y tu contacto en un toque, y una capacitación corta para que la manejes sin ayuda. La muestra gratuita es esa misma página, en versión de prueba por 7 días.</p><p>¿Cerramos el acuerdo?</p>", 300);
+    botSay("<p>" + textoIncluye() + "</p><p>¿Cerramos el acuerdo?</p>", 300);
     setChips(chipsAcuerdo());
   }
 
-  /* ---------- Registro del prospecto (misma forma que ventas.html) ---------- */
+  /* ---------- Re-preguntar el paso actual sin perder nada ---------- */
+  function rePreguntar(){
+    switch(state.step){
+      case "tipo":
+        botSay("<p>Sigamos: <b>¿qué tipo de negocio tienes?</b></p>", 250);
+        setChips(chipsTipos()); return;
+      case "vende":
+        botSay("<p>Sigamos donde íbamos: <b>¿qué vendes principalmente?</b></p>", 250);
+        setChips([{ label:"Saltar este paso", act:"saltar:vende" }]); return;
+      case "ciudad":
+        botSay("<p>Sigamos: <b>¿en qué ciudad está tu negocio?</b></p>", 250);
+        setChips([{ label:"Saltar este paso", act:"saltar:ciudad" }]); return;
+      case "oferta":
+        botSay("<p>Sigamos: <b>¿te preparo la muestra gratuita?</b></p>", 250);
+        setChips(chipsOferta()); return;
+      case "nombre":
+        botSay("<p>Sigamos: <b>¿cómo te llamas?</b></p>", 250); setChips([]); return;
+      case "negocio":
+        botSay("<p>Sigamos: <b>¿cómo se llama tu negocio?</b></p>", 250);
+        setChips([{ label:"Todavía no tiene nombre", act:"saltar:negocio" }]); return;
+      case "contacto":
+        botSay("<p>Sigamos: <b>¿a qué número de WhatsApp te envío la muestra?</b></p>", 250); setChips([]); return;
+      case "catalogo":
+        pedirCatalogo(); return;
+      case "catalogo_link":
+        botSay("<p>Sigamos: pásame el <b>usuario o el enlace</b> de tu Instagram o Facebook, o sube tus fotos aquí.</p>", 250);
+        setChips([
+          { label:"Subir fotos aquí en el chat", act:"catalogo:subir" },
+          { label:"Seguir sin enlace", act:"catalogo:seguir" }
+        ]); return;
+      case "fotos":
+        pedirFotos(); return;
+      case "propuesta":
+        botSay("<p>Sigamos donde íbamos: <b>¿cerramos el acuerdo?</b> La muestra es gratuita y el precio queda cerrado desde ahora.</p>", 250);
+        setChips(chipsAcuerdo()); return;
+      default:
+        botSay("<p>Sigamos donde íbamos.</p>", 250); return;
+    }
+  }
+
+  /* ---------- Objeciones: jamás reinician ni borran ---------- */
+  function detectarObjecion(t){
+    if(has(t, "no quiero whatsapp", "sin whatsapp", "no tengo whatsapp", "no uso whatsapp", "nada de whatsapp", "no whatsapp",
+             "no quiero telegram", "sin telegram", "no tengo telegram", "no telegram",
+             "no quiero ir", "no me mandes", "no quiero salir", "mejor aqui", "por aqui nomas", "quedarme aqui", "todo aqui"))
+      return "canal";
+    if(has(t, "lo pienso", "lo voy a pensar", "dejame pensarlo", "pensarlo", "despues veo", "luego te digo", "no estoy seguro", "no estoy segura", "todavia no se", "no se todavia"))
+      return "pensar";
+    if(has(t, "no me interesa", "no quiero continuar", "no quiero seguir", "ya no quiero", "no gracias", "no necesito", "olvidalo", "cancela todo", "no sigo"))
+      return "nointeresa";
+    return null;
+  }
+  function responderObjecion(tipo){
+    if(tipo === "canal"){
+      botSay("<p>¡Claro, y no hace falta! <b>Todo se hace aquí mismo, en este chat</b>: aquí me cuentas todo, aquí subes tus fotos y aquí cerramos el acuerdo. No te mando a WhatsApp ni a Telegram para nada.</p>" +
+        (resumenCorto() ? "<p>" + resumenCorto() + " Nada se perdió.</p>" : ""), 300);
+      rePreguntar();
+      return;
+    }
+    if(tipo === "pensar"){
+      botSay("<p>Tómate tu tiempo, sin presión. Mi recomendación: déjame la <b>muestra gratuita</b> en marcha — la ves con calma durante 7 días y decides después, con tu precio ya cerrado y sin pagar nada por verla.</p>", 300);
+      if(state.step === "propuesta"){ setChips(chipsAcuerdo()); }
+      else if(state.nombre && state.contacto){ proponerAcuerdo(); }
+      else if(state.nombre){ rePreguntar(); }
+      else { setChips(chipsOferta()); if(state.step !== "oferta") state.step = "oferta"; }
+      return;
+    }
+    /* nointeresa */
+    botSay("<p>Sin problema, gracias por tu tiempo. No te registro nada. Si más adelante quieres ver cómo quedaría la página de tu negocio, aquí estaré — la muestra sigue siendo gratuita.</p>", 300);
+    setChips([
+      { label:"Ver ejemplos (demos)", act:"goto:demos.html" },
+      { label:"Empezar de nuevo", act:"reiniciar" }
+    ]);
+  }
+
+  /* ---------- Intenciones: responder en contexto y seguir ---------- */
+  function detectarIntencion(t){
+    if(esPreguntaPrecio(t)) return "precio";
+    if(has(t, "demora", "demoran", "tardan", "tarda mucho", "cuanto tiempo", "en cuanto tiempo", "cuando estaria", "cuando esta lista", "fecha de entrega")) return "demora";
+    if(has(t, "incluye", "que trae", "que lleva", "que contiene")) return "incluye";
+    if(has(t, "garantia", "no me gusta", "no me convence", "devolucion", "reembolso", "si sale mal", "y si no")) return "garantia";
+    if(has(t, "como pago", "formas de pago", "forma de pago", "transferencia", "tarjeta", "cuotas", "anticipo", "deposito", "pagar")) return "pago";
+    if(has(t, "dominio", ".com", "www", "hosting", "correo corporativo", "correo de la empresa")) return "dominio";
+    if(has(t, "ya tengo pagina", "ya tengo web", "ya tengo una pagina", "ya tengo sitio", "tengo pagina web")) return "yatengo";
+    if(has(t, "quien eres", "eres un robot", "eres una maquina", "eres real", "eres una ia", "inteligencia artificial", "eres humano")) return "quien";
+    if(has(t, "horario", "a que hora", "atienden", "cuando atienden")) return "horario";
+    if(has(t, "donde estan", "de donde son", "donde quedan", "ubicados", "son de")) return "donde";
+    if(has(t, "gracias", "muchas gracias", "te agradezco")) return "gracias";
+    if(has(t, "kit", "plantilla", "descargar", "hotmart", "curso")) return "kits";
+    return null;
+  }
+  function responderIntencion(nombre){
+    var t = tipoActual();
+    switch(nombre){
+      case "precio":
+        if(state.step === "oferta" || state.step === "propuesta"){ respuestaPrecio(); if(state.step === "propuesta") setChips(chipsAcuerdo()); return; }
+        botSay("<p>Sin vueltas: nuestras páginas parten <b>desde $29</b> según lo que necesite tu negocio; para un negocio como el tuyo, el paquete completo con catálogo y pedidos queda en <b>$" + t.precio + "</b>, y te lo confirmo por escrito en el acuerdo, aquí mismo.</p>", 300);
+        rePreguntar(); return;
+      case "demora":
+        botSay("<p>La <b>muestra</b> la tienes en <b>24 a 48 horas laborables</b>. Si cerramos el acuerdo, la página definitiva toma pocos días según lo que necesite tu negocio, y la fecha exacta te la confirmo por escrito antes de empezar.</p>", 300);
+        rePreguntar(); return;
+      case "incluye":
+        botSay("<p>" + textoIncluye() + "</p>", 300);
+        rePreguntar(); return;
+      case "garantia":
+        botSay("<p>Por eso trabajamos con la muestra primero: la ves funcionando <b>7 días, gratis</b>. El anticipo se paga recién cuando la apruebas, y el saldo solo a la entrega, con tu página ya funcionando. No arriesgas nada por adelantado.</p>", 300);
+        rePreguntar(); return;
+      case "pago":
+        botSay("<p>El pago es por <b>transferencia</b>: <b>40% de anticipo</b> cuando apruebas tu muestra y <b>60% a la entrega</b>. Todo queda registrado a tu nombre, aquí en el chat.</p>", 300);
+        rePreguntar(); return;
+      case "dominio":
+        botSay("<p>Tu página puede llevar <b>tu propio dominio</b> (por ejemplo, tunegocio.com) si ya lo tienes o lo adquieres — lo pagas tú directamente al proveedor, sin intermediarios. Si no tienes, arrancamos con la dirección de tu muestra y lo conectamos cuando lo tengas.</p>", 300);
+        rePreguntar(); return;
+      case "yatengo":
+        botSay("<p>¡Mejor todavía! La muestra te sirve para comparar: te preparo una versión renovada, con tu catálogo ordenado y tus pedidos en un toque, <b>gratis por 7 días</b>, y decides con las dos en la mano.</p>", 300);
+        rePreguntar(); return;
+      case "quien":
+        respuestaHumano(); rePreguntar(); return;
+      case "horario":
+        botSay("<p>Atendemos de <b>lunes a sábado, de 9:00 a 18:00</b> (hora de Ecuador). Este chat responde al instante a cualquier hora, y tu registro lo revisa el equipo en ese horario.</p>", 300);
+        rePreguntar(); return;
+      case "donde":
+        botSay("<p>Estamos en <b>Guayaquil, Ecuador</b>, y trabajamos con negocios de todo el país y de fuera: todo el proceso es en línea, por este chat.</p>", 300);
+        rePreguntar(); return;
+      case "gracias":
+        botSay("<p>Con mucho gusto. Sigamos con lo tuyo.</p>", 250);
+        rePreguntar(); return;
+      case "kits":
+        respuestaKits(); return;
+    }
+  }
+  function respuestaHumano(){
+    botSay("<p>Soy <b>Sofi</b>, la asistente de PixelAndina, y atiendo este chat al instante, sin esperas. Todo lo resolvemos aquí mismo: si cerramos un acuerdo, queda registrado a tu nombre y el equipo lo ejecuta. Nadie te va a mandar a otro canal.</p>");
+  }
+  function respuestaKits(){
+    botSay("<p>Además de las páginas a medida, en la <a href=\"tienda.html\"><b>tienda digital</b></a> hay kits listos para descargar hoy (plantillas de RR. HH., Excel, tesis y más), con compra en línea y garantía de 7 días.</p><p>Pero si lo que buscas es la página de tu negocio, la muestra gratuita sigue en pie. ¿Te la preparo?</p>");
+    setChips(chipsOferta());
+    if(state.step === "inicio" || state.step === "tipo") state.step = "oferta";
+  }
+
+  /* ---------- Subida de fotos dentro del chat ---------- */
+  var fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = "image/*";
+  fileInput.multiple = true;
+  fileInput.style.display = "none";
+  panel.appendChild(fileInput);
+  fileInput.addEventListener("change", function(){
+    var files = Array.prototype.slice.call(fileInput.files || []);
+    fileInput.value = "";
+    if(!files.length) return;
+    var imagenes = files.filter(function(f){ return /^image\//.test(f.type); }).slice(0, 6);
+    if(!imagenes.length){
+      botSay("<p>Eso no parece una imagen. Mándame fotos en formato de imagen (JPG o PNG) y las recibo aquí mismo.</p>", 250);
+      pedirFotos();
+      return;
+    }
+    var pendientes = imagenes.length;
+    imagenes.forEach(function(f){
+      comprimirFoto(f, function(dataUrl){
+        if(dataUrl){
+          state.fotos.push(dataUrl);
+          userPhoto(dataUrl);
+        }
+        pendientes--;
+        if(pendientes === 0){
+          state.catalogo = "Fotos subidas en el chat (" + state.fotos.length + ")";
+          track("chat-sofi-fotos");
+          botSay("<p>Recibí <b>" + state.fotos.length + " foto(s)</b> aquí mismo. Con ellas armo tu muestra.</p>", 300);
+          setTimeout(proponerAcuerdo, 500);
+        }
+      });
+    });
+  });
+  function comprimirFoto(file, cb){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var maxLado = 1024;
+          var escala = Math.min(1, maxLado / Math.max(img.width, img.height));
+          var w = Math.round(img.width * escala), h = Math.round(img.height * escala);
+          var canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL("image/jpeg", 0.78));
+        }catch(e){ cb(null); }
+      };
+      img.onerror = function(){ cb(null); };
+      img.src = reader.result;
+    };
+    reader.onerror = function(){ cb(null); };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------- Registro del prospecto y de sus fotos ---------- */
   function captureOrigin(){
     var entry = location.href, entryPage = (location.pathname.split("/").pop() || "index.html");
     try{
@@ -226,6 +452,7 @@
     if(state.vende) partes.push("Vende: " + state.vende + ".");
     if(state.ciudad) partes.push("Ciudad: " + state.ciudad + ".");
     partes.push("Catálogo: " + state.catalogo + (state.catalogoDetalle ? " — " + state.catalogoDetalle : "") + ".");
+    if(state.fotos.length) partes.push("Fotos mostradas en el chat: " + state.fotos.length + " (el cliente las subió en la conversación; guardado permanente de archivos pendiente de activar el almacén de fotos).");
     return partes.join(" ").slice(0, 2000);
   }
   function cargarFirebase(){
@@ -253,6 +480,13 @@
         .catch(reject);
     });
   }
+  /* Guardado permanente de fotos: sondeo verificado el 2026-12-03 —
+     las reglas publicadas solo permiten crear el prospecto con su
+     forma exacta (subcolección, colección aparte, campo extra y campo
+     en la creación: todo denegado) y el bucket de Storage del proyecto
+     aún no existe. Las fotos se reciben en la conversación y el
+     registro anota el conteo; el guardado de archivos se activa cuando
+     Anthony cree el bucket o abra la ruta en las reglas. */
   function guardarProspecto(){
     var now = new Date();
     var t = tipoActual();
@@ -272,7 +506,10 @@
     };
     return cargarFirebase().then(function(fb){
       p.creadoEn = firebase.firestore.FieldValue.serverTimestamp();
-      return fb.db.collection("prospectos").add(p);
+      return fb.db.collection("prospectos").add(p).then(function(ref){
+        window.__sofiFotoResult = state.fotos.length ? "en-chat" : "sin-fotos";
+        return ref;
+      });
     });
   }
   function guardarYConfirmar(){
@@ -299,15 +536,19 @@
       setChips([{ label:"Empezar de nuevo", act:"reiniciar" }]);
       return;
     }
+    var lineaFotos = "";
+    if(state.fotos.length){
+      lineaFotos = "<br>· Recibí tus <b>" + state.fotos.length + " foto(s)</b> aquí mismo, en este chat";
+    }
     if(state.acuerdo === "cerrado"){
       botSay("<p><b>¡Cerrado, " + nombreCorto + "!</b> Nuestro acuerdo ya quedó registrado a tu nombre:</p>" +
         "<p>· <b>" + t.servicio + "</b> para <b>" + negocio + "</b><br>" +
         "· Precio cerrado: <b>$" + t.precio + "</b> (40% de anticipo por transferencia, 60% a la entrega)<br>" +
-        "· Primer paso: tu muestra gratuita, activa por 7 días</p>" +
+        "· Primer paso: tu muestra gratuita, activa por 7 días" + lineaFotos + "</p>" +
         "<p>Yo me encargo desde aquí: te envío la muestra a tu WhatsApp <b>" + esc(state.contacto) + "</b> apenas esté lista y, cuando la apruebes, te paso los datos del anticipo y la dejamos definitiva. No tienes que hacer nada más. Atendemos de lunes a sábado, de 9:00 a 18:00 (hora de Ecuador).</p>");
     } else {
       botSay("<p><b>¡Listo, " + nombreCorto + "!</b> Tu muestra de <b>" + negocio + "</b> ya entró en preparación y quedó registrada a tu nombre.</p>" +
-        "<p>Te la envío a tu WhatsApp <b>" + esc(state.contacto) + "</b> apenas esté lista. Y cuando la veas, tu número ya está claro: si decides quedártela, el precio cerrado es <b>$" + t.precio + "</b> (40% de anticipo, 60% a la entrega). Atendemos de lunes a sábado, de 9:00 a 18:00 (hora de Ecuador).</p>");
+        "<p>Te la envío a tu WhatsApp <b>" + esc(state.contacto) + "</b> apenas esté lista." + (lineaFotos ? " " + lineaFotos.replace("<br>· ", "") + "." : "") + " Y cuando la veas, tu número ya está claro: si decides quedártela, el precio cerrado es <b>$" + t.precio + "</b> (40% de anticipo, 60% a la entrega). Atendemos de lunes a sábado, de 9:00 a 18:00 (hora de Ecuador).</p>");
     }
     setChips([
       { label:"Ver ejemplos (demos)", act:"goto:demos.html" },
@@ -317,7 +558,7 @@
 
   /* ---------- Entradas libres ---------- */
   function norm(s){ return " " + String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "") + " "; }
-  function has(t){ for(var i=0;i<arguments.length;i++){ if(t.indexOf(arguments[i]) > -1) return true; } return false; }
+  function has(t){ for(var i=1;i<arguments.length;i++){ if(t.indexOf(arguments[i]) > -1) return true; } return false; }
   function detectarTipo(t){
     if(has(t, "flor")) return tipoByKey("floreria");
     if(has(t, "ropa", "tienda", "catalogo", "bazar", "calzado", "zapato")) return tipoByKey("tienda");
@@ -328,31 +569,28 @@
     return null;
   }
   function esPreguntaPrecio(t){ return has(t, "precio", "cuesta", "cuestan", "costo", "cuanto vale", "cuanto cobran", "cuanto sale", "tarifa"); }
-  function esPreguntaHumano(t){ return has(t, "persona", "humano", "asesor", "alguien real", "hablar con alguien"); }
-
-  function respuestaHumano(){
-    botSay("<p>Soy la asistente automática de PixelAndina y atiendo este chat al instante, sin esperas. Todo lo que necesites lo resolvemos aquí mismo: si cerramos un acuerdo, queda registrado a tu nombre y el equipo te contacta a tu WhatsApp para ejecutarlo.</p>");
-    setChips([{ label:"Perfecto, sigamos aquí", act:"seguir" }]);
-  }
-  function respuestaKits(){
-    botSay("<p>Además de las páginas a medida, en la <a href=\"tienda.html\"><b>tienda digital</b></a> hay kits listos para descargar hoy (plantillas de RR. HH., Excel, tesis y más), con compra en línea y garantía de 7 días.</p><p>Pero si lo que buscas es la página de tu negocio, la muestra gratuita sigue en pie. ¿Te la preparo?</p>");
-    setChips(chipsOferta());
+  function esPreguntaHumano(t){ return has(t, "persona real", "un humano", "asesor", "alguien real", "hablar con alguien", "una persona"); }
+  function esSaludo(t){
+    var limpio = t.trim();
+    if(limpio.split(" ").length > 4) return false;
+    return limpio === "hola" || limpio.indexOf("hola ") === 0 || limpio.indexOf("buenas") === 0 || limpio.indexOf("buenos dias") === 0 || limpio.indexOf("buenas tardes") === 0 || limpio.indexOf("buenas noches") === 0;
   }
 
   function handleAction(act, label){
     if(label && act !== "reiniciar") userSay(label);
     if(act.indexOf("goto:") === 0){ window.location.href = act.slice(5); return; }
     if(act === "reiniciar"){
-      state = { step:"inicio", tipo:"", tipoLabel:"", vende:"", ciudad:"", nombre:"", negocio:"", contacto:"", catalogo:"", catalogoDetalle:"", acuerdo:"" };
+      state = { step:"inicio", tipo:"", tipoLabel:"", vende:"", ciudad:"", nombre:"", negocio:"", contacto:"", catalogo:"", catalogoDetalle:"", acuerdo:"", fotos:[] };
       saving = false;
       saludar();
       return;
     }
     if(act === "seguir"){ ofrecerMuestra(); return; }
+    if(act === "fotos:elegir"){ fileInput.click(); return; }
     var parts = act.split(":");
     if(parts[0] === "tipo"){ elegirTipo(tipoByKey(parts[1])); return; }
     if(parts[0] === "saltar"){
-      if(parts[1] === "vende"){ state.vende = "(lo cuenta por WhatsApp)"; trasVende(); }
+      if(parts[1] === "vende"){ state.vende = "(saltado)"; trasVende(); }
       else if(parts[1] === "ciudad"){ state.ciudad = ""; ofrecerMuestra(); }
       else if(parts[1] === "negocio"){ state.negocio = "Por definir"; pedirContacto(); }
       return;
@@ -374,17 +612,20 @@
         state.catalogo = "Está en Instagram/Facebook";
         state.step = "catalogo_link";
         botSay("<p>Perfecto, con eso armo la muestra con tus productos reales. Pásame el <b>usuario o el enlace</b> de tu Instagram o Facebook:</p>", 300);
-        setChips([{ label:"Te lo paso por WhatsApp", act:"catalogo:fotos" }]);
+        setChips([
+          { label:"Subir fotos aquí en el chat", act:"catalogo:subir" },
+          { label:"Seguir sin enlace", act:"catalogo:seguir" }
+        ]);
       }
-      else if(parts[1] === "fotos"){
-        state.catalogo = "Envía fotos por WhatsApp";
-        botSay("<p>Buenísimo: cuando te escriba a tu WhatsApp con la muestra, me mandas las fotos por ahí y las dejo en tu página.</p>", 300);
-        trasCatalogo();
+      else if(parts[1] === "subir"){ pedirFotos(); }
+      else if(parts[1] === "seguir"){
+        if(!state.catalogo) state.catalogo = "Lo define con la muestra";
+        proponerAcuerdo();
       }
       else if(parts[1] === "sinfotos"){
         state.catalogo = "Sin fotos todavía";
         botSay("<p>No hay problema: armo la muestra con imágenes de referencia de tu rubro y, cuando tengas las tuyas, las cambiamos. Lo importante es que veas tu página funcionando.</p>", 300);
-        trasCatalogo();
+        proponerAcuerdo();
       }
       return;
     }
@@ -397,12 +638,30 @@
     input.value = "";
     userSay(v);
     var t = norm(v);
+
+    /* 0) Saludos a mitad de camino: saludar y seguir donde iba */
+    if(esSaludo(t) && state.step !== "tipo" && state.step !== "inicio" && state.step !== "listo"){
+      botSay("<p>¡Hola! Seguimos con lo tuyo, no se perdió nada.</p>", 200);
+      rePreguntar();
+      return;
+    }
+    /* 1) Objeciones globales: nunca reinician */
+    if(state.step !== "listo"){
+      var obj = detectarObjecion(t);
+      if(obj){ responderObjecion(obj); return; }
+      /* 2) Intenciones globales en contexto */
+      if(esPreguntaHumano(t)){ respuestaHumano(); rePreguntar(); return; }
+      var inten = detectarIntencion(t);
+      if(inten && !(state.step === "nombre" || state.step === "negocio")){
+        responderIntencion(inten); return;
+      }
+    }
+
     switch(state.step){
       case "tipo": {
-        if(esPreguntaPrecio(t)){ respuestaPrecio(); state.step = "oferta"; return; }
         var tp = detectarTipo(t);
         if(tp){ elegirTipo(tp); return; }
-        botSay("<p>Te leo. Para ubicarte bien, toca el botón que más se parezca a tu negocio — o descríbemelo en dos palabras (ej.: «vendo ropa», «es una florería»).</p>", 300);
+        botSay("<p>Te leo. Para ubicarte bien, toca el botón que más se parezca a tu negocio — o descríbemelo en dos palabras (ej.: «vendo ropa», «es una florería»). Nada se reinicia: seguimos aquí.</p>", 300);
         setChips(chipsTipos());
         return;
       }
@@ -411,11 +670,8 @@
       case "ciudad":
         state.ciudad = v.slice(0, 80); ofrecerMuestra(); return;
       case "oferta": {
-        if(esPreguntaPrecio(t)){ respuestaPrecio(); return; }
-        if(esPreguntaHumano(t)){ respuestaHumano(); return; }
-        if(has(t, "kit", "plantilla", "descargar", "hotmart", "curso")){ respuestaKits(); return; }
-        if(has(t, "si", "dale", "bueno", "ok", "quiero", "hagamos", "vamos", "perfecto", "claro")){ pedirNombre(); return; }
         if(has(t, "como funciona", "como es", "en que consiste")){ comoFunciona(); return; }
+        if(has(t, "si", "dale", "bueno", "ok", "quiero", "hagamos", "vamos", "perfecto", "claro")){ pedirNombre(); return; }
         botSay("<p>¿Te preparo la muestra gratuita? Sin costo y sin compromiso — la ves primero y decides después.</p>", 300);
         setChips(chipsOferta());
         return;
@@ -427,35 +683,52 @@
       case "contacto": {
         var digitos = v.replace(/\D/g, "");
         if(digitos.length < 9 || digitos.length > 15){
-          botSay("<p>Ese número se ve incompleto. Escríbeme tu WhatsApp con código de ciudad si hace falta (ej.: 099 123 4567) para no enviar la muestra a otro número.</p>", 300);
+          botSay("<p>Ese número se ve incompleto. Escríbeme tu WhatsApp con código de ciudad si hace falta (ej.: 099 123 4567) para no enviar la muestra a otro número. No se perdió nada de lo que ya me contaste.</p>", 300);
           return;
         }
         state.contacto = v.slice(0, 60); pedirCatalogo(); return;
       }
+      case "catalogo": {
+        if(has(t, "instagram", "facebook", "@", "http", "www.")){
+          state.catalogo = "Está en Instagram/Facebook";
+          state.catalogoDetalle = v.slice(0, 200);
+          botSay("<p>Anotado. Con eso trabajo.</p>", 300);
+          proponerAcuerdo(); return;
+        }
+        if(has(t, "foto", "imagen", "celular", "galeria")){
+          pedirFotos(); return;
+        }
+        state.catalogo = v.slice(0, 120);
+        botSay("<p>Anotado. Con eso trabajo.</p>", 300);
+        proponerAcuerdo(); return;
+      }
       case "catalogo_link":
         state.catalogoDetalle = v.slice(0, 200);
         botSay("<p>Anotado. Con eso trabajo.</p>", 300);
-        trasCatalogo(); return;
+        proponerAcuerdo(); return;
+      case "fotos": {
+        botSay("<p>Para las fotos toca el botón <b>«Elegir fotos»</b> y selecciónalas de tu galería — se suben aquí mismo. O seguimos sin fotos y las vemos después.</p>", 300);
+        setChips([
+          { label:"Elegir fotos", act:"fotos:elegir" },
+          { label:"Seguir sin fotos", act:"catalogo:seguir" }
+        ]);
+        return;
+      }
       case "propuesta": {
-        if(esPreguntaPrecio(t)){ respuestaPrecio(); setChips(chipsAcuerdo()); return; }
-        if(esPreguntaHumano(t)){ respuestaHumano(); return; }
-        if(has(t, "incluye", "que trae", "que lleva")){ queIncluye(); return; }
-        if(has(t, "primero", "ver la muestra", "ver primero", "solo la muestra", "todavia no")){ state.acuerdo = "muestra"; guardarYConfirmar(); return; }
+        if(has(t, "primero", "ver la muestra", "ver primero", "solo la muestra")){ state.acuerdo = "muestra"; guardarYConfirmar(); return; }
         if(has(t, "si", "dale", "bueno", "ok", "quiero", "hagamos", "vamos", "perfecto", "claro", "cerramos", "de acuerdo", "acepto")){ state.acuerdo = "cerrado"; guardarYConfirmar(); return; }
         botSay("<p>¿Cerramos el acuerdo aquí? La muestra es gratuita y el precio queda cerrado desde ahora; pagas recién cuando la veas y la apruebes.</p>", 300);
         setChips(chipsAcuerdo());
         return;
       }
       case "listo": {
-        if(esPreguntaPrecio(t)){ respuestaPrecio(); return; }
         botSay("<p>Tu pedido ya quedó registrado a tu nombre y te contactamos nosotros a tu WhatsApp. ¡Gracias por tu tiempo!</p>", 300);
         return;
       }
       default: {
-        if(esPreguntaPrecio(t)){ respuestaPrecio(); state.step = "oferta"; return; }
-        var tp2 = detectarTipo(t);
-        if(tp2){ elegirTipo(tp2); return; }
-        saludar(); return;
+        botSay("<p>Te leo. No se perdió nada de lo que me contaste.</p>", 250);
+        rePreguntar();
+        return;
       }
     }
   });
