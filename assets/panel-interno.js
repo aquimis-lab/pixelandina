@@ -1,6 +1,6 @@
 /* PixelAndina · Panel interno único (panel-interno.html).
    Una sola página con tres pestañas tras el login de administrador:
-   · «pruebas»  (Firestore): negocios en su prueba gratis de 7 días.
+   · «pruebas»  (Firestore): negocios en su prueba gratis de 3 días.
    · «clientes» (Firestore): negocios que ya compraron (ficha de venta).
    · Panel: resumen calculado en vivo de las dos colecciones.
    NO toca las colecciones existentes «prospectos» (formulario web),
@@ -251,7 +251,7 @@
     document.getElementById("prTitle").textContent = "Agregar prospecto en prueba";
     document.getElementById("prSave").textContent = "Guardar prospecto";
     document.getElementById("prEntrega").value = hoyGY();
-    document.getElementById("prVence").value = sumarDias(hoyGY(), 7);
+    document.getElementById("prVence").value = sumarDias(hoyGY(), 3);
     formErr("prErr", "");
   }
   function sumarDias(iso, n){
@@ -688,7 +688,7 @@
   });
   document.getElementById("prEntrega").addEventListener("change", function(){
     var v = document.getElementById("prEntrega").value;
-    if(v) document.getElementById("prVence").value = sumarDias(v, 7);
+    if(v) document.getElementById("prVence").value = sumarDias(v, 3);
   });
   document.getElementById("prForm").addEventListener("submit", function(e){
     e.preventDefault();
