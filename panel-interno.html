@@ -140,7 +140,7 @@ select.estado-sel{font-family:inherit;font-size:13px;font-weight:600;color:var(-
     <div class="lock-box" id="lockBox">
       <div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
       <h2 style="font-size:24px;margin-bottom:8px">Panel interno</h2>
-      <p class="small" style="font-size:14px">Zona privada de PixelAndina: prospectos en su prueba de 7 días, clientes y el resumen del negocio, en una sola página. Acceso solo para el administrador.</p>
+      <p class="small" style="font-size:14px">Zona privada de PixelAndina: prospectos en su prueba de 3 días, clientes y el resumen del negocio, en una sola página. Acceso solo para el administrador.</p>
       <form id="lockForm">
         <input type="email" id="loginEmail" placeholder="Tu correo" autocomplete="username" aria-label="Tu correo" style="margin-bottom:10px">
         <input type="password" id="loginPass" placeholder="Tu contraseña" autocomplete="current-password" aria-label="Tu contraseña">
@@ -183,19 +183,19 @@ select.estado-sel{font-family:inherit;font-size:13px;font-weight:600;color:var(-
         <button type="button" class="tab" data-tab="captaciones" role="tab">Captaciones</button>
       </nav>
 
-      <!-- ============ PESTAÑA PROSPECTOS: pruebas gratis de 7 días ============ -->
+      <!-- ============ PESTAÑA PROSPECTOS: pruebas gratis de 3 días ============ -->
       <section class="tabpane on" id="pane-prospectos">
         <div class="pane-head">
           <div>
             <h2>Prospectos en prueba</h2>
-            <p>Solo los negocios que están probando su muestra gratis de 7 días. Cuando la prueba termina no se borra nada: queda en el historial como convertido, rechazó o venció sin respuesta.</p>
+            <p>Solo los negocios que están probando su muestra gratis de 3 días. Cuando la prueba termina no se borra nada: queda en el historial como convertido, rechazó o venció sin respuesta.</p>
           </div>
           <button type="button" class="btn btn-green" id="btnNuevaPrueba">+ Agregar prospecto en prueba</button>
         </div>
 
         <div class="form-card" id="pruebaFormCard" style="display:none;margin-bottom:26px">
           <h2 id="prTitle">Agregar prospecto en prueba</h2>
-          <p>Se registra al entregar la muestra: la fecha de vencimiento se calcula sola (7 días), pero la puedes ajustar.</p>
+          <p>Se registra al entregar la muestra: la fecha de vencimiento se calcula sola (3 días), pero la puedes ajustar.</p>
           <form id="prForm">
             <div class="f-row">
               <div class="f-field">
@@ -261,7 +261,7 @@ select.estado-sel{font-family:inherit;font-size:13px;font-weight:600;color:var(-
         <div class="tgrid" id="pruebasActivas"></div>
         <div class="empty-box" id="emptyPruebas" style="display:none">
           <p style="font-size:16px;color:var(--sub);margin-bottom:8px">Nadie está en prueba ahora mismo.</p>
-          <p>Cuando entregues una muestra gratis de 7 días, agrégala con el botón de arriba y aquí verás cuánto le queda.</p>
+          <p>Cuando entregues una muestra gratis de 3 días, agrégala con el botón de arriba y aquí verás cuánto le queda.</p>
         </div>
 
         <h3 class="subhead">Historial de pruebas terminadas</h3>
