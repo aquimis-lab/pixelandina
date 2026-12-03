@@ -1,7 +1,7 @@
 /* PixelAndina — Rediseño (vista previa) · interactividad compartida */
 (function(){
   "use strict";
-  var WA = "https://wa.me/593939462496?text=";
+  var WA = "https://wa.me/593962545589?text=";
   function waLink(msg){ return WA + encodeURIComponent(msg); }
 
   /* ---------- Menú móvil (hamburguesa) ---------- */

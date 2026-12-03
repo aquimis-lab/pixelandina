@@ -1,5 +1,5 @@
 /* PixelAndina — Asistente de ventas (adaptado del sitio actual al rediseño).
-   Cambios: WhatsApp oficial Business 593939462496 (aclaración de Anthony 2026-11-27), temas nuevos (kits/Hotmart, corporativo, ideas a pedido, demos). */
+   Cambios: WhatsApp oficial Business 593962545589 (aclaración de Anthony 2026-11-27), temas nuevos (kits/Hotmart, corporativo, ideas a pedido, demos). */
 (function(){
   "use strict";
   var btn = document.getElementById("chatBtn");
@@ -10,7 +10,7 @@
   var input = document.getElementById("chatInput");
   var closeBtn = document.getElementById("chatClose");
   if(!btn || !panel) return;
-  var WA = "https://wa.me/593939462496?text=";
+  var WA = "https://wa.me/593962545589?text=";
   var MAIL = "mailto:ventas@pixelandina.online";
   var started = false;
   var state = { need:null, reco:null, detail:"" };
@@ -200,7 +200,7 @@
     userSay(v);
     var m = matchText(v);
     if(m === "gracias"){
-      botSay("<p>¡Con gusto! Si luego quieres tu cotización sin costo, aquí estoy o escríbenos por WhatsApp al <b>+593 93 946 2496</b>.</p>");
+      botSay("<p>¡Con gusto! Si luego quieres tu cotización sin costo, aquí estoy o escríbenos por WhatsApp al <b>+593 96 254 5589</b>.</p>");
       setChips(MAIN_CHIPS);
     } else if(m){
       var parts = m.split(":");
