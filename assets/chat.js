@@ -1,5 +1,13 @@
-/* PixelAndina — Asistente de ventas (adaptado del sitio actual al rediseño).
-   Cambios: WhatsApp oficial Business 593962545589 (aclaración de Anthony 2026-11-27), temas nuevos (kits/Hotmart, corporativo, ideas a pedido, demos). */
+/* PixelAndina — Sofi en la web (botón flotante).
+   Sofi atiende al visitante con el MISMO protocolo de ventas de WhatsApp
+   («Pruébalo primero»): se presenta, conoce el negocio, ofrece la MUESTRA
+   GRATUITA de 7 días y recién con la muestra pedida registra al prospecto
+   en Firestore (colección «prospectos», misma forma que el formulario de
+   ventas) y lo pasa a WhatsApp con el resumen completo. Sin precios por
+   adelantado: si el visitante pregunta, responde con el ancla suave
+   («desde $29, según su necesidad») y vuelve a la muestra.
+   La cabecera y el botón se renombran a «Sofi» desde aquí, sin tocar
+   el HTML de cada página. */
 (function(){
   "use strict";
   var btn = document.getElementById("chatBtn");
@@ -10,42 +18,61 @@
   var input = document.getElementById("chatInput");
   var closeBtn = document.getElementById("chatClose");
   if(!btn || !panel) return;
-  var WA = "https://wa.me/593962545589?text=";
-  var MAIL = "mailto:ventas@pixelandina.online";
-  var started = false;
-  var state = { need:null, reco:null, detail:"" };
 
-  var NEEDS = {
-    vender:   { label:"Quiero vender más", servicio:"Ventas por WhatsApp", precio:"desde $69",
-                texto:"Te recomiendo <b>Ventas por WhatsApp</b> (desde <b>$69</b>): catálogo, respuestas rápidas y pedidos ordenados en el canal que tus clientes ya usan. Entrega estimada: <b>2 a 4 días</b>.",
-                beneficio:"El beneficio concreto: ningún chat se queda sin responder y cada cliente avanza paso a paso hasta confirmar su pedido, sin que tengas que estar pegado al celular. Puedes probarlo en la <a href=\"demos.html\">demo en vivo</a>." },
-    personal: { label:"Quiero ordenar a mi personal", servicio:"Talento humano digital", precio:"desde $129",
-                texto:"Te recomiendo <b>Talento humano digital</b> (desde <b>$129</b>): asistencia, horarios, permisos y documentos de tu equipo en un solo panel. Entrega estimada: <b>5 a 7 días</b>.",
-                beneficio:"El beneficio concreto: la asistencia se cuadra sola y los permisos se aprueban en un clic. Adiós planillas, papeles sueltos y cálculos a mano. Míralo en la <a href=\"demos.html\">demo del Panel RR. HH.</a>" },
-    numeros:  { label:"Quiero ver mis números claros", servicio:"Dashboards", precio:"desde $129",
-                texto:"Te recomiendo un <b>Dashboard</b> (desde <b>$129</b>): tus ventas y tu operación en un panel con indicadores y gráficos que se entienden de un vistazo. Entrega estimada: <b>5 a 7 días</b>.",
-                beneficio:"El beneficio concreto: ves cómo va tu negocio en segundos, sin armar reportes a mano cada semana. Prueba la <a href=\"demos.html\">demo «Un Solo Número»</a>." },
-    web:      { label:"Quiero tener mi web", servicio:"Web para tu negocio", precio:"desde $69",
-                texto:"Te recomiendo una <b>Web para tu negocio</b> (desde <b>$69</b>): tu sitio profesional con servicios, fotos, ubicación y contacto en un clic. Entrega estimada: <b>3 a 5 días</b>. Y si solo necesitas presentar una oferta, la <b>landing desde $29</b> puede bastarte (2 a 3 días).",
-                beneficio:"El beneficio concreto: tus clientes te encuentran, ven lo que ofreces con fotos reales y te escriben en un clic, desde el celular o la computadora." }
+  /* La cara de Sofi: botón y cabecera */
+  try{
+    var nodes = btn.childNodes;
+    for(var i = 0; i < nodes.length; i++){
+      if(nodes[i].nodeType === 3 && nodes[i].nodeValue.trim()){ nodes[i].nodeValue = "Sofi"; break; }
+    }
+    btn.setAttribute("aria-label", "Hablar con Sofi, de PixelAndina");
+    var headB = panel.querySelector(".chat-head b");
+    var headS = panel.querySelector(".chat-head span");
+    if(headB) headB.textContent = "Sofi · PixelAndina";
+    if(headS) headS.textContent = "Te preparo la muestra gratuita de la página de tu negocio";
+    panel.setAttribute("aria-label", "Chat con Sofi, de PixelAndina");
+    input.placeholder = "Escríbele a Sofi…";
+  }catch(e){}
+
+  var WA_NUM = "593962545589";
+  var TG = "https://t.me/pixelandina";
+  var started = false;
+  var saving = false;
+  var state = {
+    step: "inicio",
+    tipo: "", tipoLabel: "",
+    vende: "", ciudad: "",
+    nombre: "", negocio: "", contacto: "",
+    catalogo: "", catalogoDetalle: ""
   };
-  var MAIN_CHIPS = [
-    {label:"Quiero vender más", act:"need:vender"},
-    {label:"Ordenar a mi personal", act:"need:personal"},
-    {label:"Ver mis números", act:"need:numeros"},
-    {label:"Tener mi web", act:"need:web"},
-    {label:"Kits digitales desde $15", act:"topic:kits"},
-    {label:"Servicios para empresas", act:"topic:corp"},
-    {label:"Ver precios", act:"topic:precios"}
+
+  var TIPOS = [
+    { key:"tienda",   label:"Tienda o catálogo",        chip:"Tengo una tienda",
+      oportunidad:"Los negocios como el tuyo venden mucho por WhatsApp y redes, y cada pedido toma tiempo porque el cliente pregunta producto por producto. Con tu página propia con catálogo, el cliente ve todo, arma su pedido y te llega ordenado a tu WhatsApp." },
+    { key:"floreria", label:"Florería",                 chip:"Es una florería",
+      oportunidad:"En una florería todo entra por los ojos: una página con tus arreglos en fotos grandes hace que el cliente elija en minutos y te pida directo, sin idas y vueltas por chat." },
+    { key:"comida",   label:"Comida o restaurante",     chip:"Comida o restaurante",
+      oportunidad:"Con tu menú en una página propia, el cliente ve platos y precios y te pide en un toque — y ya no dependes de que te encuentren solo en las redes." },
+    { key:"belleza",  label:"Belleza o salón",          chip:"Belleza o salón",
+      oportunidad:"En belleza, la clienta decide por lo que ve: una página con tus servicios y tus trabajos hace que reserve con confianza y sin tener que preguntar todo por chat." },
+    { key:"gimnasio", label:"Gimnasio",                 chip:"Es un gimnasio",
+      oportunidad:"Un gimnasio se vende mostrando sus planes y su ambiente: con tu página, el interesado lo ve todo claro y te escribe listo para inscribirse." },
+    { key:"servicios",label:"Servicios",                chip:"Ofrezco servicios",
+      oportunidad:"Cuando alguien busca un servicio, confía más en quien tiene su página propia con todo claro: qué hace, en qué zona y cómo contactarlo en un toque." },
+    { key:"otro",     label:"Otro negocio",             chip:"Otro negocio",
+      oportunidad:"Con una página propia tu negocio se ve serio y vende mejor: el cliente ve lo que ofreces y te escribe en un toque, sin depender solo de las redes." }
   ];
+  function tipoByKey(k){ for(var i=0;i<TIPOS.length;i++) if(TIPOS[i].key===k) return TIPOS[i]; return TIPOS[6]; }
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-  function scrollDown(){ msgs.scrollTop = msgs.scrollHeight; }
-  function botSay(html){
-    var d = document.createElement("div");
-    d.className = "msg bot"; d.innerHTML = html;
-    msgs.appendChild(d); scrollDown();
-    return d;
+  function scrollDown(){ setTimeout(function(){ msgs.scrollTop = msgs.scrollHeight; }, 30); }
+  function botSay(html, delay){
+    var show = function(){
+      var d = document.createElement("div");
+      d.className = "msg bot"; d.innerHTML = html;
+      msgs.appendChild(d); scrollDown();
+    };
+    if(delay) setTimeout(show, delay); else show();
   }
   function userSay(text){
     var d = document.createElement("div");
@@ -57,167 +84,349 @@
     (list || []).forEach(function(c){
       var b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = c.label;
-      b.setAttribute("data-act", c.act);
       b.addEventListener("click", function(){ handleAction(c.act, c.label); });
       chipsBox.appendChild(b);
     });
   }
-  function waLink(){
-    var parts = ["Hola PixelAndina, vengo del asistente de la web."];
-    if(state.reco) parts.push("Me interesa: " + state.reco.servicio + " (" + state.reco.precio + ").");
-    if(state.need) parts.push("Mi necesidad: " + state.need + ".");
-    if(state.detail) parts.push(state.detail);
-    parts.push("Quiero mi cotización sin costo.");
-    return WA + encodeURIComponent(parts.join(" "));
+  function chipsTipos(){
+    return TIPOS.map(function(t){ return { label:t.chip, act:"tipo:" + t.key }; });
   }
-  function closeOffer(){
-    var m = botSay("<p>Si quieres, seguimos por WhatsApp y te preparamos la <b>cotización sin costo</b>, con el precio final cerrado por escrito antes de empezar. El botón ya lleva el resumen de lo que conversamos:</p>");
+  function chipsOferta(){
+    return [
+      { label:"Sí, prepáramela", act:"oferta:si" },
+      { label:"¿Cómo funciona?", act:"oferta:como" },
+      { label:"¿Cuánto cuesta?", act:"oferta:precio" }
+    ];
+  }
+  function track(name){
+    try{ if(window.umami) window.umami.track(name); }catch(e){}
+  }
+
+  /* ---------- Flujo «Pruébalo primero» ---------- */
+  function saludar(){
+    state.step = "tipo";
+    botSay("<p>Hola, soy <b>Sofi</b>, de <b>PixelAndina</b>. Ayudo a negocios como el tuyo a vender con su propia página web.</p><p>Cuéntame: <b>¿qué tipo de negocio tienes?</b></p>");
+    setChips(chipsTipos());
+  }
+  function elegirTipo(t){
+    state.tipo = t.key; state.tipoLabel = t.label;
+    state.step = "vende";
+    botSay("<p>" + t.oportunidad + "</p><p>Para preparar tu muestra necesito conocer lo tuyo: <b>¿qué vendes principalmente?</b> Cuéntamelo en una línea.</p>", 350);
+    setChips([{ label:"Te lo cuento por WhatsApp", act:"saltar:vende" }]);
+  }
+  function trasVende(){
+    state.step = "ciudad";
+    botSay("<p>Perfecto. ¿En qué <b>ciudad</b> está tu negocio?</p>", 300);
+    setChips([{ label:"Te lo digo por WhatsApp", act:"saltar:ciudad" }]);
+  }
+  function ofrecerMuestra(){
+    state.step = "oferta";
+    botSay("<p>Con eso ya puedo trabajar. Te propongo esto: <b>te preparo una muestra gratuita de la página de tu negocio</b>, con lo que vendes, para que la veas funcionando de verdad. Queda activa <b>7 días</b>, sin costo y sin compromiso.</p><p><b>¿Te la preparo?</b></p>", 350);
+    setChips(chipsOferta());
+  }
+  function comoFunciona(){
+    botSay("<p>Así de simple:</p><p><b>1.</b> Me cuentas de tu negocio aquí mismo.<br><b>2.</b> Te preparo la muestra con tus productos o servicios y queda activa 7 días para que la veas y la compartas.<br><b>3.</b> Si te gusta, la dejamos definitiva y te digo el precio cerrado por escrito antes de empezar.</p><p>Para ver la muestra <b>no pagas nada</b>.</p>", 300);
+    setChips(chipsOferta());
+  }
+  function respuestaPrecio(){
+    botSay("<p>Claro, te doy el número sin vueltas: nuestras páginas parten <b>desde $29</b>, según lo que necesite tu negocio.</p><p>Pero primero déjame mostrarte la <b>muestra gratuita de tu página</b>: cuando la veas, te digo el precio exacto de lo tuyo, por escrito y sin compromiso. <b>¿Te la preparo?</b></p>", 300);
+    setChips(chipsOferta());
+  }
+  function pedirNombre(){
+    state.step = "nombre";
+    botSay("<p>¡Perfecto! Manos a la obra. Primero: <b>¿cómo te llamas?</b></p>", 300);
+    setChips([]);
+  }
+  function pedirNegocio(){
+    state.step = "negocio";
+    botSay("<p>Encantada, <b>" + esc(state.nombre.split(" ")[0]) + "</b>. ¿Cómo se llama tu negocio?</p>", 300);
+    setChips([{ label:"Todavía no tiene nombre", act:"saltar:negocio" }]);
+  }
+  function pedirContacto(){
+    state.step = "contacto";
+    botSay("<p>¿A qué <b>número de WhatsApp</b> te envío la muestra cuando esté lista? Escríbelo aquí (ej.: 099 123 4567).</p>", 300);
+    setChips([]);
+  }
+  function pedirCatalogo(){
+    state.step = "catalogo";
+    botSay("<p>Última cosa: para armar la muestra con lo tuyo, <b>¿dónde tienes tus productos o servicios?</b></p>", 300);
+    setChips([
+      { label:"En mi Instagram o Facebook", act:"catalogo:redes" },
+      { label:"Te mando fotos por WhatsApp", act:"catalogo:fotos" },
+      { label:"Todavía no tengo fotos", act:"catalogo:sinfotos" }
+    ]);
+  }
+  function trasCatalogo(){
+    guardarYConfirmar();
+  }
+
+  /* ---------- Registro del prospecto (misma forma que ventas.html) ---------- */
+  function captureOrigin(){
+    var entry = location.href, entryPage = (location.pathname.split("/").pop() || "index.html");
+    try{
+      entry = sessionStorage.getItem("pa_entry_url") || entry;
+      entryPage = sessionStorage.getItem("pa_entry_page") || entryPage;
+    }catch(e){}
+    var qs = "";
+    try{ qs = new URL(entry).search || ""; }catch(e){ qs = location.search || ""; }
+    var params = new URLSearchParams(qs);
+    var utm = [];
+    ["utm_source","utm_medium","utm_campaign"].forEach(function(k){ var v = params.get(k); if(v) utm.push(k.replace("utm_","") + ": " + v); });
+    var ua = navigator.userAgent || "";
+    var device = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? "Móvil" : "PC";
+    var os = /Android/i.test(ua) ? "Android" : /iPhone|iPad|iPod/i.test(ua) ? "iOS" : /Windows/i.test(ua) ? "Windows" : /Mac OS/i.test(ua) ? "macOS" : /Linux/i.test(ua) ? "Linux" : "";
+    return {
+      pagina: entryPage,
+      paginaUrl: entry,
+      referrer: document.referrer || "Llegó directo (sin referente)",
+      utm: utm.length ? utm.join(" · ") : "Sin UTM",
+      dispositivo: device + (os ? " · " + os : ""),
+      canal: "Chat web Sofi"
+    };
+  }
+  function resumenConversacion(){
+    var partes = [
+      "Muestra gratuita pedida desde el chat web.",
+      "Tipo de negocio: " + state.tipoLabel + ".",
+      state.vende ? "Vende: " + state.vende + "." : "",
+      state.ciudad ? "Ciudad: " + state.ciudad + "." : "",
+      "Catálogo: " + state.catalogo + (state.catalogoDetalle ? " — " + state.catalogoDetalle : "") + "."
+    ];
+    return partes.filter(Boolean).join(" ").slice(0, 2000);
+  }
+  function cargarFirebase(){
+    return new Promise(function(resolve, reject){
+      if(window.PA_FIREBASE && window.PA_FIREBASE.db) return resolve(window.PA_FIREBASE);
+      var base = "https://www.gstatic.com/firebasejs/10.12.2/";
+      function load(src){
+        return new Promise(function(res, rej){
+          var s = document.createElement("script");
+          s.src = src; s.onload = res; s.onerror = rej;
+          document.head.appendChild(s);
+        });
+      }
+      var chain = Promise.resolve();
+      if(typeof firebase === "undefined" || !firebase.app){
+        chain = chain.then(function(){ return load(base + "firebase-app-compat.js"); })
+                     .then(function(){ return load(base + "firebase-firestore-compat.js"); });
+      }
+      chain.then(function(){ return load("assets/firebase-config.js"); })
+        .then(function(){
+          if(window.PA_FIREBASE && window.PA_FIREBASE.db) resolve(window.PA_FIREBASE);
+          else reject(new Error("firebase-no-disponible"));
+        })
+        .catch(reject);
+    });
+  }
+  function guardarProspecto(){
+    var now = new Date();
+    var p = {
+      id: "P-" + now.getTime().toString(36).toUpperCase(),
+      fechaISO: now.toISOString(),
+      fecha: now.toLocaleString("es-EC", { timeZone:"America/Guayaquil", dateStyle:"medium", timeStyle:"short" }),
+      nombre: state.nombre.slice(0, 120),
+      negocio: (state.negocio || "Por definir").slice(0, 160),
+      necesidad: ("Muestra gratuita — " + state.tipoLabel).slice(0, 120),
+      presupuesto: "Muestra gratuita (7 días)",
+      contacto: state.contacto.slice(0, 160),
+      mensaje: resumenConversacion(),
+      origen: captureOrigin(),
+      estado: "Nuevo"
+    };
+    return cargarFirebase().then(function(fb){
+      p.creadoEn = firebase.firestore.FieldValue.serverTimestamp();
+      return fb.db.collection("prospectos").add(p);
+    });
+  }
+  function waResumenLink(){
+    var texto = "Hola Sofi, soy " + state.nombre + " (" + (state.negocio || "mi negocio") +
+      (state.ciudad ? ", " + state.ciudad : "") + "). Pedí mi muestra gratuita en la web de PixelAndina. " +
+      "Mi negocio es de " + state.tipoLabel.toLowerCase() +
+      (state.vende ? " y vendo: " + state.vende : "") +
+      ". Mi catálogo: " + state.catalogo + (state.catalogoDetalle ? " (" + state.catalogoDetalle + ")" : "") +
+      ". Quedo atento a la muestra.";
+    return "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(texto);
+  }
+  function guardarYConfirmar(){
+    if(saving) return;
+    saving = true;
+    state.step = "listo";
+    setChips([]);
+    botSay("<p>Un momento, registro tu pedido…</p>");
+    guardarProspecto().then(function(){
+      window.__sofiLeadResult = "ok";
+      confirmar(true);
+    }).catch(function(){
+      window.__sofiLeadResult = "error";
+      confirmar(false);
+    });
+  }
+  function confirmar(registrado){
+    track("chat-sofi-muestra-pedida");
+    var nombreCorto = esc(state.nombre.split(" ")[0]);
+    var m = botSay("<p><b>¡Listo, " + nombreCorto + "!</b> Tu muestra de <b>" + esc(state.negocio || "tu negocio") + "</b> ya entró en preparación" +
+      (registrado ? "" : " — el registro automático falló, pero por WhatsApp me llega todo igual") +
+      ". Te la envío a tu WhatsApp <b>" + esc(state.contacto) + "</b> apenas esté lista. Atendemos de lunes a sábado, de 9:00 a 18:00 (hora de Ecuador).</p>" +
+      "<p>Si quieres <b>adelantar</b>, toca «Seguir por WhatsApp»: me llega el resumen completo de lo que conversamos y seguimos ahí mismo.</p>");
     var ctas = document.createElement("div");
     ctas.className = "msg-ctas";
     var a = document.createElement("a");
     a.className = "wa"; a.target = "_blank"; a.rel = "noopener";
-    a.href = waLink(); a.textContent = "Cerrar por WhatsApp";
+    a.href = waResumenLink(); a.textContent = "Seguir por WhatsApp";
     var b = document.createElement("a");
-    b.className = "mail"; b.href = MAIL + "?subject=" + encodeURIComponent("Quiero cotizar: " + (state.reco ? state.reco.servicio : "una web o app")) + "&body=" + encodeURIComponent("Hola PixelAndina, vengo del asistente de la web.\n\nMe interesa: " + (state.reco ? state.reco.servicio + " (" + state.reco.precio + ")" : "quiero información") + "\nMi necesidad: " + (state.need || "") + "\n" + state.detail);
-    b.textContent = "Escribir al correo";
+    b.className = "mail"; b.target = "_blank"; b.rel = "noopener";
+    b.href = TG; b.textContent = "Telegram";
     ctas.appendChild(a); ctas.appendChild(b);
     m.appendChild(ctas); scrollDown();
     setChips([
-      {label:"Tengo otra duda", act:"topic:menu"},
-      {label:"Ver precios", act:"topic:precios"},
-      {label:"Cómo comprar", act:"topic:comprar"}
+      { label:"Ver ejemplos (demos)", act:"goto:demos.html" },
+      { label:"Empezar de nuevo", act:"reiniciar" }
     ]);
   }
-  function askSize(){
-    botSay("<p>Para afinar la recomendación: <b>¿cómo es tu caso?</b></p>");
-    setChips([
-      {label:"Estoy empezando", act:"size:empieza"},
-      {label:"Ya tengo equipo o varios locales", act:"size:equipo"},
-      {label:"Lo necesito pronto", act:"size:pronto"},
-      {label:"Sin apuro, quiero hacerlo bien", act:"size:calma"}
-    ]);
-  }
-  function chooseNeed(key){
-    var n = NEEDS[key]; if(!n) return;
-    state.need = n.label; state.reco = n;
-    botSay("<p>" + n.texto + "</p><p>" + n.beneficio + "</p>");
-    askSize();
-  }
-  function answerSize(kind){
-    var extra = {
-      empieza:"Perfecto para empezar: partimos de la plantilla más cercana a tu negocio y la adaptamos con tu nombre, tus fotos y tus servicios. Sin funciones que no necesitas.",
-      equipo:"Con equipo o varios locales, el panel se adapta a tu estructura: cada responsable ve lo suyo y tú ves todo de un vistazo.",
-      pronto:"Entendido, la urgencia importa: trabajamos con entregas estimadas de 1 semana o menos según el servicio (landing 2 a 3 días, web 3 a 5 días, tablero/app 5 a 7 días), y al cotizar tu tiempo confirmado queda por escrito, con avances revisables sobre la marcha.",
-      calma:"Perfecto: trabajamos con avances revisables, para que ajustes sobre la marcha y no al final."
-    }[kind] || "";
-    state.detail = {empieza:"Estoy empezando.", equipo:"Ya tengo equipo o varios locales.", pronto:"Lo necesito pronto.", calma:"No tengo apuro; quiero hacerlo bien."}[kind] || "";
-    botSay("<p>" + extra + "</p><p>Recuerda: el <b>precio final se cierra por escrito antes de empezar</b>, pagas <b>40% de anticipo y 60% a la entrega</b> por transferencia, y los planes de cuidado, si los quieres, van desde <b>$9/mes</b>.</p>");
-    closeOffer();
-  }
-  function topic(t){
-    if(t === "precios"){
-      botSay("<p>Precios de lanzamiento, claros desde el inicio:</p><p>· <b>Landing</b> desde <b>$29</b> · entrega 2 a 3 días<br>· <b>Web de negocio</b> desde <b>$69</b> · entrega 3 a 5 días<br>· <b>Ventas por WhatsApp</b> desde <b>$69</b> · entrega 2 a 4 días<br>· <b>Tablero / app simple</b> desde <b>$129</b> (talento humano, dashboards, operaciones) · entrega 5 a 7 días<br>· <b>Planes de cuidado</b> desde <b>$9/mes</b> (Esencial $9 · Emprendedor $19 · Tienda $29)<br>· <b>Auditoría digital exprés</b> <b>$19</b>: informe en 48 h y se descuenta completa si contratas tu proyecto<br>· <b>Paquetes por nicho</b>: restaurantes <b>$99</b> · clínicas <b>$119</b> · tiendas desde <b>$69</b><br>· <b>Correo corporativo</b> con tu dominio: instalación <b>$25</b>, administrado en los planes Emprendedor y Tienda<br>· <b>Membresía PixelAndina</b> <b>$49/mes</b>: mejoras y piezas ilimitadas, una a la vez, y pausas cuando quieras</p><p>Y en la <a href=\"tienda.html\">tienda digital</a> hay kits listos desde <b>$15</b> que se compran en línea. Los valores “desde” son el punto de partida: tu precio final queda cerrado en una cotización sin costo, antes de decidir. El pago de servicios es por <b>transferencia bancaria</b>: <b>40% de anticipo para empezar y 60% restante a la entrega</b>.</p>");
-      setChips(MAIN_CHIPS);
-    } else if(t === "kits"){
-      state.reco = { servicio:"Un kit digital de la tienda", precio:"desde $15" };
-      botSay("<p>En la <a href=\"tienda.html\"><b>tienda digital</b></a> tienes productos listos para descargar hoy, con compra en línea en Hotmart y <b>garantía de 7 días</b>:</p><p>· <b>Kit RR. HH.</b> $19 — plantillas de asistencia, permisos y roles<br>· <b>Kit Educativo</b> $15 — plantillas para docentes<br>· <b>Kit Tesis</b> $17 — APA 7, planificador e instrumentos<br>· <b>Sistema Operativo Pyme</b> $39 — inventario, ventas, clientes y equipo<br>· <b>Kit Formalízate (RIMPE)</b> $24 — ruta y calendario de obligaciones</p><p>Y dos cursos vienen en camino. Si prefieres que lo adaptemos a tu negocio, también lo hacemos a medida.</p>");
-      setChips([{label:"Ir a la tienda digital", act:"goto:tienda.html"}, {label:"Quiero algo a medida", act:"topic:menu"}, {label:"Ver precios de servicios", act:"topic:precios"}]);
-    } else if(t === "corp"){
-      state.reco = { servicio:"Servicios corporativos (IA y datos)", precio:"diagnóstico sin costo" };
-      botSay("<p>Para empresas tenemos una línea completa en la página de <a href=\"corporativo.html\"><b>servicios corporativos</b></a>:</p><p>· <b>Capacitación en IA por rol</b> ($600–$1.200 por jornada)<br>· <b>Rescate de adopción de IA</b>: que tu equipo sí use lo que ya pagas ($1.800–$3.500)<br>· <b>Herramientas internas a medida</b> que reemplazan el Excel compartido ($2.500–$6.000)<br>· <b>Dashboard «Un Solo Número»</b>, asistente interno con tus documentos, kit de uso seguro de IA, agente de preguntas frecuentes e integraciones</p><p>Empezamos con un <b>diagnóstico de 30 minutos sin costo</b>.</p>");
-      setChips([{label:"Pedir el diagnóstico sin costo", act:"close"}, {label:"Ver la página corporativa", act:"goto:corporativo.html"}, {label:"Volver al menú", act:"topic:menu"}]);
-    } else if(t === "ideas"){
-      botSay("<p>Además de lo que ya está listo, <b>podemos crear a pedido</b> desarrollos como: recepcionista de voz con IA 24/7, administración de condominios, sistema para veterinarias, GPS de flotas con tu marca, asistente privado con tus documentos, packs de automatización, wiki de procedimientos, organizador para iglesias/ONG y webs para operadores turísticos. Están explicados en la página <a href=\"ideas.html\"><b>«Podemos crearlo para ti»</b></a>.</p>");
-      setChips([{label:"Ver las ideas a pedido", act:"goto:ideas.html"}, {label:"Cotizar una idea", act:"close"}, {label:"Volver al menú", act:"topic:menu"}]);
-    } else if(t === "demos"){
-      botSay("<p>Tenemos <b>17 demos en vivo</b> que puedes probar ahora mismo, sin registrarte: panel de RR. HH., ventas por WhatsApp, inventario, facturación, tienda en línea, reservas y más. Están en la página de <a href=\"demos.html\"><b>demos</b></a>, con vista previa sin salir de la web.</p>");
-      setChips([{label:"Ir a los demos", act:"goto:demos.html"}, {label:"Ver precios", act:"topic:precios"}, {label:"Volver al menú", act:"topic:menu"}]);
-    } else if(t === "comprar"){
-      botSay("<p><b>Cómo comprar</b>, en 4 pasos:</p><p>1. Nos cuentas tu idea por WhatsApp o correo.<br>2. Recibes propuesta con diseño inicial, alcance, <b>precio cerrado y tiempo estimado por escrito</b> (cotizar no cuesta nada).<br>3. Empezamos con el <b>anticipo del 40%</b> por <b>transferencia bancaria</b> y lo construimos contigo, con avances revisables.<br>4. Entrega funcionando — estimada en <b>1 semana o menos</b> según el servicio — con capacitación corta y ajustes incluidos; a la entrega pagas el <b>60% restante</b>.</p><p>Los <b>kits digitales</b> son distintos: se compran directo en la <a href=\"tienda.html\">tienda</a> y se descargan al instante.</p>");
-      setChips([{label:"Quiero cotizar", act:"close"}, {label:"Formas de pago", act:"topic:pago"}, {label:"Ver precios", act:"topic:precios"}]);
-    } else if(t === "pago"){
-      botSay("<p>Sobre el <b>pago</b>, sin letra pequeña: los servicios a medida se pagan por <b>transferencia bancaria</b> — los datos de la cuenta van en tu cotización — con un <b>adelanto del 40% del valor para empezar</b> y el <b>60% restante a la entrega del proyecto</b>. Los <b>kits digitales</b> se pagan en línea en la tienda (Hotmart). El pago con tarjeta para servicios está <b>en activación</b> y lo anunciaremos cuando esté activo. No te pedimos nada antes de que veas tu propuesta.</p>");
-      setChips([{label:"Quiero cotizar", act:"close"}, {label:"Cómo comprar", act:"topic:comprar"}, {label:"Ver precios", act:"topic:precios"}]);
-    } else if(t === "horario"){
-      botSay("<p>Atendemos por WhatsApp y correo de <b>lunes a sábado, de 9:00 a 18:00</b> (hora de Ecuador). Si nos escribes fuera de ese horario, déjanos tu mensaje y te respondemos en cuanto retomemos.</p>");
-      setChips(MAIN_CHIPS);
-    } else if(t === "servicios"){
-      botSay("<p>Esto es lo que hacemos:</p><p>· <b>Web para tu negocio</b> y <b>landings</b><br>· <b>Talento humano digital</b> (asistencia, horarios, permisos)<br>· <b>Dashboards</b> de ventas y operación<br>· <b>Ventas por WhatsApp</b> (catálogo y pedidos)<br>· <b>Tableros y apps a medida</b><br>· <a href=\"tienda.html\"><b>Kits digitales</b></a> listos para descargar<br>· <a href=\"corporativo.html\"><b>Servicios corporativos</b></a> de IA y datos<br>· <a href=\"ideas.html\"><b>Desarrollos a pedido</b></a> (voz IA, condominios, veterinarias, GPS…)</p><p>Dime qué necesita tu negocio y te recomiendo el adecuado:</p>");
-      setChips(MAIN_CHIPS);
-    } else if(t === "obj-precio"){
-      botSay("<p>Es válido pensarlo. Dos cosas que ayudan: los precios de lanzamiento parten de <b>$29</b> (landing), <b>$69</b> (web o WhatsApp) y <b>$129</b> (tablero/app), hay kits listos desde <b>$15</b>, y <b>cotizar no cuesta nada</b>: recibes el precio final cerrado por escrito y decides con el número real en la mano, sin compromiso.</p>");
-      setChips([{label:"Pedir cotización sin costo", act:"close"}, {label:"Ver precios", act:"topic:precios"}, {label:"Ver kits desde $15", act:"topic:kits"}, {label:"Seguir explorando", act:"topic:menu"}]);
-    } else if(t === "obj-tiempo"){
-      botSay("<p>La entrega estimada es de <b>1 semana o menos</b>, según el servicio:</p><p>· <b>Landing</b>: 2 a 3 días<br>· <b>Web de negocio</b>: 3 a 5 días<br>· <b>Ventas por WhatsApp</b>: 2 a 4 días<br>· <b>Tablero / app</b>: 5 a 7 días</p><p>Si partes de una <b>plantilla</b>, el tiempo aproximado se conoce desde el inicio, casi exacto. Un proyecto a medida depende de la solicitud: su tiempo confirmado va por escrito en tu propuesta, con avances revisables. Si tienes una fecha límite, dínosla al cotizar y te decimos con honestidad si llegamos.</p>");
-      setChips([{label:"Cotizar con mi fecha", act:"close"}, {label:"Cómo comprar", act:"topic:comprar"}, {label:"Seguir explorando", act:"topic:menu"}]);
-    } else if(t === "obj-confianza"){
-      botSay("<p>Buena pregunta. Así trabajamos para que decidas con tranquilidad: <b>cotización escrita sin costo</b>, <b>precio cerrado antes de empezar</b>, <b>avances que revisas sobre la marcha</b> y entrega con capacitación. Ya entregamos un proyecto real — <b>El Clóset de las 3 hermanas</b>, tienda y panel en línea — y puedes probar nuestros <b>17 demos en vivo</b> antes de pagar nada. Sin promesas raras: todo queda por escrito.</p>");
-      setChips([{label:"Pedir cotización", act:"close"}, {label:"Ver los demos", act:"topic:demos"}, {label:"Seguir explorando", act:"topic:menu"}]);
-    } else if(t === "menu"){
-      botSay("<p>Claro. ¿Qué necesita tu negocio?</p>");
-      setChips(MAIN_CHIPS);
-    }
-  }
-  function handleAction(act, label){
-    if(label) userSay(label);
-    if(act.indexOf("goto:") === 0){ window.location.href = act.slice(5); return; }
-    var parts = act.split(":");
-    if(parts[0] === "need") chooseNeed(parts[1]);
-    else if(parts[0] === "size") answerSize(parts[1]);
-    else if(parts[0] === "topic") topic(parts[1]);
-    else if(act === "close") closeOffer();
-  }
-  function matchText(raw){
-    var t = " " + raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") + " ";
-    function has(){ for(var i=0;i<arguments.length;i++){ if(t.indexOf(arguments[i]) > -1) return true; } return false; }
-    if(has("caro", "carisimo", "mucho dinero", "no tengo plata", "no tengo dinero", "muy costoso")) return "topic:obj-precio";
-    if(has("cuanto tarda", "cuanto demora", "cuanto tiempo", "demora", "tarda mucho", "rapido lo necesito", "urgente", "entrega", "plazo", "cuantos dias", "en cuanto tiempo", "cuando estaria listo", "cuando esta listo")) return "topic:obj-tiempo";
-    if(has("confiable", "confianza", "estafa", "seguro es", "son reales", "garantia")) return "topic:obj-confianza";
-    if(has("kit", "plantilla", "plantillas", "descargar", "descarga", "hotmart", "tesis", "docente", "profesor", "rimpe", "formalizar", "curso", "cursos")) return "topic:kits";
-    if(has("empresa", "corporativo", "capacitacion", "copilot", "adopcion", "consultoria", "gerencia")) return "topic:corp";
-    if(has("recepcionista", "condominio", "veterinaria", "gps", "flota", "iglesia", "ong", "turismo", "a pedido", "pueden crear", "se puede hacer")) return "topic:ideas";
-    if(has("demo", "demos", "probar", "ejemplo en vivo", "ver funcionando")) return "topic:demos";
-    if(has("precio", "cuesta", "cuestan", "costo", "cuanto vale", "cuanto cobran", "tarifa")) return "topic:precios";
-    if(has("pago", "pagar", "transferencia", "tarjeta", "efectivo", "anticipo", "adelanto", "40%", "60%")) return "topic:pago";
-    if(has("horario", "hora atienden", "cuando atienden", "abren", "atienden")) return "topic:horario";
-    if(has("como compro", "como comprar", "como empiezo", "como es el proceso", "proceso", "pasos")) return "topic:comprar";
-    if(has("dashboard", "tablero", "indicadores", "reportes", "graficos", "panel de ventas")) return "need:numeros";
-    if(has("talento", "personal", "asistencia", "empleados", "recursos humanos", "rrhh", "permisos", "horarios del personal", "planilla")) return "need:personal";
-    if(has("whatsapp", "catalogo", "pedidos", "vender")) return "need:vender";
-    if(has("tienda", "local", "restaurante", "cafeteria", "negocio")) return "need:web";
-    if(has("app", "aplicacion", "sistema")) return "need:numeros";
-    if(has("web", "pagina", "sitio", "landing", "internet", "presencia")) return "need:web";
-    if(has("servicio", "que hacen", "ofrecen")) return "topic:servicios";
-    if(has("hola", "buenas", "buenos dias", "buenas tardes")) return "topic:menu";
-    if(has("gracias")) return "gracias";
+
+  /* ---------- Entradas libres ---------- */
+  function norm(s){ return " " + String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "") + " "; }
+  function has(t){ for(var i=0;i<arguments.length;i++){ if(t.indexOf(arguments[i]) > -1) return true; } return false; }
+  function detectarTipo(t){
+    if(has(t, "flor")) return tipoByKey("floreria");
+    if(has(t, "ropa", "tienda", "catalogo", "bazar", "calzado", "zapato")) return tipoByKey("tienda");
+    if(has(t, "comida", "restaurante", "cafeteria", "pizzeria", "hamburgues", "menu", "cocina")) return tipoByKey("comida");
+    if(has(t, "belleza", "salon", "spa", "unas", "peluqueria", "barber", "maquillaje")) return tipoByKey("belleza");
+    if(has(t, "gimnasio", "gym", "fitness", "crossfit")) return tipoByKey("gimnasio");
+    if(has(t, "taller", "clinica", "consultorio", "abogad", "contador", "servicio", "reparacion", "instalacion")) return tipoByKey("servicios");
     return null;
   }
+  function esPreguntaPrecio(t){ return has(t, "precio", "cuesta", "cuestan", "costo", "cuanto vale", "cuanto cobran", "cuanto sale", "tarifa"); }
+  function esPreguntaHumano(t){ return has(t, "persona", "humano", "asesor", "alguien real", "hablar con alguien"); }
+
+  function respuestaHumano(){
+    botSay("<p>Soy la asistente automática de PixelAndina y atiendo este chat al instante. Si prefieres seguir con el equipo por WhatsApp, toca aquí y te atendemos por ahí:</p>");
+    setChips([
+      { label:"Seguir por WhatsApp", act:"wa:directo" },
+      { label:"Mejor sigo aquí", act:"seguir" }
+    ]);
+  }
+  function respuestaKits(){
+    botSay("<p>Además de las páginas a medida, en la <a href=\"tienda.html\"><b>tienda digital</b></a> hay kits listos para descargar hoy (plantillas de RR. HH., Excel, tesis y más), con compra en línea y garantía de 7 días.</p><p>Pero si lo que buscas es la página de tu negocio, la muestra gratuita sigue en pie. ¿Te la preparo?</p>");
+    setChips(chipsOferta());
+  }
+
+  function handleAction(act, label){
+    if(label && act !== "reiniciar") userSay(label);
+    if(act.indexOf("goto:") === 0){ window.location.href = act.slice(5); return; }
+    if(act === "reiniciar"){
+      state = { step:"inicio", tipo:"", tipoLabel:"", vende:"", ciudad:"", nombre:"", negocio:"", contacto:"", catalogo:"", catalogoDetalle:"" };
+      saving = false;
+      saludar();
+      return;
+    }
+    if(act === "wa:directo"){
+      window.open("https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent("Hola PixelAndina, vengo del chat de la web y quiero información."), "_blank");
+      return;
+    }
+    if(act === "seguir"){ ofrecerMuestra(); return; }
+    var parts = act.split(":");
+    if(parts[0] === "tipo"){ elegirTipo(tipoByKey(parts[1])); return; }
+    if(parts[0] === "saltar"){
+      if(parts[1] === "vende"){ state.vende = "(lo cuenta por WhatsApp)"; trasVende(); }
+      else if(parts[1] === "ciudad"){ state.ciudad = ""; ofrecerMuestra(); }
+      else if(parts[1] === "negocio"){ state.negocio = "Por definir"; pedirContacto(); }
+      return;
+    }
+    if(parts[0] === "oferta"){
+      if(parts[1] === "si") pedirNombre();
+      else if(parts[1] === "como") comoFunciona();
+      else if(parts[1] === "precio") respuestaPrecio();
+      return;
+    }
+    if(parts[0] === "catalogo"){
+      if(parts[1] === "redes"){
+        state.catalogo = "Está en Instagram/Facebook";
+        state.step = "catalogo_link";
+        botSay("<p>Perfecto, con eso armo la muestra con tus productos reales. Pásame el <b>usuario o el enlace</b> de tu Instagram o Facebook:</p>", 300);
+        setChips([{ label:"Te lo paso por WhatsApp", act:"catalogo:fotos" }]);
+      }
+      else if(parts[1] === "fotos"){
+        state.catalogo = "Envía fotos por WhatsApp";
+        botSay("<p>Buenísimo: al terminar, el botón de WhatsApp ya lleva tu resumen y ahí me mandas las fotos.</p>", 300);
+        trasCatalogo();
+      }
+      else if(parts[1] === "sinfotos"){
+        state.catalogo = "Sin fotos todavía";
+        botSay("<p>No hay problema: armo la muestra con imágenes de referencia de tu rubro y, cuando tengas las tuyas, las cambiamos. Lo importante es que veas tu página funcionando.</p>", 300);
+        trasCatalogo();
+      }
+      return;
+    }
+  }
+
   form.addEventListener("submit", function(e){
     e.preventDefault();
     var v = input.value.trim();
     if(!v) return;
     input.value = "";
     userSay(v);
-    var m = matchText(v);
-    if(m === "gracias"){
-      botSay("<p>¡Con gusto! Si luego quieres tu cotización sin costo, aquí estoy o escríbenos por WhatsApp al <b>+593 96 254 5589</b>.</p>");
-      setChips(MAIN_CHIPS);
-    } else if(m){
-      var parts = m.split(":");
-      if(parts[0] === "need") chooseNeed(parts[1]);
-      else topic(parts[1]);
-    } else {
-      botSay("<p>Esa duda puntual te la responde mejor una persona del equipo. Mientras tanto, puedo ayudarte con <b>precios, servicios, kits, demos, cómo comprar, formas de pago y horarios</b>: toca un botón o escribe una palabra como «web», «app», «dashboard», «talento», «kit» o «whatsapp».</p>");
-      setChips([{label:"Hablar por WhatsApp", act:"close"}, {label:"Ver precios", act:"topic:precios"}, {label:"Ver servicios", act:"topic:servicios"}]);
+    var t = norm(v);
+    switch(state.step){
+      case "tipo": {
+        if(esPreguntaPrecio(t)){ respuestaPrecio(); state.step = "oferta"; return; }
+        var tp = detectarTipo(t);
+        if(tp){ elegirTipo(tp); return; }
+        botSay("<p>Te leo. Para ubicarte bien, toca el botón que más se parezca a tu negocio — o descríbemelo en dos palabras (ej.: «vendo ropa», «es una florería»).</p>", 300);
+        setChips(chipsTipos());
+        return;
+      }
+      case "vende":
+        state.vende = v.slice(0, 300); trasVende(); return;
+      case "ciudad":
+        state.ciudad = v.slice(0, 80); ofrecerMuestra(); return;
+      case "oferta": {
+        if(esPreguntaPrecio(t)){ respuestaPrecio(); return; }
+        if(esPreguntaHumano(t)){ respuestaHumano(); return; }
+        if(has(t, "kit", "plantilla", "descargar", "hotmart", "curso")){ respuestaKits(); return; }
+        if(has(t, "si", "dale", "bueno", "ok", "quiero", "hagamos", "vamos", "perfecto", "claro")){ pedirNombre(); return; }
+        if(has(t, "como funciona", "como es", "en que consiste")){ comoFunciona(); return; }
+        botSay("<p>¿Te preparo la muestra gratuita? Sin costo y sin compromiso — la ves primero y decides después.</p>", 300);
+        setChips(chipsOferta());
+        return;
+      }
+      case "nombre":
+        state.nombre = v.slice(0, 120); pedirNegocio(); return;
+      case "negocio":
+        state.negocio = v.slice(0, 160); pedirContacto(); return;
+      case "contacto": {
+        var digitos = v.replace(/\D/g, "");
+        if(digitos.length < 9 || digitos.length > 15){
+          botSay("<p>Ese número se ve incompleto. Escríbeme tu WhatsApp con código de ciudad si hace falta (ej.: 099 123 4567) para no enviar la muestra a otro número.</p>", 300);
+          return;
+        }
+        state.contacto = v.slice(0, 60); pedirCatalogo(); return;
+      }
+      case "catalogo_link":
+        state.catalogoDetalle = v.slice(0, 200);
+        botSay("<p>Anotado. Con eso trabajo.</p>", 300);
+        trasCatalogo(); return;
+      case "listo": {
+        if(esPreguntaPrecio(t)){ respuestaPrecio(); return; }
+        botSay("<p>Tu pedido ya está registrado. Si necesitas algo más, escríbeme por el botón de WhatsApp y seguimos ahí. ¡Gracias por tu tiempo!</p>", 300);
+        return;
+      }
+      default: {
+        if(esPreguntaPrecio(t)){ respuestaPrecio(); state.step = "oferta"; return; }
+        var tp2 = detectarTipo(t);
+        if(tp2){ elegirTipo(tp2); return; }
+        saludar(); return;
+      }
     }
   });
+
   function openChat(){
     panel.classList.add("open");
     btn.setAttribute("aria-expanded", "true");
     if(!started){
       started = true;
-      botSay("<p>¡Hola! Soy el asistente automático de <b>PixelAndina</b>. Te ayudo a encontrar la web, la app o el kit adecuado para tu negocio, con precios claros desde el inicio.</p><p>Para recomendarte bien: <b>¿qué necesita tu negocio hoy?</b></p>");
-      setChips(MAIN_CHIPS);
+      track("chat-sofi-inicio");
+      saludar();
     }
     setTimeout(function(){ input.focus(); }, 60);
   }
