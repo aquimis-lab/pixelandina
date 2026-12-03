@@ -159,11 +159,11 @@
   }
   function ofrecerMuestra(){
     state.step = "oferta";
-    botSay("<p>Con eso ya puedo trabajar. Te propongo esto: <b>te preparo una muestra gratuita de la página de tu negocio</b>, con lo que vendes, para que la veas funcionando de verdad. Queda activa <b>7 días</b>, sin costo y sin compromiso.</p><p><b>¿Te la preparo?</b></p>", 350);
+    botSay("<p>Con eso ya puedo trabajar. Te propongo esto: <b>te preparo una muestra gratuita de la página de tu negocio</b>, con lo que vendes, para que la veas funcionando de verdad. Queda activa <b>3 días</b>, sin costo y sin compromiso.</p><p><b>¿Te la preparo?</b></p>", 350);
     setChips(chipsOferta());
   }
   function comoFunciona(){
-    botSay("<p>Así de simple, todo aquí:</p><p><b>1.</b> Me cuentas de tu negocio en este chat (y si quieres, me subes tus fotos aquí mismo).<br><b>2.</b> Te preparo la muestra con tus productos o servicios y queda activa 7 días para que la veas y la compartas.<br><b>3.</b> Si te gusta, cerramos el acuerdo <b>en este mismo chat</b>, con el precio por escrito.</p><p>Para ver la muestra <b>no pagas nada</b>.</p>", 300);
+    botSay("<p>Así de simple, todo aquí:</p><p><b>1.</b> Me cuentas de tu negocio en este chat (y si quieres, me subes tus fotos aquí mismo).<br><b>2.</b> Te preparo la muestra con tus productos o servicios y queda activa 3 días para que la veas y la compartas.<br><b>3.</b> Si te gusta, cerramos el acuerdo <b>en este mismo chat</b>, con el precio por escrito.</p><p>Para ver la muestra <b>no pagas nada</b>.</p>", 300);
     setChips(chipsOferta());
   }
   function respuestaPrecio(){
@@ -206,14 +206,14 @@
     var t = tipoActual();
     state.step = "propuesta";
     botSay("<p>Ahora cerremos el acuerdo <b>aquí mismo</b>, sin tener que ir a otro lado:</p>" +
-      "<p><b>1.</b> Te preparo tu muestra gratuita y la ves funcionando durante 7 días.<br>" +
+      "<p><b>1.</b> Te preparo tu muestra gratuita y la ves funcionando durante 3 días.<br>" +
       "<b>2.</b> Si te gusta, la dejamos definitiva: <b>" + t.servicio + "</b> por <b>$" + t.precio + "</b> — pagas <b>40% de anticipo</b> por transferencia para empezar y el <b>60% a la entrega</b>.<br>" +
       "<b>3.</b> Ese precio queda cerrado desde ahora, por escrito en tu registro.</p>" +
       "<p><b>¿Cerramos con este acuerdo?</b></p>", 350);
     setChips(chipsAcuerdo());
   }
   function textoIncluye(){
-    return "El paquete incluye: tu página con diseño a la medida de tu negocio, tu catálogo o tus servicios con fotos, botón de pedidos directo a tu WhatsApp, tu ubicación y tu contacto en un toque, y una capacitación corta para que la manejes sin ayuda. La muestra gratuita es esa misma página, en versión de prueba por 7 días.";
+    return "El paquete incluye: tu página con diseño a la medida de tu negocio, tu catálogo o tus servicios con fotos, botón de pedidos directo a tu WhatsApp, tu ubicación y tu contacto en un toque, y una capacitación corta para que la manejes sin ayuda. La muestra gratuita es esa misma página, en versión de prueba por 3 días.";
   }
   function queIncluye(){
     botSay("<p>" + textoIncluye() + "</p><p>¿Cerramos el acuerdo?</p>", 300);
@@ -280,7 +280,7 @@
       return;
     }
     if(tipo === "pensar"){
-      botSay("<p>Tómate tu tiempo, sin presión. Mi recomendación: déjame la <b>muestra gratuita</b> en marcha — la ves con calma durante 7 días y decides después, con tu precio ya cerrado y sin pagar nada por verla.</p>", 300);
+      botSay("<p>Tómate tu tiempo, sin presión. Mi recomendación: déjame la <b>muestra gratuita</b> en marcha — la ves con calma durante 3 días y decides después, con tu precio ya cerrado y sin pagar nada por verla.</p>", 300);
       if(state.step === "propuesta"){ setChips(chipsAcuerdo()); }
       else if(state.nombre && state.contacto){ proponerAcuerdo(); }
       else if(state.nombre){ rePreguntar(); }
@@ -325,7 +325,7 @@
         botSay("<p>" + textoIncluye() + "</p>", 300);
         rePreguntar(); return;
       case "garantia":
-        botSay("<p>Por eso trabajamos con la muestra primero: la ves funcionando <b>7 días, gratis</b>. El anticipo se paga recién cuando la apruebas, y el saldo solo a la entrega, con tu página ya funcionando. No arriesgas nada por adelantado.</p>", 300);
+        botSay("<p>Por eso trabajamos con la muestra primero: la ves funcionando <b>3 días, gratis</b>. El anticipo se paga recién cuando la apruebas, y el saldo solo a la entrega, con tu página ya funcionando. No arriesgas nada por adelantado.</p>", 300);
         rePreguntar(); return;
       case "pago":
         botSay("<p>El pago es por <b>transferencia</b>: <b>40% de anticipo</b> cuando apruebas tu muestra y <b>60% a la entrega</b>. Todo queda registrado a tu nombre, aquí en el chat.</p>", 300);
@@ -334,7 +334,7 @@
         botSay("<p>Tu página puede llevar <b>tu propio dominio</b> (por ejemplo, tunegocio.com) si ya lo tienes o lo adquieres — lo pagas tú directamente al proveedor, sin intermediarios. Si no tienes, arrancamos con la dirección de tu muestra y lo conectamos cuando lo tengas.</p>", 300);
         rePreguntar(); return;
       case "yatengo":
-        botSay("<p>¡Mejor todavía! La muestra te sirve para comparar: te preparo una versión renovada, con tu catálogo ordenado y tus pedidos en un toque, <b>gratis por 7 días</b>, y decides con las dos en la mano.</p>", 300);
+        botSay("<p>¡Mejor todavía! La muestra te sirve para comparar: te preparo una versión renovada, con tu catálogo ordenado y tus pedidos en un toque, <b>gratis por 3 días</b>, y decides con las dos en la mano.</p>", 300);
         rePreguntar(); return;
       case "quien":
         respuestaHumano(); rePreguntar(); return;
@@ -498,7 +498,7 @@
       nombre: state.nombre.slice(0, 120),
       negocio: (state.negocio || "Por definir").slice(0, 160),
       necesidad: (cerrado ? "Acuerdo cerrado en web — " + t.servicio : "Muestra gratuita — " + state.tipoLabel).slice(0, 120),
-      presupuesto: cerrado ? ("$" + t.precio + " · acuerdo cerrado en la web") : "Muestra gratuita (7 días)",
+      presupuesto: cerrado ? ("$" + t.precio + " · acuerdo cerrado en la web") : "Muestra gratuita (3 días)",
       contacto: state.contacto.slice(0, 160),
       mensaje: resumenConversacion(),
       origen: captureOrigin(),
@@ -544,7 +544,7 @@
       botSay("<p><b>¡Cerrado, " + nombreCorto + "!</b> Nuestro acuerdo ya quedó registrado a tu nombre:</p>" +
         "<p>· <b>" + t.servicio + "</b> para <b>" + negocio + "</b><br>" +
         "· Precio cerrado: <b>$" + t.precio + "</b> (40% de anticipo por transferencia, 60% a la entrega)<br>" +
-        "· Primer paso: tu muestra gratuita, activa por 7 días" + lineaFotos + "</p>" +
+        "· Primer paso: tu muestra gratuita, activa por 3 días" + lineaFotos + "</p>" +
         "<p>Yo me encargo desde aquí: te envío la muestra a tu WhatsApp <b>" + esc(state.contacto) + "</b> apenas esté lista y, cuando la apruebes, te paso los datos del anticipo y la dejamos definitiva. No tienes que hacer nada más. Atendemos de lunes a sábado, de 9:00 a 18:00 (hora de Ecuador).</p>");
     } else {
       botSay("<p><b>¡Listo, " + nombreCorto + "!</b> Tu muestra de <b>" + negocio + "</b> ya entró en preparación y quedó registrada a tu nombre.</p>" +
