@@ -315,7 +315,7 @@ footer{border-top:1px solid var(--line);background:var(--bg-2);padding:64px 0 34
 .wa-float svg{width:19px;height:19px}
 .wa-float:hover{background:#17a355}
 .chat-btn{position:fixed;right:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;
-  border:none;font-weight:600;font-size:14px;padding:12px 18px;border-radius:99px;box-shadow:0 14px 30px -10px rgba(20,83,45,.55)}
+  border:none;font-weight:600;font-size:14px;padding:12px 18px;border-radius:99px;box-shadow:0 14px 30px -10px rgba(20,83,45,.55);animation:chatPulse 2.6s ease-out infinite}
 .chat-btn svg{width:19px;height:19px}
 .chat-btn:hover{background:var(--green-l)}
 .chat-panel{position:fixed;right:20px;bottom:78px;z-index:71;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100dvh - 160px));
@@ -599,4 +599,12 @@ footer{border-top:1px solid var(--line);background:var(--bg-2);padding:64px 0 34
   .modal-close{width:40px;height:40px;flex:none}
   a.more{padding-top:8px;padding-bottom:8px}
   .esc-steps .esc-step span{font-size:11.5px}
+}
+
+/* Botón del chat: anillo de atención suave y pastilla con texto en móvil */
+@keyframes chatPulse{0%{box-shadow:0 14px 30px -10px rgba(20,83,45,.55),0 0 0 0 rgba(20,83,45,.40)}70%{box-shadow:0 14px 30px -10px rgba(20,83,45,.55),0 0 0 16px rgba(20,83,45,0)}100%{box-shadow:0 14px 30px -10px rgba(20,83,45,.55),0 0 0 0 rgba(20,83,45,0)}}
+@media (prefers-reduced-motion: reduce){.chat-btn{animation:none}}
+@media (max-width:680px){
+  .chat-btn{width:auto;height:52px;padding:0 18px;border-radius:99px;gap:8px;font-size:14px}
+  .chat-btn svg{width:20px;height:20px}
 }
