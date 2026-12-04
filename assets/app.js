@@ -330,9 +330,25 @@
       estado: "Nuevo"
     };
     sending = true;
+    /* Doble vía (orden de Anthony, 2026-12-04): al enviar, además de guardar la
+       solicitud, se abre WhatsApp con la solicitud ya escrita. La pestaña se crea
+       aquí, con el gesto del envío, para que el navegador no la bloquee. */
+    var waWin = null;
+    try { waWin = window.open("", "_blank"); } catch(e) { waWin = null; }
     if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = "Enviando…"; }
     saveProspect(prospect).then(function(){
       sending = false;
+      /* Doble vía: WhatsApp con la solicitud completa ya escrita */
+      var waLines = ["Hola PixelAndina, acabo de enviar mi solicitud en la web:"];
+      waLines.push("Nombre: " + prospect.nombre);
+      if(prospect.negocio && prospect.negocio !== "—") waLines.push("Negocio: " + prospect.negocio);
+      waLines.push("Necesito: " + prospect.necesidad);
+      waLines.push("Presupuesto: " + prospect.presupuesto);
+      waLines.push("Mi contacto: " + prospect.contacto);
+      if(prospect.mensaje && prospect.mensaje !== "—") waLines.push("Detalle: " + prospect.mensaje);
+      var waUrl = "https://wa.me/593962545589?text=" + encodeURIComponent(waLines.join("\n"));
+      if(window.umami) umami.track("clic-whatsapp");
+      if(waWin && !waWin.closed){ waWin.location.href = waUrl; }
       /* Confirmación que hace sentir escuchado al visitante */
       var wrap = document.getElementById("sf-form-wrap");
       var conf = document.getElementById("sf-confirm");
@@ -341,10 +357,13 @@
         conf.classList.add("show");
         var map = { nombre: prospect.nombre, negocio: prospect.negocio, necesidad: prospect.necesidad, presupuesto: prospect.presupuesto, contacto: prospect.contacto };
         conf.querySelectorAll("[data-cf]").forEach(function(el){ var k = el.getAttribute("data-cf"); if(map[k] != null) el.textContent = map[k]; });
+        var waBtn = conf.querySelector("a.btn-wa");
+        if(waBtn){ waBtn.setAttribute("href", waUrl); waBtn.textContent = "Enviarla también por WhatsApp"; }
         conf.scrollIntoView({ behavior:"smooth", block:"start" });
       }
     }).catch(function(){
       sending = false;
+      if(waWin && !waWin.closed) waWin.close();
       if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = "Enviar mi solicitud"; }
       fail("No pudimos registrar tu solicitud en este momento. Inténtalo de nuevo en un momento o escríbenos directo por WhatsApp con el botón de abajo.");
     });
