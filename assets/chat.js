@@ -255,6 +255,12 @@
       case "propuesta":
         botSay("<p>Sigamos donde íbamos: <b>¿cerramos el acuerdo?</b> La muestra es gratuita y el precio queda cerrado desde ahora.</p>", 250);
         setChips(chipsAcuerdo()); return;
+      case "cierre":
+        botSay("<p>¿Necesitas algo más?</p>", 250);
+        setChips(chipsCierre()); return;
+      case "cerrado":
+        botSay("<p>Tu pedido ya está registrado y cerrado por aquí; si necesitas algo más, escríbeme y lo vemos.</p>", 250);
+        setChips([]); return;
       default:
         botSay("<p>Sigamos donde íbamos.</p>", 250); return;
     }
@@ -287,7 +293,8 @@
       else { setChips(chipsOferta()); if(state.step !== "oferta") state.step = "oferta"; }
       return;
     }
-    /* nointeresa */
+    /* nointeresa: si el pedido YA quedó registrado, esto es una despedida */
+    if(state.step === "cierre" || state.step === "cierre_duda" || state.step === "cerrado"){ despedir(); return; }
     botSay("<p>Sin problema, gracias por tu tiempo. No te registro nada. Si más adelante quieres ver cómo quedaría la página de tu negocio, aquí estaré — la muestra sigue siendo gratuita.</p>", 300);
     setChips([
       { label:"Ver ejemplos (demos)", act:"goto:demos.html" },
@@ -512,6 +519,27 @@
       });
     });
   }
+    /* Cierre de la conversación (orden de Anthony, 2026-12-04): al confirmar el
+     registro se pregunta «¿Necesitas algo más?» y la conversación TERMINA con
+     despedida clara; antes quedaba abierta sin fin. */
+  function chipsCierre(){
+    return [
+      { label:"No, eso es todo", act:"cierre:no" },
+      { label:"Sí, otra duda", act:"cierre:si" },
+      { label:"Ver ejemplos (demos)", act:"goto:demos.html" }
+    ];
+  }
+  function preguntarCierre(){
+    state.step = "cierre";
+    botSay("<p>¿Necesitas algo más?</p>", 400);
+    setChips(chipsCierre());
+  }
+  function despedir(){
+    state.step = "cerrado";
+    setChips([]);
+    var nombreCorto = state.nombre ? esc(state.nombre.split(" ")[0]) : "";
+    botSay("<p><b>Listo" + (nombreCorto ? ", " + nombreCorto : "") + ": tu pedido va a ser generado.</b> Muchas gracias por visitarnos — te contactamos a tu WhatsApp apenas esté en marcha.</p>", 300);
+  }
   function guardarYConfirmar(){
     if(saving) return;
     saving = true;
@@ -521,6 +549,7 @@
     guardarProspecto().then(function(){
       window.__sofiLeadResult = "ok";
       confirmar(true);
+      preguntarCierre();
     }).catch(function(){
       window.__sofiLeadResult = "error";
       confirmar(false);
@@ -583,6 +612,13 @@
       state = { step:"inicio", tipo:"", tipoLabel:"", vende:"", ciudad:"", nombre:"", negocio:"", contacto:"", catalogo:"", catalogoDetalle:"", acuerdo:"", fotos:[] };
       saving = false;
       saludar();
+      return;
+    }
+    if(act === "cierre:no"){ despedir(); return; }
+    if(act === "cierre:si"){
+      state.step = "cierre_duda";
+      setChips([]);
+      botSay("<p>Claro, dime: ¿qué más necesitas?</p>", 250);
       return;
     }
     if(act === "seguir"){ ofrecerMuestra(); return; }
@@ -719,6 +755,23 @@
         if(has(t, "si", "dale", "bueno", "ok", "quiero", "hagamos", "vamos", "perfecto", "claro", "cerramos", "de acuerdo", "acepto")){ state.acuerdo = "cerrado"; guardarYConfirmar(); return; }
         botSay("<p>¿Cerramos el acuerdo aquí? La muestra es gratuita y el precio queda cerrado desde ahora; pagas recién cuando la veas y la apruebes.</p>", 300);
         setChips(chipsAcuerdo());
+        return;
+      }
+      case "cierre": {
+        if(has(t, "no", "nada mas", "eso es todo", "ninguna")){ despedir(); return; }
+        if(has(t, "si", "otra", "duda", "pregunta", "consulta")){ state.step = "cierre_duda"; setChips([]); botSay("<p>Claro, dime: ¿qué más necesitas?</p>", 250); return; }
+        botSay("<p>Te leo: si es una duda, escríbela y te respondo; si ya estás completo, con el botón <b>«No, eso es todo»</b> cerramos.</p>", 250);
+        setChips(chipsCierre());
+        return;
+      }
+      case "cierre_duda": {
+        botSay("<p>Anotado: lo revisa el equipo junto con tu pedido.</p>", 250);
+        preguntarCierre();
+        return;
+      }
+      case "cerrado": {
+        botSay("<p>¡Hola de nuevo! Tu pedido ya está registrado y en marcha; si necesitas algo más, dime y lo sumamos a tu registro.</p>", 250);
+        preguntarCierre();
         return;
       }
       case "listo": {
