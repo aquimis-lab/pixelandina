@@ -35,9 +35,9 @@
   try{
     var nodes = btn.childNodes;
     for(var i = 0; i < nodes.length; i++){
-      if(nodes[i].nodeType === 3 && nodes[i].nodeValue.trim()){ nodes[i].nodeValue = "Sofi"; break; }
+      if(nodes[i].nodeType === 3 && nodes[i].nodeValue.trim()){ nodes[i].nodeValue = "Pide tu muestra gratis"; break; }
     }
-    btn.setAttribute("aria-label", "Hablar con Sofi, de PixelAndina");
+    btn.setAttribute("aria-label", "Pide tu muestra gratis — abre el chat con Sofi, de PixelAndina");
     var headB = panel.querySelector(".chat-head b");
     var headS = panel.querySelector(".chat-head span");
     if(headB) headB.textContent = "Sofi · PixelAndina";
