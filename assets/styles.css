@@ -67,13 +67,13 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- Cabecera ---------- */
 .site-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.head-in{display:flex;align-items:center;gap:26px;height:64px;max-width:var(--max);margin:0 auto;padding:0 24px}
+.head-in{display:flex;align-items:center;gap:18px;height:64px;max-width:1380px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.02em;font-size:17px;white-space:nowrap}
 .brand img{width:28px;height:28px;border-radius:7px}
 .brand em{font-style:normal;color:var(--green-xl)}
-.main-nav{display:flex;gap:2px;margin-left:6px;flex:1;overflow-x:auto;scrollbar-width:none}
+.main-nav{display:flex;gap:2px;margin-left:0;flex:1;overflow-x:auto;scrollbar-width:none}
 .main-nav::-webkit-scrollbar{display:none}
-.main-nav a{padding:7px 10px;border-radius:8px;color:var(--sub);font-size:14px;white-space:nowrap;transition:.15s}
+.main-nav a{padding:7px 8px;border-radius:8px;color:var(--sub);font-size:14px;white-space:nowrap;transition:.15s}
 .main-nav a:hover{color:var(--txt);background:var(--bg-3)}
 .main-nav a.on{color:var(--txt);font-weight:600}
 .head-cta{display:flex;gap:8px;align-items:center;white-space:nowrap}
@@ -540,7 +540,7 @@ footer{border-top:1px solid var(--line);background:var(--bg-2);padding:64px 0 34
 /* ---------- v4 · Encabezado de una línea e ingreso de clientes ----------
    Menú de 7 ítems sin saltos de línea; «Ingreso de clientes» vive en el
    head-cta (escritorio) y como enlace solo-movil en el desplegable. */
-.main-nav{gap:18px}
+.main-nav{gap:4px}
 .main-nav a{white-space:nowrap}
 .head-cta{display:flex;gap:8px;align-items:center}
 .solo-movil{display:none}
@@ -549,8 +549,14 @@ footer{border-top:1px solid var(--line);background:var(--bg-2);padding:64px 0 34
 }
 
 /* Ajuste final del encabezado (igual que la v3 en vivo) */
-.head-cta .btn{padding-left:15px;padding-right:15px}
+.head-cta .btn{padding-left:12px;padding-right:12px}
 .site-head.nav-open .head-cta{flex-direction:column}
+@media (max-width:1150px) and (min-width:901px){
+  .head-in{gap:12px;padding:0 14px}
+  .brand{font-size:15px}
+  .main-nav a{padding:7px 5px;font-size:13.5px}
+  .head-cta .btn{padding-left:9px;padding-right:9px;font-size:13px}
+}
 
 
 /* Cabecera propia de los apartados privados (panel de clientes y vistas internas):
