@@ -1,366 +1,536 @@
-<!doctype html>
-<html lang="es-EC">
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PixelAndina — Tu negocio vendiendo con su propia página</title>
-<meta name="description" content="Páginas web para negocios de Ecuador desde $29. Primero ves una muestra gratis de 3 días; después decides. Precios públicos, dominio a tu nombre y certificado SSL incluido.">
-<link rel="canonical" href="https://pixelandina.online/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_EC">
-<meta property="og:site_name" content="PixelAndina">
-<meta property="og:title" content="PixelAndina — Tu negocio vendiendo con su propia página">
-<meta property="og:description" content="Páginas web para negocios de Ecuador desde $29. Primero ves una muestra gratis de 3 días; después decides. Precios públicos, dominio a tu nombre y certificado SSL incluido.">
-<meta property="og:url" content="https://pixelandina.online/">
-<meta property="og:image" content="https://pixelandina.online/assets/img/caso.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelAndina — Webs, apps y dashboards para tu negocio en Ecuador</title>
+<meta name="description" content="Diseñamos y construimos sitios web, aplicaciones y paneles para negocios en Ecuador. Precios claros desde $29, entrega en 1 semana o menos y 17 demos en vivo para probar antes de pagar.">
+<link rel="icon" type="image/png" href="assets/simbolo-dos-cumbres.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/escena.css">
 <script defer src="https://umami-pixelandina.vercel.app/script.js" data-website-id="78d59000-011a-4c44-9c90-a9eae71046f2"></script>
-<link rel="icon" href="assets/simbolo-dos-cumbres.webp">
-<link rel="stylesheet" href="assets/noche-andina.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"PixelAndina","areaServed":"Ecuador","email":"ventas@pixelandina.online","telephone":"+593939462496","address":{"@type":"PostalAddress","addressLocality":"Guayaquil","addressCountry":"EC"}}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://pixelandina.online/#negocio",
+      "name": "PixelAndina",
+      "url": "https://pixelandina.online/",
+      "logo": "https://pixelandina.online/assets/simbolo-dos-cumbres.png",
+      "image": "https://pixelandina.online/assets/simbolo-dos-cumbres.png",
+      "description": "Estudio digital en Guayaquil, Ecuador. Diseñamos y construimos páginas web, catálogos en línea y aplicaciones sencillas para negocios que venden por WhatsApp. Precios públicos desde $29 y entrega estimada de una semana o menos.",
+      "email": "ventas@pixelandina.online",
+      "telephone": "+593962545589",
+      "priceRange": "$29 - $129",
+      "currenciesAccepted": "USD",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Guayaquil",
+        "addressCountry": "EC"
+      },
+      "areaServed": [
+        { "@type": "Country", "name": "Ecuador" },
+        { "@type": "AdministrativeArea", "name": "Latinoamérica" }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/pixelandina",
+        "https://www.tiktok.com/@pixelandina_ec",
+        "https://t.me/pixelandina_ec"
+      ],
+      "makesOffer": [
+        { "@type": "Offer", "name": "Landing page", "price": "29", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Web de negocio con catálogo y pedidos por WhatsApp", "price": "69", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Panel o aplicación sencilla a medida", "price": "129", "priceCurrency": "USD" }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pixelandina.online/#sitio",
+      "url": "https://pixelandina.online/",
+      "name": "PixelAndina",
+      "inLanguage": "es",
+      "publisher": { "@id": "https://pixelandina.online/#negocio" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
+
 <header class="site-head">
- <div class="wrap head-in">
-  <a class="brand" href="#inicio" aria-label="PixelAndina, inicio"><img src="assets/simbolo-dos-cumbres.webp" alt="Símbolo Dos Cumbres de PixelAndina" width="40" height="40"><span>Pixel<em>Andina</em></span></a>
-  <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-  <nav class="main-nav" aria-label="Principal">
-   <a href="#trabajo">Trabajo real</a><a href="#rubros">Por rubro</a><a href="#paquetes">Precios</a><a href="#seguridad">Compra segura</a><a href="#preguntas">Preguntas</a>
-  </nav>
-  <div class="head-cta"><button class="btn btn-main" type="button" data-open-chat>Muestra gratis</button></div>
- </div>
+  <div class="head-in">
+    <a class="brand" href="index.html"><img src="assets/simbolo-dos-cumbres.webp" alt="Logo de PixelAndina"><span>Pixel<em>Andina</em></span></a>
+    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <a href="index.html" class="on">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="demos.html">Demos</a>
+      <a href="tienda.html">Tienda digital</a>
+      <a href="corporativo.html">Empresas</a>
+      <a href="ideas.html">Ideas para ti</a>
+      <a href="portafolio.html">Nuestro trabajo</a>
+      <a href="clientes.html" class="solo-movil">Ingreso de clientes</a>
+    </nav>
+    <div class="head-cta"><a class="btn btn-ghost btn-sm" href="clientes.html">Ingreso de clientes</a><a class="btn btn-white btn-sm" href="ventas.html">Comunícate con ventas</a></div>
+  </div>
 </header>
 
-<main id="inicio">
-<!-- 1 · Arranque con precio y muestra gratis -->
+<!-- ============ HERO ============ -->
 <section class="hero">
- <svg class="peaks" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 L220 72 L360 126 L560 28 L720 112 L900 42 L1080 128 L1240 66 L1440 140 L1440 160 L0 160Z" fill="#e7f1e8"/><path d="M0 150 L220 72 L360 126 L560 28 L720 112 L900 42 L1080 128 L1240 66 L1440 140" fill="none" stroke="#b9d4bd" stroke-width="2"/></svg>
- <div class="wrap hero-grid">
-  <div class="rv">
-   <span class="pill"><span class="dot"></span> Guayaquil · negocios de todo Ecuador</span>
-   <h1>Primero ves <span class="h-serif">tu página.</span> <span class="grad">Después decides.</span></h1>
-   <p class="lead">Creamos la página de tu negocio para que tus clientes vean qué vendes, armen su pedido y te escriban ordenados por WhatsApp. Sin pagar para descubrir si te gusta.</p>
-   <div class="hero-price" aria-label="Precios de partida">
-    <span>Landing <b>desde $29</b></span><span>Web o catálogo <b>desde $69</b></span><span>Tablero o app <b>desde $129</b></span>
-   </div>
-   <div class="cta-row">
-    <button class="btn btn-main" type="button" data-open-chat>Pide tu muestra gratis</button>
-    <a class="btn btn-ghost" href="#rubros">Ver ejemplos por rubro</a>
-   </div>
-   <p class="micro">Muestra activa 3 días para ofertas nuevas · sin costo y sin compromiso · precio cerrado por escrito antes de empezar.</p>
-  </div>
-  <div class="hero-visual rv">
-   <div class="browser">
-    <div class="bar"><i></i><i></i><i></i><span>🔒 elclosetdelas3hermanas.online</span></div>
-    <img src="assets/img/caso.jpg" alt="Publicación del lanzamiento de El Clóset de las 3 hermanas, tienda real creada por PixelAndina" width="900" height="710" fetchpriority="high">
-   </div>
-   <aside class="float-card"><span class="tag">Cliente real</span><b>Una tienda que puedes abrir ahora</b><p>Catálogo en su propio dominio, carrito y pedidos por WhatsApp. Nada de una maqueta escondida.</p></aside><div class="hero-mini" aria-hidden="true"><img src="https://aquimis-lab.github.io/pixelandina-demos/ejemplos/floreria/img/hero.jpg" alt="" loading="lazy"><span>Ejemplo · florería</span></div><div class="sticker" aria-hidden="true"><small>Muestra gratis</small><b>3 días</b></div>
-  </div>
- </div>
-</section>
-
-<!-- 2 · Prueba inmediata y verificable -->
-<section class="proof" aria-label="Prueba verificable">
- <div class="wrap proof-in">
-  <div><b>Trabajo real en vivo</b><span>El Clóset de las 3 hermanas, para abrir y comprobar</span></div>
-  <div><b>17 demos navegables</b><span>Sistemas con datos de ejemplo etiquetados</span></div>
-  <div><b>Precios públicos</b><span>El punto de partida, antes de escribirnos</span></div>
-  <div><b>RUC activo</b><span>Negocio ecuatoriano, régimen general</span></div>
- </div>
-</section>
-
-<!-- 3 · Problema -->
-<section class="sec sec-problema">
- <div class="wrap">
-  <div class="head"><p class="eyebrow">El problema no es tu producto</p><h2>Tu cliente quiere comprar, pero tiene que perseguir la información.</h2><p class="lead">Cuando todo vive entre historias, fotos sueltas y chats, cada venta depende de que contestes lo mismo otra vez.</p></div>
-  <div class="grid3">
-   <article class="card"><p class="num">01</p><h3>“¿Qué tiene y cuánto cuesta?”</h3><p>El cliente pregunta producto por producto porque no existe un solo lugar claro con fotos, precios y condiciones.</p></article>
-   <article class="card"><p class="num">02</p><h3>Pedidos que nacen desordenados</h3><p>Capturas, audios y mensajes cruzados obligan a reconstruir cada pedido antes de poder atenderlo.</p></article>
-   <article class="card"><p class="num">03</p><h3>Una red social no es tu casa</h3><p>Tu dominio, tus accesos y tu catálogo deben estar a tu nombre, aunque mañana cambie una plataforma.</p></article>
-  </div>
- </div>
-</section>
-
-<!-- 4 · Casos y catálogo por rubro -->
-<section class="sec sec-trabajo" id="trabajo">
- <div class="wrap">
-  <div class="head"><p class="eyebrow">Trabajo real, abierto para ti</p><h2>Un caso real que puedes comprobar.</h2><p class="lead">Trabajo entregado que puedes abrir en su propio dominio; debajo, los ejemplos van etiquetados como ejemplos.</p></div>
-  <article class="case">
-   <div class="case-img"><img src="assets/img/caso.jpg" alt="Lanzamiento de la tienda El Clóset de las 3 hermanas" loading="lazy" width="900" height="760"></div>
-   <div class="case-body">
-    <span class="tag">Entregado · Guayaquil</span>
-    <h2 style="font-size:40px;margin-top:18px">El Clóset de las 3 hermanas</h2>
-    <p>Tres hermanas vendían por redes y necesitaban una tienda propia sin perder el control de quién vende qué.</p>
-    <p><b>Lo construido:</b> catálogo por categorías y ofertas, carrito con pedido por WhatsApp, pago por transferencia o efectivo y un panel privado para productos, stock y ventas de cada hermana.</p>
-    <div class="facts">
-     <div><b>26 nov 2026</b><span>Proyecto entregado</span></div>
-     <div><b>Tienda + panel</b><span>Catálogo, pedidos, stock y ventas</span></div>
-     <div><b>Su dominio</b><span>elclosetdelas3hermanas.online</span></div>
-     <div><b>HTTPS activo</b><span>Certificado verificable en el candado</span></div>
+  <div class="glow"></div><div class="gridbg"></div>
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span> Estudio digital · Guayaquil, Ecuador · Precios de lanzamiento</span>
+    <h1>La web o la app que tu negocio necesita, <span class="grad">a tu medida.</span></h1>
+    <p class="lead">Diseñamos y construimos sitios web, aplicaciones y paneles para negocios que quieren verse profesionales y trabajar mejor. Tú nos cuentas la idea; nosotros la entregamos funcionando.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-white btn-lg" href="ventas.html">Comunícate con ventas</a>
+      <a class="btn btn-ghost btn-lg" href="demos.html">Probar los 17 demos en vivo</a>
     </div>
-    <div class="cta-row"><a class="btn btn-main" href="https://elclosetdelas3hermanas.online/" target="_blank" rel="noopener">Visitar la tienda real</a></div>
-   </div>
-  </article>
+    <p class="hero-note">Landing desde <b>$29</b> · Web de negocio desde <b>$69</b> · Tablero/app desde <b>$129</b> · Entrega estimada: <b>1 semana o menos</b> · Cotizar no cuesta nada</p>
 
-  <div id="rubros" style="padding-top:92px">
-   <div class="head"><p class="eyebrow">Catálogo por rubro</p><h2>Toca el sistema antes de cotizarlo.</h2><p class="lead">Demos y ejemplos navegables con marcas y datos ficticios cuando corresponde. Sirven para juzgar estructura, claridad y nivel de acabado.</p></div>
-   <div class="filters" aria-label="Filtrar ejemplos">
-    <button type="button" data-filter="todas" aria-pressed="true">Todos</button>
-    <button type="button" data-filter="ventas" aria-pressed="false">Ventas</button>
-    <button type="button" data-filter="citas" aria-pressed="false">Citas y servicios</button>
-    <button type="button" data-filter="operacion" aria-pressed="false">Operación</button>
-   </div>
-   <div class="demo-grid">
-    <article class="card demo" data-cat="ventas"><div class="thumb"><img src="https://aquimis-lab.github.io/pixelandina-demos/ejemplos/floreria/img/hero.jpg" alt="Ejemplo visual de catálogo para florería" loading="lazy"></div><div class="demo-body"><span class="tag amber">Ejemplo · Florería</span><h3>Catálogo que recibe pedidos</h3><p>Arreglos por categoría, carrito y pedido armado para WhatsApp. Marca, fotos y precios de ejemplo.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://aquimis-lab.github.io/pixelandina-demos/ejemplos/floreria/">Abrir ejemplo</a></div></article>
-    <article class="card demo" data-cat="citas"><div class="thumb"><img src="https://aquimis-lab.github.io/pixelandina-demos/ejemplos/gimnasio/img/hero.jpg" alt="Ejemplo visual de página para gimnasio" loading="lazy"></div><div class="demo-body"><span class="tag amber">Ejemplo · Gimnasio</span><h3>Planes claros, inscripción directa</h3><p>Membresías, beneficios y contacto sin convertir un servicio en un catálogo de productos. Datos de ejemplo.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://aquimis-lab.github.io/pixelandina-demos/ejemplos/gimnasio/">Abrir ejemplo</a></div></article>
-    <article class="card demo" data-cat="ventas"><div class="thumb"><div class="thumb-ui"><b>Menú y pedidos</b><i></i><i></i><i></i><em>QR · cocina · mesa</em></div></div><div class="demo-body"><span class="tag amber">Demo · Restaurantes</span><h3>Pedidos sin gritos ni comisiones</h3><p>Menú digital, pedido por mesa y una ruta clara hacia cocina. Datos de ejemplo.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://aquimis-lab.github.io/pixelandina-demos/pedidos-restaurante/">Probar demo</a></div></article>
-    <article class="card demo" data-cat="ventas"><div class="thumb"><div class="thumb-ui"><b>Tienda en línea</b><i></i><i></i><i></i><em>Catálogo · carrito</em></div></div><div class="demo-body"><span class="tag amber">Demo · Tiendas</span><h3>Tu vitrina abierta en un enlace</h3><p>Categorías, ofertas, carrito y pedido ordenado. Datos de ejemplo.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://aquimis-lab.github.io/pixelandina-demos/tienda-completa/">Probar demo</a></div></article>
-    <article class="card demo" data-cat="citas"><div class="thumb"><div class="thumb-ui"><b>Agendamiento</b><i></i><i></i><i></i><em>Salud · belleza</em></div></div><div class="demo-body"><span class="tag amber">Demo · Citas</span><h3>Horarios que el cliente entiende</h3><p>Servicios, disponibilidad y reserva desde el celular. Datos de ejemplo.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://aquimis-lab.github.io/pixelandina-demos/agendamiento/">Probar demo</a></div></article>
-    <article class="card demo" data-cat="ventas"><div class="thumb"><div class="thumb-ui"><b>Catálogo B2B</b><i></i><i></i><i></i><em>Cotización lista</em></div></div><div class="demo-body"><span class="tag amber">Demo · Mayoristas</span><h3>Cotizaciones sin perseguir precios</h3><p>Catálogo por volumen que deja la solicitud armada para WhatsApp. Datos de ejemplo.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://aquimis-lab.github.io/pixelandina-demos/catalogo-cotizador/">Probar demo</a></div></article>
-    <article class="card demo" data-cat="operacion"><div class="thumb"><div class="thumb-ui"><b>Inventario y pedidos</b><i></i><i></i><i></i><em>Stock · alertas</em></div></div><div class="demo-body"><span class="tag amber">Demo · Bodega</span><h3>El stock deja de vivir de memoria</h3><p>Alertas de mínimo, pedidos y movimiento por producto. Datos de ejemplo.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://aquimis-lab.github.io/pixelandina-demos/inventario-pedidos/">Probar demo</a></div></article>
-    <article class="card demo" data-cat="operacion"><div class="thumb"><div class="thumb-ui"><b>Panel RR. HH.</b><i></i><i></i><i></i><em>Equipo · permisos</em></div></div><div class="demo-body"><span class="tag amber">Demo · Equipo</span><h3>Personas y permisos en un panel</h3><p>Asistencia, vacaciones y aprobaciones sin planillas sueltas. Datos de ejemplo.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://aquimis-lab.github.io/pixelandina-demos/panel-rrhh/">Probar demo</a></div></article>
-    <article class="card demo" data-cat="operacion"><div class="thumb"><div class="thumb-ui"><b>Un solo número</b><i></i><i></i><i></i><em>Panel del dueño</em></div></div><div class="demo-body"><span class="tag amber">Demo · Dirección</span><h3>La cifra que importa, primero</h3><p>Un tablero para mirar el negocio sin pelear con hojas de cálculo. Datos de ejemplo.</p><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://aquimis-lab.github.io/pixelandina-demos/dashboard-un-numero/">Probar demo</a></div></article>
-   </div>
-   <div class="cta-row"><a class="btn btn-ghost" href="https://aquimis-lab.github.io/pixelandina-demos/" target="_blank" rel="noopener">Ver los 17 demos navegables</a></div>
-  </div>
- </div>
-</section>
+    <!-- ===== Escena 3D: panel de ventas en vivo ===== -->
+    <div class="esc-scene">
+      <div class="esc-halo"></div>
+      <div class="esc-tilt">
+        <div class="esc-panel">
+          <div class="esc-p-head">
+            <span class="esc-ic panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+            <b>Panel de ventas de tu negocio</b>
+            <span class="esc-live"><i></i>EN VIVO</span>
+          </div>
+          <div class="esc-big">$<span data-esc-count="1248.60" data-esc-dec="2">0.00</span></div>
+          <p class="esc-big-sub">Ventas de hoy · se actualiza solo, sin planillas</p>
+          <div class="esc-kpis">
+            <div class="esc-kpi"><b><span data-esc-count="18">0</span></b><span>Pedidos de hoy</span></div>
+            <div class="esc-kpi"><b>$<span data-esc-count="69.30" data-esc-dec="2">0.00</span></b><span>Ticket promedio</span></div>
+            <div class="esc-kpi"><b><span data-esc-count="96">0</span>%</b><span>Pedidos atendidos</span></div>
+          </div>
+          <p class="small" style="margin:20px 0 4px">Ventas de la semana</p>
+          <div class="bars"><i data-h="62"></i><i data-h="78"></i><i data-h="70"></i><i data-h="88"></i><i data-h="96"></i><i class="hot" data-h="52"></i></div>
+          <p class="fig">Lun · Mar · Mié · Jue · Vie · Sáb</p>
+          <span class="esc-sim">Simulación: así se ve el panel que construimos para tu negocio</span>
+        </div>
 
-<!-- 5 · Plan en 3 pasos -->
-<section class="sec sec-pasos">
- <div class="wrap">
-  <div class="head"><p class="eyebrow">Plan simple</p><h2>De la idea a tu dominio, en tres pasos.</h2></div>
-  <div class="steps">
-   <article class="step"><div class="big">1</div><h3>Ves tu muestra gratis</h3><p>Nos cuentas qué vendes. Preparamos una muestra con tu negocio y queda activa 3 días para revisarla en tu celular.</p></article>
-   <article class="step"><div class="big">2</div><h3>Aprobamos alcance y precio</h3><p>Si te gusta, dejamos por escrito qué incluye, qué no, el plazo y el precio cerrado. Recién entonces va el anticipo.</p></article>
-   <article class="step"><div class="big">3</div><h3>Publicamos a tu nombre</h3><p>Instalamos en tu dominio, verificamos pedidos y certificado SSL, te entregamos los accesos y te capacitamos en corto.</p></article>
-  </div>
- </div>
-</section>
+        <div class="esc-fcard pos-tr float-a" aria-hidden="true">
+          <div data-esc-rot="4600">
+            <div class="esc-rot-item">
+              <div class="fc-head">
+                <span class="esc-ic wa"><svg width="19" height="19" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.8-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4.2c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></span>
+                <span class="esc-app">WhatsApp Business</span>
+                <span class="esc-time">ahora</span>
+              </div>
+              <h4>Nuevo pedido por WhatsApp</h4>
+              <p>Pedido #104 confirmado · $86.00 — entró solo al panel.</p>
+            </div>
+            <div class="esc-rot-item">
+              <div class="fc-head">
+                <span class="esc-ic wa"><svg width="19" height="19" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.8-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4.2c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></span>
+                <span class="esc-app">WhatsApp Business</span>
+                <span class="esc-time">hace 12 min</span>
+              </div>
+              <h4>Apartado registrado</h4>
+              <p>Abono de $20.00 — el producto quedó reservado.</p>
+            </div>
+            <div class="esc-rot-item">
+              <div class="fc-head">
+                <span class="esc-ic panel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                <span class="esc-app">Panel de ventas</span>
+                <span class="esc-time">hace 31 min</span>
+              </div>
+              <h4>La asistencia de hoy ya se cuadró sola</h4>
+              <p>Sin planillas: el panel cerró el día por ti.</p>
+            </div>
+          </div>
+          <span class="esc-sim">Simulación</span>
+        </div>
 
-<!-- 6 · Paquetes productizados -->
-<section class="sec sec-precios" id="paquetes">
- <div class="wrap">
-  <div class="head"><p class="eyebrow">Precios públicos</p><h2>Elige un punto de partida. Nosotros cerramos el alcance.</h2><p class="lead">“Desde” no significa sorpresa: si tu proyecto necesita más, lo sabes en la propuesta gratuita y el total queda escrito antes de empezar.</p></div>
-  <div class="prices">
-   <article class="card price"><span class="tag">Para una oferta</span><h3 style="margin-top:16px">Landing</h3><p class="amount">$29 <small>desde · pago único</small></p><p>2 a 3 días estimados</p><ul class="tick"><li>Una página clara y rápida</li><li>Diseñada primero para celular</li><li>Botón directo a tu WhatsApp</li><li>Publicada y verificada</li></ul><button class="btn btn-ghost" type="button" data-open-chat>Verla primero gratis</button></article>
-   <article class="card price feature"><span class="tag">El punto de partida habitual</span><h3 style="margin-top:16px">Web o catálogo de negocio</h3><p class="amount">$69 <small>desde · pago único</small></p><p>3 a 5 días estimados</p><ul class="tick"><li>Servicios o catálogo con fotos</li><li>Pedidos ordenados por WhatsApp</li><li>Ubicación, horarios y contacto</li><li>Dominio del cliente y SSL incluido</li><li>Capacitación corta de arranque</li></ul><button class="btn btn-main" type="button" data-open-chat>Pide tu muestra gratis</button></article>
-   <article class="card price"><span class="tag">Para operar</span><h3 style="margin-top:16px">Tablero o app</h3><p class="amount">$129 <small>desde · pago único</small></p><p>5 a 7 días estimados</p><ul class="tick"><li>Panel para tu forma de trabajar</li><li>Acceso por usuario</li><li>Ventas, pedidos, equipo o reportes</li><li>Funciona en el celular</li></ul><a class="btn btn-ghost" href="#contacto">Cotizar mi tablero</a></article>
-  </div>
-  <p class="note" style="margin-top:20px"><b>No incluido salvo que la propuesta lo diga:</b> renovación anual de tu dominio, comisiones de terceros y funciones fuera del alcance aprobado. Todo extra se cotiza antes de hacerlo.</p>
-
-  <div class="grid3" style="margin-top:24px">
-   <article class="card"><span class="tag">Restaurantes</span><h3>Pedidos sin comisión · $99</h3><p>Menú con fotos y precios, pedidos a WhatsApp, QR y horarios. 3 a 5 días estimados.</p></article>
-   <article class="card"><span class="tag">Clínicas y consultorios</span><h3>Citas sin caos · $119</h3><p>Servicios, especialistas, agenda en línea y confirmación por WhatsApp. 4 a 6 días estimados.</p></article>
-   <article class="card"><span class="tag">Antes de decidir</span><h3>Auditoría digital exprés · $19</h3><p>Informe en 48 horas con las tres mejoras de mayor impacto. Se descuenta completo si contratas en 30 días.</p></article>
-  </div>
-
-  <div style="margin-top:72px">
-   <div class="head"><p class="eyebrow">Calculadora transparente</p><h2>Arma un estimado en segundos.</h2><p class="lead">Es un estimado con los precios vigentes; tu propuesta confirma el alcance y el total cerrado.</p></div>
-   <div class="calc" data-calc>
-    <div>
-     <h3>Tipo de proyecto</h3>
-     <div class="opts">
-      <button type="button" class="opt" data-base="29" data-name="Landing" aria-pressed="false">Landing <span class="v">$29</span></button>
-      <button type="button" class="opt" data-base="69" data-name="Web de negocio" aria-pressed="true">Web de negocio <span class="v">$69</span></button>
-      <button type="button" class="opt" data-base="69" data-name="Ventas por WhatsApp" aria-pressed="false">Ventas WhatsApp <span class="v">$69</span></button>
-      <button type="button" class="opt" data-base="129" data-name="Tablero o app" aria-pressed="false">Tablero / app <span class="v">$129</span></button>
-     </div>
-     <h3>Extras opcionales</h3>
-     <div class="opts">
-      <label class="opt"><span><input type="checkbox" data-extra="catalogo" data-price="40" data-name="Catálogo con pedidos"> Catálogo con pedidos</span><span class="v">+$40</span></label>
-      <label class="opt"><span><input type="checkbox" data-extra="panel" data-price="60" data-name="Panel de administración"> Panel de administración</span><span class="v">+$60</span></label>
-      <label class="opt"><span><input type="checkbox" data-extra="reservas" data-price="45" data-name="Reservas o citas en línea"> Reservas o citas</span><span class="v">+$45</span></label>
-      <label class="opt"><span><input type="checkbox" data-extra="contenido" data-price="25" data-name="Textos e imágenes preparados por nosotros"> Textos e imágenes</span><span class="v">+$25</span></label>
-      <label class="opt"><span><input type="checkbox" data-urgent> Entrega prioritaria</span><span class="v">×1,3</span></label>
-      <label class="opt"><span><input type="checkbox" data-support> Cuidado Esencial</span><span class="v">$9/mes</span></label>
-     </div>
+        <div class="esc-fcard pos-br float-c" aria-hidden="true">
+          <div class="fc-head">
+            <span class="esc-ic mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span class="esc-app">Formulario de la web</span>
+            <span class="esc-time">hace 5 min</span>
+          </div>
+          <h4>Nuevo prospecto desde la web</h4>
+          <p>María F. · Tienda de ropa, Guayaquil<br>Quiere una web con catálogo.</p>
+          <span class="esc-sim">Simulación</span>
+        </div>
+      </div>
+      <div class="esc-floor"></div>
+      <p class="esc-cap">Fig. 01 — Panel de control construido por PixelAndina · Pruébalo en vivo en la página de demos</p>
     </div>
-    <aside class="calc-out" aria-live="polite"><span class="tag">Tu estimado</span><p class="calc-amount">$69</p><ul class="calc-list"></ul><p class="calc-anticipo"></p><a class="btn btn-wa calc-wa" href="#" target="_blank" rel="noopener" style="width:100%">Confirmar este precio por WhatsApp</a><p class="micro">Primero puedes ver la muestra gratis. El pago de un proyecto aprobado es 40% al empezar y 60% a la entrega.</p></aside>
-   </div>
   </div>
-
-  <div class="grid3" style="margin-top:24px">
-   <article class="card"><p class="num">CUIDADO</p><h3>Esencial · $9/mes</h3><p>Monitoreo, respaldo mensual, actualizaciones de seguridad y soporte.</p></article>
-   <article class="card"><p class="num">CUIDADO</p><h3>Emprendedor · $19/mes</h3><p>Todo Esencial, hasta 4 cambios menores al mes, respaldo semanal y reporte.</p></article>
-   <article class="card"><p class="num">CUIDADO</p><h3>Tienda · $29/mes</h3><p>Todo Emprendedor, carga de hasta 20 productos al mes y atención prioritaria.</p></article>
-  </div>
-  <p class="micro">Planes opcionales, sin permanencia obligatoria. Extras frecuentes: QR $10 · página adicional $15 · pedidos por WhatsApp $20 · correo corporativo $25 · web lista para IA $25 · segundo idioma $30.</p>
- </div>
 </section>
 
-<!-- 7 · Seguridad junto al botón -->
-<section class="sec secure" id="seguridad">
- <div class="wrap">
-  <div class="secure-box">
-   <div>
-    <p class="eyebrow">Compra segura, en palabras simples</p>
-    <h2>El riesgo lo asumimos primero nosotros.</h2>
-    <div class="shield-list">
-     <div><span class="check">✓</span><p><b>Muestra antes de pagar</b><span>3 días para ofertas nuevas, sin compromiso.</span></p></div>
-     <div><span class="check">✓</span><p><b>Pago por etapas</b><span>40% al aprobar el alcance y 60% a la entrega verificada.</span></p></div>
-     <div><span class="check">✓</span><p><b>Contrato simple</b><span>Alcance, plazo, precio y revisiones por escrito.</span></p></div>
-     <div><span class="check">✓</span><p><b>Todo a tu nombre</b><span>Dominio y accesos del cliente; sin rehenes digitales.</span></p></div>
-     <div><span class="check">✓</span><p><b>Certificado SSL en tu dominio</b><span>Incluido y renovado automáticamente, sin costo extra.</span></p></div>
-     <div><span class="check">✓</span><p><b>Negocio identificable</b><span>PixelAndina, Guayaquil, con RUC activo en régimen general.</span></p></div>
+<!-- ============ TIRA ============ -->
+<div class="strip">
+  <p>Sistemas reales que ya puedes probar</p>
+  <div class="marquee"><div class="marquee-in">
+    <span>Panel RR. HH.</span><span>Ventas por WhatsApp</span><span>Tienda en línea</span><span>Facturación electrónica</span><span>Dashboard «Un Solo Número»</span><span>Reservas con seña</span><span>Asistente de conocimiento</span><span>Inventario y pedidos</span><span>ReseñasQueVenden</span>
+    <span>Panel RR. HH.</span><span>Ventas por WhatsApp</span><span>Tienda en línea</span><span>Facturación electrónica</span><span>Dashboard «Un Solo Número»</span><span>Reservas con seña</span><span>Asistente de conocimiento</span><span>Inventario y pedidos</span><span>ReseñasQueVenden</span>
+  </div></div>
+</div>
+
+<!-- ============ CIFRAS ============ -->
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="stats rv">
+      <div><b data-count="17">0</b><span>demos reales que puedes probar ahora</span></div>
+      <div><b data-count="5">0</b><span>kits digitales listos para descargar</span></div>
+      <div><b data-count="9">0</b><span>ideas más que podemos crear a pedido</span></div>
+      <div><b data-prefix="$" data-count="29">0</b><span>precio de entrada · sin sorpresas</span></div>
     </div>
-   </div>
-   <aside class="wa-panel">
-    <span class="tag">Antes de escribir</span>
-    <h3 style="margin:16px 0 8px">No te pediremos pagar para ver la muestra.</h3>
-    <p style="color:var(--sub)">Cuéntanos qué vendes y te respondemos en horario de atención, lunes a sábado de 9:00 a 18:00.</p>
-    <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/593939462496?text=Hola%20PixelAndina%2C%20quiero%20ver%20una%20muestra%20gratis%20para%20mi%20negocio.">Escribir por WhatsApp</a>
-    <p class="micro">+593 93 946 2496<br>También: ventas@pixelandina.online</p>
-   </aside>
   </div>
- </div>
 </section>
 
-<!-- 8 · Proceso y preguntas -->
-<section class="sec sec-proceso" id="preguntas">
- <div class="wrap grid2" style="gap:64px">
-  <div>
-   <p class="eyebrow">Proceso y plazos</p><h2>Qué pasa después de pedirla.</h2>
-   <div class="timeline" style="margin-top:34px">
-    <div><b>Conversación</b><p>Qué vendes, a quién, qué acción debe tomar tu cliente y qué material ya tienes.</p></div>
-    <div><b>Muestra</b><p>La ves funcionando durante 3 días y pides los ajustes que importan.</p></div>
-    <div><b>Propuesta</b><p>Alcance, no incluidos, plazo y precio cerrado por escrito.</p></div>
-    <div><b>Construcción</b><p>Avances revisables; los tiempos base van de 2 a 7 días según el paquete.</p></div>
-    <div><b>Entrega</b><p>Prueba de pedidos, SSL, accesos a tu nombre y capacitación corta.</p></div>
-   </div>
+<!-- ============ SERVICIOS ============ -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Servicios</p>
+      <h2>Cuatro formas de <span class="grad">empezar</span></h2>
+      <p class="lead">Precios claros desde el inicio y entrega en 1 semana o menos. Si lo tuyo no está aquí, pregúntanos: también creamos a pedido.</p>
+    </div>
+    <div class="cells c4 rv">
+      <div class="cell">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg></div>
+        <h3>Web para tu negocio</h3>
+        <p>Tu sitio profesional para presentar tus servicios y que los clientes te contacten en un clic. Funciona en celular y computadora.</p>
+        <p class="price">desde $69 <small>· 3 a 5 días</small></p>
+        <a class="more" href="servicios.html">Ver cómo comprar →</a>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.6c2.2.3 4 1.7 4.6 4.4"/></svg></div>
+        <h3>Talento humano digital</h3>
+        <p>Asistencia, horarios, permisos y documentos de tu equipo en un solo panel, sin planillas ni papeles sueltos.</p>
+        <p class="price">desde $129 <small>· 5 a 7 días</small></p>
+        <a class="more" href="servicios.html">Ver cómo comprar →</a>
+      </div>
+      <div class="cell">
+        <div class="ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M8 16v-5M13 16V8M18 16v-8"/></svg></div>
+        <h3>Dashboards</h3>
+        <p>Tus ventas y tu operación en un panel claro: indicadores y gráficos que se entienden de un vistazo.</p>
+        <p class="price">desde $129 <small>· 5 a 7 días</small></p>
+        <a class="more" href="servicios.html">Ver cómo comprar →</a>
+      </div>
+      <div class="cell">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <h3>Ventas por WhatsApp</h3>
+        <p>Catálogo, respuestas rápidas y pedidos ordenados en el canal que tus clientes ya usan todos los días.</p>
+        <p class="price">desde $69 <small>· 2 a 4 días</small></p>
+        <a class="more" href="servicios.html">Ver cómo comprar →</a>
+      </div>
+    </div>
+    <p class="fig">Fig. 02 — Servicios principales · El catálogo completo, con calculadora, está en Servicios</p>
   </div>
-  <div>
-   <p class="eyebrow">Preguntas frecuentes</p><h2>Lo que se pregunta antes de pagar.</h2>
-   <div style="margin-top:30px">
-    <details><summary>¿La muestra realmente es gratis?</summary><p>Sí. Para ofertas nuevas queda activa 3 días, sin costo y sin compromiso. Si no te convence, no contratas.</p></details>
-    <details><summary>¿Necesito tener dominio?</summary><p>No para ver la muestra. Para la página definitiva recomendamos tu propio dominio, registrado a tu nombre. Su renovación anual la pagas directo al proveedor.</p></details>
-    <details><summary>¿El certificado SSL cuesta aparte?</summary><p>No en nuestra instalación estándar: Certificado SSL en tu dominio, incluido y renovado automáticamente, sin costo extra.</p></details>
-    <details><summary>¿Cómo se paga?</summary><p>Por transferencia y por etapas: 40% cuando apruebas alcance y precio, 60% a la entrega verificada. Los datos de pago van en la propuesta.</p></details>
-    <details><summary>¿La página y los accesos son míos?</summary><p>Sí. El dominio queda a tu nombre y te entregamos los accesos acordados. Tus textos, fotos y datos se usan solo para tu proyecto.</p></details>
-    <details><summary>¿Qué pasa si necesito algo más?</summary><p>Se cotiza aparte, con precio cerrado y antes de hacerlo. Nada se suma en silencio.</p></details>
-    <details><summary>¿Atienden fuera de Guayaquil?</summary><p>Sí. El trabajo y la capacitación pueden hacerse a distancia para negocios de Ecuador.</p></details>
-   </div>
-  </div>
- </div>
 </section>
 
-<!-- 9 · Prueba comprobable -->
-<section class="sec sec-prueba">
- <div class="wrap">
-  <p class="eyebrow">Nuestra regla de prueba</p>
-  <p class="quote" style="max-width:900px">La prueba se comprueba abriéndola: entra al trabajo real, prueba los demos y juzga tu propia muestra antes de decidir. Los ejemplos van siempre etiquetados.</p>
-  <div class="grid3" style="margin-top:44px">
-   <article class="card"><h3>Verificable</h3><p>El caso real vive en el dominio de las dueñas del negocio, no en una captura.</p></article>
-   <article class="card"><h3>Etiquetado</h3><p>Los demos dicen demo y los datos ficticios dicen ejemplo.</p></article>
-   <article class="card"><h3>Reversible</h3><p>La muestra gratuita te deja decir no sin haber pagado el proyecto.</p></article>
+<!-- ============ HERRAMIENTAS: QUIZ + CALCULADORA ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow amber">Sin vueltas</p>
+      <h2>Descubre qué necesitas y <span class="grad-a">cuánto cuesta</span></h2>
+      <p class="lead">Dos herramientas rápidas: el test te recomienda la solución adecuada y la calculadora te da un estimado al instante. El precio final siempre se cierra por escrito, sin costo.</p>
+    </div>
+    <div class="toolbox rv">
+      <div class="tool-tabs" role="tablist">
+        <button class="tool-tab" role="tab" aria-selected="true" data-pane="pane-quiz">Test: ¿qué necesitas?</button>
+        <button class="tool-tab" role="tab" aria-selected="false" data-pane="pane-calc">Calculadora de precio</button>
+      </div>
+      <div class="tool-pane active" id="pane-quiz">
+        <div data-quiz>
+          <div class="quiz-prog"><i></i></div>
+          <div class="quiz-body"></div>
+        </div>
+      </div>
+      <div class="tool-pane" id="pane-calc">
+        <div class="calc-grid" data-calc>
+          <div>
+            <p class="calc-group-t" style="margin-top:0">Tipo de proyecto</p>
+            <div class="calc-opts">
+              <button type="button" class="opt" data-base="29" data-name="Landing" aria-pressed="false">Landing <span class="v">$29</span></button>
+              <button type="button" class="opt" data-base="69" data-name="Web de negocio" aria-pressed="true">Web de negocio <span class="v">$69</span></button>
+              <button type="button" class="opt" data-base="69" data-name="Ventas por WhatsApp" aria-pressed="false">Ventas WhatsApp <span class="v">$69</span></button>
+              <button type="button" class="opt" data-base="129" data-name="Tablero o app" aria-pressed="false">Tablero / app <span class="v">$129</span></button>
+            </div>
+            <p class="calc-group-t">Extras (opcionales)</p>
+            <div class="calc-opts">
+              <label class="opt"><input type="checkbox" data-extra="catalogo" data-price="40" data-name="Catálogo con pedidos"> Catálogo de productos con pedidos <span class="v">+$40</span></label>
+              <label class="opt"><input type="checkbox" data-extra="panel" data-price="60" data-name="Panel de administración"> Panel de administración para tu equipo <span class="v">+$60</span></label>
+              <label class="opt"><input type="checkbox" data-extra="reservas" data-price="45" data-name="Reservas o citas en línea"> Reservas o citas en línea <span class="v">+$45</span></label>
+              <label class="opt"><input type="checkbox" data-extra="contenido" data-price="25" data-name="Textos e imágenes preparados por nosotros"> Textos e imágenes preparados por nosotros <span class="v">+$25</span></label>
+            </div>
+            <p class="calc-group-t">Ritmo y acompañamiento</p>
+            <div class="calc-opts">
+              <label class="opt"><input type="checkbox" data-urgent> Entrega prioritaria (antes del tiempo normal) <span class="v">×1,3</span></label>
+              <label class="opt"><input type="checkbox" data-support> Plan de cuidado Esencial <span class="v">$9/mes</span></label>
+            </div>
+          </div>
+          <div class="calc-out">
+            <p class="small">Tu estimado</p>
+            <p class="calc-amount">$69</p>
+            <ul class="calc-list"></ul>
+            <p class="calc-anticipo"></p>
+            <a class="btn btn-wa calc-wa" href="#" target="_blank" rel="noopener" style="width:100%">Confirmar este precio por WhatsApp</a>
+            <p class="small" style="margin-top:12px">Estimado de referencia con precios de lanzamiento. Tu precio final queda cerrado en una cotización escrita, sin costo y sin compromiso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
- </div>
 </section>
 
-<!-- 10 · Quién está detrás -->
-<section class="sec sec-persona">
- <div class="wrap person">
-  <div class="identity"><img src="assets/simbolo-dos-cumbres.webp" alt="Símbolo Dos Cumbres de PixelAndina" loading="lazy"><div><span class="tag">Detrás de PixelAndina</span><p><b>Anthony Joel<br>Quimis Méndez</b></p><p style="color:var(--sub)">Guayaquil, Ecuador</p></div></div>
-  <div>
-   <p class="eyebrow">Una persona responde</p>
-   <h2>No compras una plantilla anónima.</h2>
-   <p class="lead">PixelAndina nace en Guayaquil para llevar a negocios pequeños el nivel de orden y presentación que normalmente se reserva a empresas grandes: estructura clara, celular primero, precios visibles y una sola acción que el cliente entiende.</p>
-   <p style="color:var(--sub);max-width:680px">Sofi, el asistente guiado de esta página, recoge tu pedido de muestra dentro del chat. La propuesta, el alcance y la entrega se revisan como trabajo de PixelAndina, con responsables y datos de contacto reales.</p>
-   <div class="cta-row"><a class="btn btn-ghost" href="https://t.me/pixelandina" target="_blank" rel="noopener">Telegram @pixelandina</a><a class="btn btn-ghost" href="mailto:ventas@pixelandina.online">ventas@pixelandina.online</a></div>
+<!-- ============ DEMOS DESTACADOS ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Demos en vivo</p>
+      <h2>No te lo contamos: <span class="grad">pruébalo</span></h2>
+      <p class="lead">17 sistemas reales funcionando, con datos de ejemplo. Ábrelos aquí mismo y úsalos como lo haría tu equipo.</p>
+    </div>
+    <div class="cards c3 rv">
+      <article class="card demo-card"><div class="body">
+        <div><span class="badge live">En vivo</span> <span class="badge">Empresa y equipo</span></div>
+        <h3>Panel RR. HH.</h3>
+        <p>Empleados, asistencia, vacaciones y permisos con aprobación en línea, como lo usaría tu equipo de talento humano.</p>
+        <div class="demo-ctas"><button type="button" class="btn btn-white btn-sm" data-demo="https://aquimis-lab.github.io/pixelandina-demos/panel-rrhh/" data-title="Panel RR. HH.">Probar demo</button><a class="btn btn-ghost btn-sm" data-wa="Hola PixelAndina, probé la demo del Panel RR. HH. y quiero algo así para mi negocio.">Lo quiero</a></div>
+      </div></article>
+      <article class="card demo-card"><div class="body">
+        <div><span class="badge live">En vivo</span> <span class="badge">Ventas y clientes</span></div>
+        <h3>Asistente de Ventas por WhatsApp</h3>
+        <p>El vendedor que atiende tu WhatsApp las 24 horas: bandeja del equipo, respuestas rápidas y pedidos sin perder un chat.</p>
+        <div class="demo-ctas"><button type="button" class="btn btn-white btn-sm" data-demo="https://aquimis-lab.github.io/pixelandina-demos/asistente-whatsapp/" data-title="Asistente de Ventas por WhatsApp">Probar demo</button><a class="btn btn-ghost btn-sm" data-wa="Hola PixelAndina, probé la demo del Asistente de Ventas por WhatsApp y quiero algo así para mi negocio.">Lo quiero</a></div>
+      </div></article>
+      <article class="card demo-card"><div class="body">
+        <div><span class="badge live">En vivo</span> <span class="badge">Ventas y clientes</span></div>
+        <h3>Tienda en Línea Completa</h3>
+        <p>Catálogo, carrito y pedidos con pago por transferencia o contraentrega: tu tienda abierta las 24 horas.</p>
+        <div class="demo-ctas"><button type="button" class="btn btn-white btn-sm" data-demo="https://aquimis-lab.github.io/pixelandina-demos/tienda-completa/" data-title="Tienda en Línea Completa">Probar demo</button><a class="btn btn-ghost btn-sm" data-wa="Hola PixelAndina, probé la demo de la Tienda en Línea y quiero algo así para mi negocio.">Lo quiero</a></div>
+      </div></article>
+      <article class="card demo-card"><div class="body">
+        <div><span class="badge live">En vivo</span> <span class="badge">Empresa y equipo</span></div>
+        <h3>Dashboard «Un Solo Número»</h3>
+        <p>El panel del dueño: una sola cifra de salud del negocio y la alerta que importa hoy, sin pelear con hojas de cálculo.</p>
+        <div class="demo-ctas"><button type="button" class="btn btn-white btn-sm" data-demo="https://aquimis-lab.github.io/pixelandina-demos/dashboard-un-numero/" data-title="Dashboard «Un Solo Número»">Probar demo</button><a class="btn btn-ghost btn-sm" data-wa="Hola PixelAndina, probé la demo del Dashboard «Un Solo Número» y quiero algo así para mi negocio.">Lo quiero</a></div>
+      </div></article>
+      <article class="card demo-card"><div class="body">
+        <div><span class="badge live">En vivo</span> <span class="badge">Operación</span></div>
+        <h3>Facturación Electrónica</h3>
+        <p>Emite facturas, notas de crédito y retenciones con la estructura del SRI y firma electrónica (simulación completa).</p>
+        <div class="demo-ctas"><button type="button" class="btn btn-white btn-sm" data-demo="https://aquimis-lab.github.io/pixelandina-demos/facturacion/" data-title="Facturación Electrónica">Probar demo</button><a class="btn btn-ghost btn-sm" data-wa="Hola PixelAndina, probé la demo de Facturación Electrónica y quiero algo así para mi negocio.">Lo quiero</a></div>
+      </div></article>
+      <article class="card demo-card"><div class="body">
+        <div><span class="badge live">En vivo</span> <span class="badge">Empresa y equipo</span></div>
+        <h3>Asistente Interno de Conocimiento</h3>
+        <p>Tu equipo pregunta y el asistente responde solo desde tus políticas y manuales aprobados, citando la fuente.</p>
+        <div class="demo-ctas"><button type="button" class="btn btn-white btn-sm" data-demo="https://aquimis-lab.github.io/pixelandina-demos/asistente-conocimiento/" data-title="Asistente Interno de Conocimiento">Probar demo</button><a class="btn btn-ghost btn-sm" data-wa="Hola PixelAndina, probé la demo del Asistente Interno de Conocimiento y quiero algo así para mi empresa.">Lo quiero</a></div>
+      </div></article>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-ghost" href="demos.html">Ver los 17 demos en vivo →</a></p>
   </div>
- </div>
 </section>
 
-<!-- 11 · Cierre, formulario y legal -->
-<section class="sec sec-contacto" id="contacto">
- <div class="wrap form-grid">
-  <div>
-   <p class="eyebrow">Comunícate con ventas</p>
-   <h2>Cuéntanos qué vendes. Te decimos el camino más corto.</h2>
-   <p class="lead">La solicitud queda registrada y también se abre WhatsApp con tu mensaje ya escrito. Sin compromiso.</p>
-   <ul class="tick">
-    <li>Respuesta en horario de atención</li>
-    <li>Recomendación según tu caso, no lo más caro</li>
-    <li>Precio cerrado por escrito antes de empezar</li>
-    <li>Tus datos se usan solo para responderte</li>
-   </ul>
+<!-- ============ TIENDA DESTACADA ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow amber">Tienda digital</p>
+      <h2>Kits listos para usar hoy, <span class="grad-a">desde $15</span></h2>
+      <p class="lead">Productos digitales que se compran en línea y se descargan al instante, con garantía de 7 días. Y los dos cursos ya están a la venta en línea.</p>
+    </div>
+    <div class="cards c3 rv">
+      <article class="card">
+        <img class="cover" src="assets/img/portada-ospyme.jpg" alt="Portada del Sistema Operativo Pyme">
+        <div class="body">
+          <span class="badge">Para tu pyme</span>
+          <h3>Sistema Operativo Pyme</h3>
+          <p>5 plantillas de Excel con fórmulas listas: inventario, ventas y caja, clientes, cuentas por cobrar y pagar, y equipo.</p>
+          <div class="foot"><span class="price-big">$39 <small>pago único</small></span><a data-umami-event="clic-hotmart" class="btn btn-amber btn-sm" href="https://go.hotmart.com/C108689245U" target="_blank" rel="noopener">Comprar ahora</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="cover" src="assets/img/portada-kit-rrhh.jpg" alt="Portada del Kit RR. HH. digital">
+        <div class="body">
+          <span class="badge">Para tu personal</span>
+          <h3>Kit RR. HH. digital</h3>
+          <p>5 plantillas profesionales de asistencia, permisos, vacaciones y roles de pago, con su guía paso a paso.</p>
+          <div class="foot"><span class="price-big">$19 <small>pago único</small></span><a data-umami-event="clic-hotmart" class="btn btn-amber btn-sm" href="https://go.hotmart.com/F108688540E" target="_blank" rel="noopener">Comprar ahora</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img class="cover" src="assets/img/portada-kit-rimpe.jpg" alt="Portada del Kit Formalízate RIMPE">
+        <div class="body">
+          <span class="badge">Para formalizarte</span>
+          <h3>Kit Formalízate — RIMPE</h3>
+          <p>Ruta de formalización, registro de ventas por redes y calendario de obligaciones, explicado sin sustos.</p>
+          <div class="foot"><span class="price-big">$24 <small>pago único</small></span><a data-umami-event="clic-hotmart" class="btn btn-amber btn-sm" href="https://go.hotmart.com/N108689413F" target="_blank" rel="noopener">Comprar ahora</a></div>
+        </div>
+      </article>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-ghost" href="tienda.html">Ver toda la tienda: 5 kits y cursos →</a></p>
   </div>
-  <div>
-   <div id="sf-form-wrap">
-    <form class="sales" data-sales-form novalidate>
-     <h3>Déjanos tu solicitud</h3>
-     <label for="sf-name">Tu nombre *</label><input id="sf-name" type="text" autocomplete="name" required>
-     <label for="sf-biz">Tu negocio o empresa</label><input id="sf-biz" type="text" autocomplete="organization">
-     <label>¿Qué necesitas? *</label>
-     <div class="chips" data-chip-group="need">
-      <button class="f-chip" type="button" aria-pressed="false">Web para mi negocio</button>
-      <button class="f-chip" type="button" aria-pressed="false">Ventas por WhatsApp</button>
-      <button class="f-chip" type="button" aria-pressed="false">Tablero o app a medida</button>
-      <button class="f-chip" type="button" aria-pressed="false">Otra cosa / no lo sé aún</button>
-     </div>
-     <label>Presupuesto en mente <span style="color:var(--mut);font-weight:500">(opcional)</span></label>
-     <div class="chips" data-chip-group="budget">
-      <button class="f-chip" type="button" aria-pressed="false">Menos de $50</button>
-      <button class="f-chip" type="button" aria-pressed="false">Entre $50 y $200</button>
-      <button class="f-chip" type="button" aria-pressed="false">Más de $200</button>
-      <button class="f-chip" type="button" aria-pressed="false">Aún no lo sé</button>
-     </div>
-     <label for="sf-contact">Tu correo o tu WhatsApp *</label><input id="sf-contact" type="text" autocomplete="tel" required>
-     <label for="sf-msg">Cuéntanos un poco más</label><textarea id="sf-msg" placeholder="Qué vendes, en qué ciudad estás y qué quieres lograr"></textarea>
-     <div class="f-error" role="alert"></div>
-     <button class="btn btn-main" type="submit" style="width:100%;margin-top:24px">Enviar mi solicitud</button>
-     <p class="micro">Al enviarla queda registrada y se abre WhatsApp con la solicitud escrita.</p>
-    </form>
-   </div>
-   <div id="sf-confirm" aria-live="polite">
-    <span class="tag">Pedido enviado</span><h3 style="font-size:30px;margin:16px 0">Gracias, <span data-cf="nombre"></span>.</h3>
-    <p>El equipo de ventas pronto se comunicará contigo. Esto quedó registrado:</p>
-    <ul class="tick"><li><b>Negocio:</b> <span data-cf="negocio"></span></li><li><b>Necesitas:</b> <span data-cf="necesidad"></span></li><li><b>Presupuesto:</b> <span data-cf="presupuesto"></span></li><li><b>Contacto:</b> <span data-cf="contacto"></span></li></ul>
-    <div class="cta-row"><a class="btn btn-wa" href="https://wa.me/593939462496" target="_blank" rel="noopener">Enviarla también por WhatsApp</a><button class="btn btn-ghost" type="button" id="sf-again">Enviar otra solicitud</button></div>
-   </div>
-  </div>
- </div>
 </section>
-</main>
+
+<!-- ============ COMPROMISO CON CLIENTES ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Clientes</p>
+      <h2>Nuestro compromiso <span class="grad">contigo</span></h2>
+      <p class="lead">Lo que prometemos está escrito y lo cumplimos en cada proyecto. Sin letra pequeña, sin sorpresas.</p>
+    </div>
+    <div class="cells c4 rv">
+      <div class="cell"><h3>Entrega en 1 semana o menos</h3><p>Tu tiempo estimado va por escrito en la propuesta, con avances que revisas sobre la marcha.</p></div>
+      <div class="cell"><h3>Pago 40 / 60 por transferencia</h3><p>40% de anticipo para empezar y 60% a la entrega. No pagas nada antes de ver tu propuesta.</p></div>
+      <div class="cell"><h3>Precio cerrado antes de empezar</h3><p>La cotización es sin costo y el precio final queda cerrado por escrito. Lo que no esté en el alcance, se cotiza aparte — nunca aparece de sorpresa.</p></div>
+      <div class="cell"><h3>Garantía y soporte reales</h3><p>7 días de garantía en productos digitales vía Hotmart y planes de cuidado desde $9/mes, sin permanencia obligatoria.</p></div>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-ghost" href="clientes.html">Ver el compromiso completo y el caso real →</a></p>
+  </div>
+</section>
+
+<!-- ============ CASO + CORPORATIVO + IDEAS ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="case-grid rv">
+      <div class="case-img"><img src="assets/img/caso.jpg" alt="Publicación del lanzamiento de la tienda El Clóset de las 3 hermanas"></div>
+      <div>
+        <p class="eyebrow">Trabajo entregado</p>
+        <h2 style="margin-bottom:14px">Un proyecto real, <span class="grad">ya en línea</span></h2>
+        <p class="lead" style="font-size:16.5px">El Clóset de las 3 hermanas: tienda en línea con catálogo por categorías, carrito con pedido por WhatsApp y apartado de productos, más un panel privado para que cada hermana administre sus productos, sus ventas y su corte semanal.</p>
+        <div class="kv">
+          <div><b>Lo que pidieron</b><p>Vender en línea sin perder el control de quién vende qué.</p></div>
+          <div><b>Lo que entregamos</b><p>Tienda pública en su propio dominio + panel de administración para las 3 socias.</p></div>
+          <div><b>Estado</b><p>Proyecto entregado y pagado en su totalidad.</p></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-white" href="https://elclosetdelas3hermanas.online/" target="_blank" rel="noopener">Visitar la tienda real</a>
+          <a class="btn btn-ghost" href="portafolio.html">Ver el caso completo</a>
+        </div>
+      </div>
+    </div>
+    <div class="cards c2 rv" style="margin-top:56px">
+      <article class="card"><div class="body">
+        <span class="badge amber">Para empresas</span>
+        <h3>¿Tienes una empresa con equipo?</h3>
+        <p>Capacitación en IA por rol, rescate de herramientas que nadie usa, dashboards ejecutivos y asistentes internos con tus documentos. Diagnóstico inicial de 30 minutos sin costo.</p>
+        <div class="foot"><a class="btn btn-ghost btn-sm" href="corporativo.html">Ver servicios corporativos →</a></div>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="badge amber">A pedido</span>
+        <h3>¿No está lo que buscas? Lo creamos para ti</h3>
+        <p>Recepcionista de voz con IA, administración de condominios, sistema para veterinarias, GPS de flotas y más desarrollos a pedido, presentados con honestidad: aún no están listos, los construimos para tu negocio.</p>
+        <div class="foot"><a class="btn btn-ghost btn-sm" href="ideas.html">Ver las ideas a pedido →</a></div>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Lo que todos <span class="grad">preguntan</span></h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>¿Cuánto cuesta una web o una app?</summary><p>Precios de lanzamiento: landing desde $29, web de negocio desde $69 y tablero/app simple desde $129, con planes de cuidado desde $9/mes. El precio final se confirma cerrado en una cotización sin costo, antes de decidir. También hay kits digitales listos desde $15 en la tienda.</p></details>
+      <details><summary>No sé nada de tecnología, ¿igual puedo pedir una?</summary><p>Sí, es lo normal. Tú nos cuentas cómo trabaja tu negocio y qué quieres lograr; nosotros nos encargamos del diseño y la parte técnica, y te entregamos todo funcionando con una capacitación corta.</p></details>
+      <details><summary>¿Cuánto tiempo toma mi proyecto?</summary><p>La entrega estimada es de 1 semana o menos, según el servicio: landing 2 a 3 días, web de negocio 3 a 5 días, ventas por WhatsApp 2 a 4 días y tablero/app 5 a 7 días. Si partes de una plantilla, el tiempo aproximado se conoce desde el inicio; un proyecto a medida depende de la solicitud y su tiempo confirmado va por escrito en tu propuesta.</p></details>
+      <details><summary>¿Cómo puedo pagar? ¿Aceptan tarjeta?</summary><p>Los servicios a medida se pagan por transferencia bancaria: 40% de anticipo para empezar y 60% restante a la entrega; los datos de la cuenta van en tu cotización. Los kits digitales se pagan en línea en la tienda (Hotmart). El pago con tarjeta para servicios está en activación.</p></details>
+      <details><summary>¿Y después de la entrega?</summary><p>Te acompañamos en el arranque con ajustes incluidos. Después puedes mantener un plan de cuidado desde $9/mes, y cualquier función nueva se cotiza como un encargo nuevo, con precio cerrado por escrito.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="sec" style="border-top:none;padding-top:0">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <h2>Cuéntanos tu idea hoy</h2>
+      <p>Déjanos tu solicitud y te respondemos el mismo día con propuesta y precio cerrado, sin costo. O escríbenos directo por WhatsApp o Telegram, como prefieras.</p>
+      <div class="row">
+        <a class="btn btn-white btn-lg" href="ventas.html">Comunícate con ventas</a>
+        <a class="btn btn-wa btn-lg" data-wa="Hola PixelAndina, quiero cotizar una web o app para mi negocio.">Cotizar por WhatsApp</a>
+        <a class="btn btn-ghost btn-lg" href="mailto:ventas@pixelandina.online">Escribir al correo</a>
+        <a class="btn btn-ghost btn-lg" href="https://t.me/pixelandina" target="_blank" rel="noopener">Escríbenos por Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
- <div class="wrap">
-  <div class="foot-grid">
-   <div><a class="brand" href="#inicio"><img src="assets/simbolo-dos-cumbres.webp" alt=""><span>Pixel<em>Andina</em></span></a><p style="color:var(--sub)">Páginas, catálogos y tableros para negocios de Ecuador. Primero los ves; después decides.</p></div>
-   <div><h3>Explorar</h3><ul><li><a href="#trabajo">Trabajo real</a></li><li><a href="#rubros">Ejemplos por rubro</a></li><li><a href="#paquetes">Precios</a></li></ul></div>
-   <div><h3>Confianza</h3><ul><li><a href="#seguridad">Compra segura</a></li><li><a href="#preguntas">Proceso y preguntas</a></li><li><a href="#legal">Términos y privacidad</a></li></ul></div>
-   <div><h3>Contacto</h3><ul><li><a href="https://wa.me/593939462496" target="_blank" rel="noopener">WhatsApp +593 93 946 2496</a></li><li><a href="mailto:ventas@pixelandina.online">ventas@pixelandina.online</a></li><li><a href="https://t.me/pixelandina" target="_blank" rel="noopener">Telegram @pixelandina</a></li></ul></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><img src="assets/simbolo-dos-cumbres.webp" alt="Logo de PixelAndina"><span>Pixel<em>Andina</em></span></a>
+        <p>Webs, apps, dashboards y productos digitales para negocios y empresas en Ecuador.</p>
+      </div>
+      <div><h4>Servicios</h4><ul>
+        <li><a href="servicios.html">Web para tu negocio</a></li>
+        <li><a href="servicios.html">Ventas por WhatsApp</a></li>
+        <li><a href="servicios.html">Tablero o app a medida</a></li>
+        <li><a href="corporativo.html">Servicios corporativos</a></li>
+        <li><a href="ideas.html">Desarrollos a pedido</a></li>
+      </ul></div>
+      <div><h4>Tienda digital</h4><ul>
+        <li><a href="tienda.html">Sistema Operativo Pyme · $39</a></li>
+        <li><a href="tienda.html">Kit RR. HH. digital · $19</a></li>
+        <li><a href="tienda.html">Kit Formalízate — RIMPE · $24</a></li>
+        <li><a href="tienda.html">Kit Educativo · $15</a></li>
+        <li><a href="tienda.html">Cursos</a></li>
+      </ul></div>
+      <div><h4>Recursos</h4><ul>
+        <li><a href="demos.html">17 demos en vivo</a></li>
+        <li><a href="portafolio.html">Nuestro trabajo y caso real</a></li>
+        <li><a href="clientes.html">Compromiso con clientes</a></li>
+        <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+        <li><a href="ventas.html">Comunícate con ventas</a></li>
+      </ul></div>
+      <div><h4>Contacto</h4><ul>
+        <li><a href="mailto:ventas@pixelandina.online">ventas@pixelandina.online</a></li>
+        <li><a data-umami-event="clic-whatsapp" href="https://wa.me/593962545589" target="_blank" rel="noopener">WhatsApp +593 96 254 5589</a></li>
+        <li><a href="https://t.me/pixelandina" target="_blank" rel="noopener">Telegram @pixelandina</a></li>
+        <li><a href="https://t.me/pixelandina_ec" target="_blank" rel="noopener">Canal de Telegram</a></li>
+        <li><a href="ventas.html">Guayaquil, Ecuador</a></li>
+        <li><a href="ventas.html">Lun a sáb · 9:00 a 18:00</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 PixelAndina</span>
+      <span>Hecho en Guayaquil, Ecuador · PixelAndina</span>
+      <span><a href="panel-interno.html">Acceso interno</a></span>
+    </div>
   </div>
-  <div class="legal" id="legal">
-   <div><b>Condiciones claras.</b> Los precios “desde” corresponden al alcance base publicado. Cada proyecto se rige por su propuesta o contrato simple: alcance, no incluidos, plazo, revisiones y precio cerrado. La muestra gratuita de ofertas nuevas dura 3 días y no obliga a contratar. El dominio y los servicios de terceros se renuevan con su proveedor.</div>
-   <div><b>Privacidad.</b> Los datos enviados por el chat o el formulario se usan para responder la solicitud y preparar la propuesta. No vendemos datos personales. Puedes pedir acceso, corrección o eliminación escribiendo a ventas@pixelandina.online, conforme a la normativa ecuatoriana de protección de datos.</div>
-  </div>
-  <p class="micro" style="margin-top:32px">© 2026 PixelAndina · Guayaquil, Ecuador · Lunes a sábado, 9:00 a 18:00 · Negocio con RUC activo, régimen general.</p>
- </div>
 </footer>
 
-<button class="chat-btn" id="chatBtn" type="button" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Pide tu muestra gratis</button>
-<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat con Sofi, de PixelAndina">
- <div class="chat-head"><div><b>Sofi · PixelAndina</b><span>Te preparo la muestra gratuita de tu negocio</span></div><button class="chat-close" id="chatClose" type="button" aria-label="Cerrar chat">✕</button></div>
- <div class="chat-msgs" id="chatMsgs"></div><div class="chat-chips" id="chatChips"></div>
- <form class="chat-form" id="chatForm"><input id="chatInput" type="text" placeholder="Escríbele a Sofi…" autocomplete="off" aria-label="Mensaje para Sofi"><button type="submit">Enviar</button></form>
+<div class="modal" id="demoModal" role="dialog" aria-label="Demo en vivo">
+  <div class="modal-box">
+    <div class="modal-bar">
+      <span class="modal-title">Demo en vivo</span>
+      <a class="modal-open" href="#" target="_blank" rel="noopener">Abrir en pestaña nueva ↗</a>
+      <button class="modal-close" aria-label="Cerrar demo">✕</button>
+    </div>
+    <iframe title="Demo en vivo de PixelAndina" loading="lazy"></iframe>
+  </div>
 </div>
-<script src="assets/noche-andina-app.js" defer></script>
-<script src="assets/noche-andina-chat.js" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
- document.querySelectorAll('[data-open-chat]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('chatBtn').click();});});
- /* Borrador local del formulario: cerrar la página no borra lo escrito. */
- var ids=['sf-name','sf-biz','sf-contact','sf-msg'];
- try{var d=JSON.parse(localStorage.getItem('pa-sales-draft')||'{}');ids.forEach(function(id){var e=document.getElementById(id);if(e&&d[id])e.value=d[id];});
- ids.forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',function(){var o={};ids.forEach(function(x){o[x]=document.getElementById(x).value;});localStorage.setItem('pa-sales-draft',JSON.stringify(o));});});}catch(e){}
-});
- /* Entradas suaves al hacer scroll */
- if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var els=document.querySelectorAll('.sec .head,.card,.case,.step,.secure-box,.calc,.quote,.identity,form.sales,.timeline div,details');
-  els.forEach(function(e){e.classList.add('rv2')});
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -40px'});
-  els.forEach(function(e){io.observe(e)});
- }
-</script>
+
+
+<button class="chat-btn" id="chatBtn" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Pide tu muestra gratis</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Asistente de PixelAndina">
+  <div class="chat-head"><div><b>Asistente de PixelAndina</b><span>Respuestas automáticas y guiadas · no es una persona ni una IA en vivo</span></div><button class="chat-close" id="chatClose" aria-label="Cerrar asistente">✕</button></div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm"><input id="chatInput" type="text" placeholder="Escribe tu duda…" autocomplete="off" aria-label="Escribe tu duda"><button type="submit">Enviar</button></form>
+</div>
+
+<script src="assets/app.js"></script>
+<script src="assets/chat.js"></script>
+<script src="assets/escena.js"></script>
 </body>
 </html>
